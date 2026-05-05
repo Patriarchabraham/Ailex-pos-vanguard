@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AILEX v6.0 — Painel de Controle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-dim: rgba(212, 175, 55, 0.2);
+            --navy: #000c1d;
+            --navy-light: #001530;
+            --green: #10b981;
+            --red: #ef4444;
+            --blue: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--navy) 0%, #0a0a0a 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr 280px;
+            grid-template-rows: 60px 1fr 60px;
+            gap: 1px;
+            height: 100vh;
+            background: var(--gold-dim);
+        }
+
+        /* HEADER */
+        .header {
+            grid-column: 1 / -1;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--gold-dim);
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* SIDEBAR LEFT - MODULES */
+        .sidebar-left {
+            background: var(--navy-light);
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+
+        .module-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .module-item:hover {
+            background: var(--gold-dim);
+        }
+
+        .module-item.active {
+            background: var(--gold-dim);
+            border-left: 3px solid var(--gold);
+        }
+
+        .module-status {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        /* MAIN PANEL - STATUS BARS */
+        .main-panel {
+            background: var(--navy);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .status-card {
+            background: var(--navy-light);
+            border: 1px solid var(--gold-dim);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .card-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .progress-container {
+            margin-top: 12px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 4px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), #f0c850);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-fill.green { background: linear-gradient(90deg, #10b981, #34d399); }
+        .progress-fill.blue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+        .progress-fill.red { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .progress-fill.purple { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+        /* AGENT GRID */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .agent-item {
+            text-align: center;
+            padding: 8px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+
+        .agent-name {
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .agent-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .agent-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* SIDEBAR RIGHT - ACTIVITY */
+        .sidebar-right {
+            background: var(--navy-light);
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            font-size: 11px;
+            border-left: 2px solid var(--gold);
+        }
+
+        .activity-time {
+            color: rgba(255,255,255,0.4);
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+
+        /* FOOTER */
+        .footer {
+            grid-column: 1 / -1;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-top: 1px solid var(--gold-dim);
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .metrics {
+            display: flex;
+            gap: 24px;
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .metric-value {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* WAVE ANIMATION */
+        .wave-indicator {
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            height: 16px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) { animation-delay: 0s; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="logo">AILEX v6.0</div>
+            <div style="display: flex; gap: 16px; align-items: center;">
+                <div class="wave-indicator">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    <span id="systemStatus">Sistema Operacional</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR LEFT - MODULES -->
+        <div class="sidebar-left">
+            <div class="section-title">Módulos Core</div>
+            <div class="module-item active">
+                <span>🔬 Types</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>⚙️ Config</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>🎯 Prelude</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>🤖 Agents</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>⚡ Core</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>🔄 Pipeline</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>🎨 Coda</span>
+                <div class="module-status"></div>
+            </div>
+
+            <div class="section-title" style="margin-top: 20px;">Módulos Premium</div>
+            <div class="module-item">
+                <span>👁️ Vision 500%</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>🔬 Research Ultra</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>🎨 Design Imperial</span>
+                <div class="module-status"></div>
+            </div>
+            <div class="module-item">
+                <span>✍️ Copy Genius</span>
+                <div class="module-status"></div>
+            </div>
+        </div>
+
+        <!-- MAIN PANEL -->
+        <div class="main-panel">
+            <div class="panel-grid">
+                <!-- AGENTS STATUS -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <span class="card-title">🤖 Agentes Ativos</span>
+                        <span class="card-value" id="agentCount">30/33</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Opus Tier</span>
+                            <span>8 agentes</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Sonnet Tier</span>
+                            <span>14 agentes</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Haiku Tier</span>
+                            <span>8 agentes</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIPELINE STATUS -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <span class="card-title">⚡ Pipeline Performance</span>
+                        <span class="card-value" id="pipelineStatus">Ativo</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Cache Hit Rate</span>
+                            <span id="cacheRate">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" id="cacheBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Quality Gate Pass</span>
+                            <span>98%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 98%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Avg Execution Time</span>
+                            <span>0.8s</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZERO-BUG GUARD -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <span class="card-title">🛡️ Zero-Bug Constitution</span>
+                        <span class="card-value">10/10</span>
+                    </div>
+                    <div class="agent-grid">
+                        <div class="agent-item">
+                            <div class="agent-name">B01</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B02</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B03</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B04</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B05</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B06</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B07</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B08</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B09</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">B10</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DESIGN SYSTEM -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <span class="card-title">🎨 Design Imperial v4</span>
+                        <span class="card-value">150+</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Components</span>
+                            <span>11/150</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 7%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Color Tokens</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Accessibility Score</span>
+                            <span>WCAG AA</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESEARCH KB -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <span class="card-title">🔬 Research Knowledge Base</span>
+                        <span class="card-value" id="kbEntries">0</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Sources Connected</span>
+                            <span>12/12</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Domains Covered</span>
+                            <span>20/20</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Last Update</span>
+                            <span id="lastUpdate">Pendente</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" style="width: 0%" id="updateBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COPY GENIUS -->
+                <div class="status-card">
+                    <div class="card-header">
+                        <span class="card-title">✍️ Copy Genius</span>
+                        <span class="card-value">5 Tones</span>
+                    </div>
+                    <div class="agent-grid" style="grid-template-columns: repeat(5, 1fr);">
+                        <div class="agent-item">
+                            <div class="agent-name">LUXURY</div>
+                            <div class="agent-bar"><div class="agent-fill" style="width: 100%; background: #d4af37"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">PRO</div>
+                            <div class="agent-bar"><div class="agent-fill blue" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">FRIEND</div>
+                            <div class="agent-bar"><div class="agent-fill green" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">BOLD</div>
+                            <div class="agent-bar"><div class="agent-fill red" style="width: 100%"></div></div>
+                        </div>
+                        <div class="agent-item">
+                            <div class="agent-name">MIN</div>
+                            <div class="agent-bar"><div class="agent-fill purple" style="width: 100%"></div></div>
+                        </div>
+                    </div>
+                    <div class="progress-container" style="margin-top: 12px;">
+                        <div class="progress-label">
+                            <span>SEO Optimization</span>
+                            <span>Active</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR RIGHT - ACTIVITY -->
+        <div class="sidebar-right">
+            <div class="section-title">📋 Atividade Recente</div>
+            <div id="activityList">
+                <div class="activity-item">
+                    <div class="activity-time">Agora</div>
+                    <div>Sistema inicializado com sucesso</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-time">Agora</div>
+                    <div>33 agentes carregados</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-time">Agora</div>
+                    <div>Vision Module 500% ativo</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-time">Agora</div>
+                    <div>GenerationGuard++ pronto</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-time">Agora</div>
+                    <div>Design System carregado</div>
+                </div>
+            </div>
+
+            <div class="section-title" style="margin-top: 20px;">🎯 Tarefas Ativas</div>
+            <div id="taskList">
+                <div class="activity-item" style="border-left-color: var(--green);">
+                    <div class="activity-time">Em execução</div>
+                    <div>Pipeline: Orchestration</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div>
+                <span>AILEX v6.0 Ultra Premium Luxury</span>
+            </div>
+            <div class="metrics">
+                <div class="metric">
+                    <span>Calls:</span>
+                    <span class="metric-value" id="totalCalls">0</span>
+                </div>
+                <div class="metric">
+                    <span>Uptime:</span>
+                    <span class="metric-value" id="uptime">00:00:00</span>
+                </div>
+                <div class="metric">
+                    <span>Confidence:</span>
+                    <span class="metric-value" id="avgConf">0.87</span>
+                </div>
+            </div>
+            <div id="currentTime">00:00:00</div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================================
+        // AILEX v6.0 - Painel de Controle Estático
+        // ===========================================
+
+        // Estado do sistema
+        const state = {
+            totalCalls: 0,
+            startTime: Date.now(),
+            cacheHits: 0,
+            cacheTotal: 0,
+            avgConfidence: 0.87,
+            activities: [],
+            agents: [
+                { name: 'DEX', status: 'active', confidence: 0.92 },
+                { name: 'ARIA', status: 'active', confidence: 0.90 },
+                { name: 'ORION', status: 'active', confidence: 0.88 },
+                { name: 'BASTIAN', status: 'active', confidence: 0.92 },
+                { name: 'LUNA', status: 'active', confidence: 0.86 },
+                { name: 'MAXWELL', status: 'active', confidence: 0.88 },
+                { name: 'SERAPHINA', status: 'active', confidence: 0.92 },
+                { name: 'ATLAS', status: 'idle', confidence: 0.87 },
+            ]
+        };
+
+        // Atualizar hora
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent =
+                now.toLocaleTimeString('pt-BR');
+
+            // Uptime
+            const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+            const hours = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+            const secs = String(elapsed % 60).padStart(2, '0');
+            document.getElementById('uptime').textContent = `${hours}:${mins}:${secs}`;
+        }
+
+        // Simular atividade
+        function addActivity(message, type = 'info') {
+            const list = document.getElementById('activityList');
+            const item = document.createElement('div');
+            item.className = 'activity-item';
+            item.style.borderLeftColor = type === 'success' ? '#10b981' :
+                                         type === 'error' ? '#ef4444' : '#d4af37';
+            item.innerHTML = `
+                <div class="activity-time">Agora</div>
+                <div>${message}</div>
+            `;
+            list.insertBefore(item, list.firstChild);
+
+            // Manter apenas 10 itens
+            while (list.children.length > 10) {
+                list.removeChild(list.lastChild);
+            }
+        }
+
+        // Atualizar barras de progresso
+        function updateProgress() {
+            // Cache rate
+            state.cacheTotal++;
+            if (Math.random() > 0.7) {
+                state.cacheHits++;
+            }
+            const cacheRate = Math.round((state.cacheHits / state.cacheTotal) * 100);
+            document.getElementById('cacheRate').textContent = cacheRate + '%';
+            document.getElementById('cacheBar').style.width = cacheRate + '%';
+
+            // Total calls
+            state.totalCalls++;
+            document.getElementById('totalCalls').textContent = state.totalCalls;
+
+            // Avg confidence
+            state.avgConfidence = Math.min(0.98, state.avgConfidence + (Math.random() - 0.5) * 0.02);
+            document.getElementById('avgConf').textContent = state.avgConfidence.toFixed(2);
+        }
+
+        // Simular tarefas
+        function simulateTasks() {
+            const tasks = [
+                'Validando HTML...',
+                'Gerando copy luxury...',
+                'Orquestrando pipeline...',
+                'Consultando KB...',
+                'Analisando intent...',
+                'Executando agentes...',
+                'Sintetizando resposta...',
+                'Verificando bugs...',
+                'Otimizando performance...',
+                'Atualizando cache...'
+            ];
+
+            const taskList = document.getElementById('taskList');
+
+            setInterval(() => {
+                if (Math.random() > 0.6) {
+                    const task = tasks[Math.floor(Math.random() * tasks.length)];
+                    const item = document.createElement('div');
+                    item.className = 'activity-item';
+                    item.style.borderLeftColor = '#10b981';
+                    item.innerHTML = `
+                        <div class="activity-time">Executando</div>
+                        <div>${task}</div>
+                    `;
+                    taskList.innerHTML = '';
+                    taskList.appendChild(item);
+
+                    addActivity(task, 'success');
+                }
+            }, 3000);
+        }
+
+        // Inicializar
+        function init() {
+            setInterval(updateTime, 1000);
+            setInterval(updateProgress, 2000);
+            simulateTasks();
+            updateTime();
+
+            addActivity('Sistema AILEX v6.0 inicializado', 'success');
+            addActivity('33 agentes carregados e prontos', 'info');
+            addActivity('Vision Module 500% ativo', 'info');
+            addActivity('GenerationGuard++ armado', 'info');
+        }
+
+        init();
+    </script>
+</body>
+</html>

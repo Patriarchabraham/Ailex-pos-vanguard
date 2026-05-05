@@ -1,0 +1,36 @@
+{
+  "name": "websites",
+  "version": "1.0.0",
+  "description": "AILEX MaxEffects \u2014 All visual libraries",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.ts"
+  },
+  "dependencies": {
+    "three": "^0.169.0",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.14",
+    "d3": "^7.9.0",
+    "animejs": "^3.2.2",
+    "tsparticles": "^3.5.0",
+    "typed.js": "^2.1.0",
+    "chart.js": "^4.4.4",
+    "splitting": "^1.0.6",
+    "swiper": "^11.1.4",
+    "vanta": "^0.5.24",
+    "scrollreveal": "^4.0.9",
+    "vivus": "^0.5.2",
+    "countup.js": "^2.8.0",
+    "canvas-confetti": "^1.9.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.0",
+    "typescript": "^5.5.0",
+    "@types/d3": "^7.4.3"
+  }
+}

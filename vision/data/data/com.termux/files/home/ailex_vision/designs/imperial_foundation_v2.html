@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial & Royal Israeli Foundation Intergovernmental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#003388;
+  --navy-deep:#00214d;
+  --gold:#ff9900;
+  --gold-deep:#d97e00;
+  --light-blue:#1ea0c3;
+  --white:#ffffff;
+  --dark:#1e1f26;
+  --bg-soft:#f5f7fb;
+  --bg-paper:#fafbfc;
+  --border:#e3e7ef;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--dark);
+  line-height:1.65;
+  background:var(--white);
+  font-size:16px;
+}
+h1,h2,h3,h4{font-family:'Cinzel',serif;font-weight:600;line-height:1.25;color:var(--navy)}
+.container{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* Top Bar */
+.topbar{
+  background:var(--navy-deep);
+  color:#cfd8e8;
+  font-size:13px;
+  padding:8px 0;
+  letter-spacing:.3px;
+}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar a{color:#cfd8e8;text-decoration:none;margin-left:18px;transition:color .2s}
+.topbar a:hover{color:var(--gold)}
+.topbar .left span{margin-right:18px}
+
+/* Header */
+header{
+  background:#fff;
+  border-bottom:3px solid var(--gold);
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 14px rgba(0,33,77,.08);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--navy)}
+.brand img{height:64px;width:64px;object-fit:contain}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text .t1{font-family:'Cinzel',serif;font-weight:700;font-size:15px;color:var(--navy);letter-spacing:.5px}
+.brand-text .t2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#5a6577}
+nav ul{display:flex;list-style:none;gap:6px;align-items:center}
+nav a{
+  text-decoration:none;color:var(--dark);
+  font-size:14px;font-weight:500;
+  padding:10px 14px;border-radius:3px;
+  transition:all .25s;position:relative;
+}
+nav a:hover{color:var(--navy)}
+nav a::after{
+  content:'';position:absolute;left:14px;right:14px;bottom:6px;
+  height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+nav a:hover::after{transform:scaleX(1)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:26px;height:2px;background:var(--navy);margin:5px 0;transition:.3s}
+
+/* Hero */
+.hero{
+  position:relative;
+  min-height:88vh;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;text-align:center;
+  background:linear-gradient(rgba(0,33,77,.78),rgba(0,33,77,.85)),
+    url('https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/240_F_461470323_6TMQSkCCs9XQoTtyer8VCsFypxwRiDGU-1.jpg') center/cover no-repeat;
+  padding:80px 24px;
+}
+.hero::before,.hero::after{
+  content:'';position:absolute;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.hero::before{top:0}.hero::after{bottom:0}
+.hero-inner{max-width:1000px}
+.hero .crest{height:120px;width:120px;margin:0 auto 28px;display:block;filter:drop-shadow(0 6px 22px rgba(0,0,0,.5))}
+.hero h1{
+  font-size:clamp(28px,4.4vw,52px);
+  color:#fff;margin-bottom:18px;
+  letter-spacing:1px;
+}
+.hero .divider{
+  width:90px;height:2px;background:var(--gold);
+  margin:22px auto;position:relative;
+}
+.hero .divider::before,.hero .divider::after{
+  content:'';position:absolute;top:50%;width:6px;height:6px;
+  background:var(--gold);border-radius:50%;transform:translateY(-50%);
+}
+.hero .divider::before{left:-14px}.hero .divider::after{right:-14px}
+.hero h2{font-size:clamp(18px,2vw,24px);color:#fff;font-weight:500;margin-bottom:8px}
+.hero h3{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(16px,1.7vw,22px);font-weight:500;
+  color:#ffd28a;margin-bottom:30px;
+}
+.hero .tagline{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.2vw,26px);
+  font-style:italic;color:#fff;max-width:760px;margin:0 auto 36px;
+  line-height:1.5;
+}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:14px 32px;
+  font-size:14px;letter-spacing:1.2px;text-transform:uppercase;
+  font-weight:600;text-decoration:none;
+  border:1px solid transparent;transition:all .3s;cursor:pointer;
+}
+.btn-gold{background:var(--gold);color:var(--navy-deep)}
+.btn-gold:hover{background:var(--gold-deep);color:#fff}
+.btn-outline{background:transparent;color:#fff;border-color:#fff}
+.btn-outline:hover{background:#fff;color:var(--navy)}
+
+/* Sections */
+section{padding:90px 0}
+.alt{background:var(--bg-soft)}
+.section-head{text-align:center;max-width:820px;margin:0 auto 60px}
+.eyebrow{
+  display:inline-block;font-family:'Inter',sans-serif;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold-deep);font-weight:600;margin-bottom:14px;
+}
+.section-head h2{font-size:clamp(26px,3vw,38px);margin-bottom:18px}
+.ornament{
+  width:80px;height:1px;background:var(--gold);
+  margin:18px auto;position:relative;
+}
+.ornament::before{
+  content:'❖';position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);background:#fff;
+  color:var(--gold);padding:0 10px;font-size:12px;
+}
+.alt .ornament::before{background:var(--bg-soft)}
+.section-head p{color:#5a6577;font-size:17px;font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* Service Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+.card{
+  background:#fff;padding:36px 28px;
+  border-left:3px solid var(--navy);
+  box-shadow:0 4px 18px rgba(0,33,77,.06);
+  transition:all .35s;
+  position:relative;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 34px rgba(0,33,77,.14);
+  border-left-color:var(--gold);
+}
+.card .icon{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--light-blue));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:18px;
+}
+.card h3{font-size:18px;margin-bottom:12px;color:var(--navy)}
+.card p{color:#4a5366;font-size:14.5px;line-height:1.7}
+
+/* Two Column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.two-col img{width:100%;height:auto;border:6px solid #fff;box-shadow:0 12px 38px rgba(0,33,77,.18)}
+.col-text h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:18px}
+.col-text .small-line{width:60px;height:3px;background:var(--gold);margin-bottom:22px}
+.col-text p{color:#4a5366;font-size:15.5px;line-height:1.85;margin-bottom:14px}
+
+/* Court Sections */
+.court-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.court-card{
+  background:#fff;padding:44px 38px;
+  border-top:4px solid var(--navy);
+  box-shadow:0 6px 22px rgba(0,33,77,.08);
+  position:relative;
+}
+.court-card::before{
+  content:'⚖';position:absolute;top:-30px;left:38px;
+  width:54px;height:54px;border-radius:50%;
+  background:var(--gold);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;box-shadow:0 4px 14px rgba(0,33,77,.18);
+}
+.court-card h3{font-size:20px;margin:14px 0 18px;color:var(--navy);line-height:1.35}
+.court-card p{color:#4a5366;font-size:14.5px;line-height:1.85}
+
+/* Abraham Club */
+.club{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.club::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:url('https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/240_F_461470323_6TMQSkCCs9XQoTtyer8VCsFypxwRiDGU-1.jpg') center/cover;
+  opacity:.08;
+}
+.club .container{position:relative;z-index:1}
+.club h2,.club .eyebrow{color:#fff}
+.club .eyebrow{color:var(--gold)}
+.club .section-head p{color:#cfd8e8}
+.club .ornament::before{background:var(--navy)}
+.club-about{
+  max-width:880px;margin:0 auto 50px;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-size:19px;
+  line-height:1.7;color:#e3eaf6;
+}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:50px}
+.feature{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  padding:28px 24px;text-align:center;
+  transition:all .3s;
+}
+.feature:hover{background:rgba(255,153,0,.12);border-color:var(--gold)}
+.feature .fi{font-size:32px;color:var(--gold);margin-bottom:14px}
+.feature h4{font-family:'Cinzel',serif;font-size:15px;color:#fff;letter-spacing:.5px}
+.member-types{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
+  padding-top:30px;border-top:1px solid rgba(255,255,255,.15);
+}
+.chip{
+  padding:10px 22px;border:1px solid var(--gold);
+  color:#ffd28a;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:600;
+}
+
+/* Leadership */
+.president{
+  background:#fff;display:grid;grid-template-columns:340px 1fr;gap:48px;
+  padding:48px;box-shadow:0 8px 30px rgba(0,33,77,.1);
+  border-top:4px solid var(--gold);align-items:center;margin-bottom:50px;
+}
+.president img{
+  width:100%;aspect-ratio:1;object-fit:cover;
+  border-radius:50%;border:6px solid #fff;
+  box-shadow:0 6px 22px rgba(0,33,77,.18);
+}
+.president .role{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:14px}
+.president h3{font-size:clamp(20px,2.2vw,28px);margin-bottom:14px;line-height:1.35}
+.president .titleline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#5a6577}
+
+.vps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.vp-card{
+  background:#fff;padding:34px 26px;text-align:center;
+  box-shadow:0 4px 18px rgba(0,33,77,.07);
+  transition:all .35s;border-bottom:3px solid transparent;
+}
+.vp-card:hover{transform:translateY(-5px);border-bottom-color:var(--gold);box-shadow:0 14px 34px rgba(0,33,77,.14)}
+.vp-card img{
+  width:140px;height:140px;border-radius:50%;
+  object-fit:cover;margin:0 auto 20px;display:block;
+  border:4px solid #fff;box-shadow:0 4px 16px rgba(0,33,77,.15);
+  outline:1px solid var(--gold);
+}
+.vp-card h4{font-family:'Cinzel',serif;font-size:16px;color:var(--navy);margin-bottom:10px;line-height:1.35}
+.vp-card .pos{font-family:'Cormorant Garamond',serif;font-style:italic;color:#5a6577;font-size:15px;margin-bottom:10px}
+.vp-card .duty{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+
+/* Quote */
+.quote{
+  background:linear-gradient(rgba(0,33,77,.92),rgba(0,33,77,.92)),
+    url('https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/328320526_743819687132800_7292711450014159375_n-1.jpg') center/cover fixed;
+  color:#fff;text-align:center;padding:110px 24px;
+}
+.quote .mark{font-family:'Cormorant Garamond',serif;font-size:90px;color:var(--gold);line-height:.5;margin-bottom:10px}
+.quote blockquote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(20px,2.6vw,30px);max-width:900px;margin:0 auto 30px;
+  line-height:1.5;color:#fff;
+}
+.quote cite{
+  display:block;font-family:'Cinzel',serif;font-style:normal;
+  font-size:13px;letter-spacing:2px;color:var(--gold);font-weight:600;
+}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px}
+.news-card{
+  background:#fff;overflow:hidden;
+  box-shadow:0 6px 22px rgba(0,33,77,.08);
+  transition:all .35s;
+}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,33,77,.16)}
+.news-card .img-wrap{height:280px;overflow:hidden;position:relative}
+.news-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.news-card:hover img{transform:scale(1.06)}
+.news-card .body{padding:30px}
+.news-card .date{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:12px}
+.news-card h3{font-size:19px;line-height:1.4;margin-bottom:16px}
+.news-card a.read{
+  color:var(--navy);font-weight:600;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--gold);
+  padding-bottom:3px;transition:color .25s;
+}
+.news-card a.read:hover{color:var(--gold-deep)}
+
+/* Footer */
+footer{background:var(--navy-deep);color:#cfd8e8;padding:70px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+footer h5{font-family:'Cinzel',serif;color:#fff;font-size:14px;letter-spacing:1px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.15)}
+footer .f-brand{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+footer .f-brand img{height:60px;width:60px}
+footer .f-brand strong{font-family:'Cinzel',serif;color:#fff;font-size:14px;display:block;margin-bottom:4px}
+footer .f-brand span{font-family:'Cormorant Garamond',serif;font-style:italic;color:#9fb0c8;font-size:13px}
+footer p{font-size:14px;line-height:1.75;color:#9fb0c8}
+footer ul{list-style:none}
+footer ul li{margin-bottom:10px}
+footer ul a{color:#9fb0c8;text-decoration:none;font-size:14px;transition:color .2s}
+footer ul a:hover{color:var(--gold)}
+.contact-line{display:flex;gap:10px;margin-bottom:12px;font-size:14px;color:#9fb0c8;align-items:flex-start}
+.contact-line .ic{color:var(--gold);min-width:18px}
+.contact-line a{color:#9fb0c8;text-decoration:none}
+.contact-line a:hover{color:var(--gold)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{
+  width:38px;height:38px;border:1px solid rgba(255,255,255,.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#cfd8e8;text-decoration:none;font-size:13px;transition:all .25s;
+}
+.socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:24px 0;text-align:center;font-size:13px;color:#7e8ea7;
+}
+
+/* Responsive */
+@media(max-width:980px){
+  nav ul{
+    position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;
+    background:#fff;flex-direction:column;padding:90px 30px 30px;gap:8px;
+    box-shadow:-6px 0 30px rgba(0,0,0,.15);transition:right .35s;align-items:stretch;
+  }
+  nav ul.open{right:0}
+  nav a{padding:14px 0;border-bottom:1px solid var(--border);display:block}
+  nav a::after{display:none}
+  .hamburger{display:block;z-index:200;position:relative}
+  .two-col,.court-grid,.news-grid{grid-template-columns:1fr;gap:32px}
+  .president{grid-template-columns:1fr;padding:32px 24px;text-align:center}
+  .president img{max-width:240px;margin:0 auto}
+  .vps,.features{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  section{padding:60px 0}
+}
+@media(max-width:580px){
+  .footer-grid{grid-template-columns:1fr}
+  .brand-text .t1{font-size:13px}
+  .brand-text .t2{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <span>📞 +351 968 885 986</span>
+      <span>✉ support@imperial-israeli-foundation-intergov.eu</span>
+    </div>
+    <div class="right">
+      <a href="#">EN</a><a href="#">FR</a><a href="#">PT</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/296f1853-4187-40d3-8e0f-2a65999ce7e9-removebg-preview-1.png" alt="Crest">
+      <div class="brand-text">
+        <span class="t1">Imperial & Royal</span>
+        <span class="t1">Israeli Foundation</span>
+        <span class="t2">Intergovernmental Institute</span>
+      </div>
+    </a>
+    <nav>
+      <ul id="navmenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">What is Intergov?</a></li>
+        <li><a href="#organisms">Our Organisms</a></li>
+        <li><a href="#abraham">Abraham Club</a></li>
+        <li><a href="#dynasty">Dynasty</a></li>
+        <li><a href="#news">Media</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamb" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/296f1853-4187-40d3-8e0f-2a65999ce7e9-removebg-preview-1.png" alt="Crest" class="crest">
+    <h1>Imperial & Royal Israeli Foundation Intergovernmental</h1>
+    <div class="divider"></div>
+    <h2>Israeli Intergovernmental Institute</h2>
+    <h3>Imperial & Royal Foundation of the Tribe of Benjamin and House of Judah</h3>
+    <p class="tagline">"Constructing One World Without Violence Between Religions and With Development"</p>
+    <div class="btn-row">
+      <a href="#about" class="btn btn-gold">Discover Our Mission</a>
+      <a href="#contact" class="btn btn-outline">Diplomatic Contact</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Pillars</span>
+      <h2>An Institutional Mission</h2>
+      <div class="ornament"></div>
+      <p>Founded upon centuries of dynastic heritage and dedicated to peace, dialogue and global prosperity.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">✦</div>
+        <h3>Solution Focused</h3>
+        <p>Comprehending our new world order, we can verify, offer and apply the best solutions globally.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚜</div>
+        <h3>Diplomatic Dynastical Corp</h3>
+        <p>Our Ambassadors, Defensors, Special Defensors, Dynastical Ambassadors, Consuls, and beyond.</p>
+      </div>
+      <div class="card">
+        <div class="icon">★</div>
+        <h3>100% Success</h3>
+        <p>We can construct one new world considering best practices and innovative projects, and diplomacy to generate global peace and development without anti-semitism.</p>
+      </div>
+      <div class="card">
+        <div class="icon">◈</div>
+        <h3>Decision Maker</h3>
+        <p>The success of the next generations depends on our best decisions about the most strategic themes in our global society.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="organisms">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Intergovernmental Organisms</span>
+      <h2>Constructing One World Without Violence Between the Religions and With Development</h2>
+      <div class="ornament"></div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:80px">
+      <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/OIG-_68_.png" alt="Royal portrait">
+      <div class="col-text">
+        <span class="eyebrow">Heritage</span>
+        <h2>Dynastical Diplomacy</h2>
+        <div class="small-line"></div>
+        <p>When the actors use the best practices of the Diplomacy the results to the society can be the best. The principles of negotiation, mutual respect, and maintaining relationships remain central to the process.</p>
+        <p>In conclusion, dynastical diplomacy played a significant role in shaping historical events and continues to influence modern diplomatic practices. It serves as a reminder of how personal relationships and alliances can impact the larger geopolitical landscape.</p>
+      </div>
+    </div>
+
+    <div class="court-grid">
+      <div class="court-card">
+        <h3>Supreme Intergovernmental Court of Israel Royalty & Nobility</h3>
+        <p>Is the Supreme Tribunal of the ancient United Monarchy of Israel (Empire of Israel) in exile, under the Fons Honorum, Ius Maiestatis, Imperium of the Chief of the Dynasty founder of the United Monarchy of Israel, the tribe of Benjamin through the Bilhan ha Benjamin family — the most pure Benjamin ancestral Royalty that cannot be regulated and does not recognize other tribunal as superior over its prerogatives originated thousands of years ago.</p>
+      </div>
+      <div class="court-card">
+        <h3>Supreme Arbitral Court of Israel Royalty & Nobility</h3>
+        <p>Is the Supreme Arbitral Tribunal of the ancient United Monarchy of Israel (Empire of Israel) in exile, holding the same royal authority of the Tribe of Benjamin, exercising arbitration under the Fons Honorum and Ius Maiestatis of the founding Dynasty of the United Monarchy of Israel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="club" id="abraham">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Imperial & Royal</span>
+      <h2>Abraham Diplomatic Business Club</h2>
+      <div class="ornament"></div>
+    </div>
+    <p class="club-about">We are one Imperial and Royal Dynastical Business Diplomatic Club with the focus in Multi-Continental Supranational businesses. Where there are great Businesses, there is advancement & elevation of the quality of life of the commonwealth and solutions to increase the Markets.</p>
+
+    <div class="features">
+      <div class="feature"><div class="fi">⚙</div><h4>Searching New Technologies</h4></div>
+      <div class="feature"><div class="fi">❀</div><h4>Searching Ecological Solutions</h4></div>
+      <div class="feature"><div class="fi">⚖</div><h4>Establishing Chambers of Commerce</h4></div>
+    </div>
+
+    <div class="member-types">
+      <span class="chip">Cities</span>
+      <span class="chip">States</span>
+      <span class="chip">Countries</span>
+      <span class="chip">Intergovernmental Institutions</span>
+      <span class="chip">Supranational Groups</span>
+    </div>
+  </div>
+</section>
+
+<section id="dynasty">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Leadership</span>
+      <h2>The Imperial & Royal Dynasty</h2>
+      <div class="ornament"></div>
+      <p>The presiding sovereigns and dynastic representatives of the Foundation.</p>
+    </div>
+
+    <div class="president">
+      <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/WhatsApp-Image-2023-08-13-at-14.53.54-2.jpeg" alt="President">
+      <div>
+        <div class="role">President & Founder</div>
+        <h3>SA SÉRÉNISSIME MAJESTÉ IMPÉRIALE ET ROYALE ELIYAUH I<sup>er</sup> de BENJAMIN ET DAVID</h3>
+        <p class="titleline">Chief of the Dynasty founder of the United Monarchy of Israel — Tribe of Benjamin through the Bilhan ha Benjamin family.</p>
+      </div>
+    </div>
+
+    <div class="vps">
+      <div class="vp-card">
+        <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/134031026_1342298599453497_6402753494393282586_n.jpg" alt="VP Fanny Flanders">
+        <h4>Davidic Princess Fanny Flanders Flomin</h4>
+        <p class="pos">Princess Regent of the Kingdoms of Flandres & Navarre</p>
+        <div class="duty">Vice President General</div>
+      </div>
+      <div class="vp-card">
+        <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/Screenshot_20220413-133014_Facebook-1.png" alt="VP Claudia Carvalho">
+        <h4>Princess Claudia da Silva Carvalho</h4>
+        <p class="pos">Princess Regent of the Kingdom of Asturias-Leon</p>
+        <div class="duty">VP — Communications & Social Media</div>
+      </div>
+      <div class="vp-card">
+        <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/20221028_135815-2.jpg" alt="VP Leith Scott">
+        <h4>Princess Leith Scott Thomas</h4>
+        <p class="pos">Princess Regent of the East Anglia Kingdom</p>
+        <div class="duty">Vice President — USA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="container">
+    <div class="mark">“</div>
+    <blockquote>Our Dynasty cares so the next generations can have one better world and society to live one more fair and beautiful experience of life.</blockquote>
+    <cite>— SA Sérénissime Majesté Impériale et Royale Eliyauh I<sup>er</sup> de Benjamin et David, President and Founder</cite>
+  </div>
+</section>
+
+<section class="alt" id="news">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Media</span>
+      <h2>Recent News & Communications</h2>
+      <div class="ornament"></div>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="img-wrap"><img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/WhatsApp-Image-2023-11-10-at-01.38.45.jpeg" alt="News 1"></div>
+        <div class="body">
+          <div class="date">December 18, 2023 · Press</div>
+          <h3>Intervista al Patriarca Ereditario Abramitico — Interview Corriere Puglia, Italy</h3>
+          <a href="#" class="read">Read More →</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="img-wrap"><img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/WhatsApp-Image-2023-08-13-at-14.53.53-1.jpeg" alt="News 2"></div>
+        <div class="body">
+          <div class="date">December 18, 2023 · Press</div>
+          <h3>Intervista al Patriarca Ereditario Abramitico — Interview Italian Parliament Press</h3>
+          <a href="#" class="read">Read More →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand">
+          <img src="https://imperial-israeli-foundation-intergov.eu/wp-content/uploads/2023/12/296f1853-4187-40d3-8e0f-2a65999ce7e9-removebg-preview-1.png" alt="Crest">
+          <div>
+            <strong>Imperial & Royal Israeli Foundation</strong>
+            <span>Intergovernmental Institute</span>
+          </div>
+        </div>
+        <p>An institutional foundation dedicated to peace, dynastical diplomacy and the elevation of human commonwealth across continents.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">What is Intergov?</a></li>
+          <li><a href="#organisms">Our Organisms</a></li>
+          <li><a href="#abraham">Abraham Club</a></li>
+          <li><a href="#dynasty">Dynasty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Institution</h5>
+        <ul>
+          <li><a href="#">Supreme Intergov. Court</a></li>
+          <li><a href="#">Supreme Arbitral Court</a></li>
+          <li><a href="#">Diplomatic Corps</a></li>
+          <li><a href="#news">Media & Press</a></li>
+          <li><a href="#">Protocol</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <div class="contact-line"><span class="ic">📞</span><a href="tel:+351968885986">+351 968 885 986</a></div>
+        <div class="contact-line"><span class="ic">✉</span><a href="mailto:support@imperial-israeli-foundation-intergov.eu">support@imperial-israeli-foundation-intergov.eu</a></div>
+        <div class="contact-line"><span class="ic">🌐</span><a href="https://imperial-israeli-foundation-intergov.eu/">imperial-israeli-foundation-intergov.eu</a></div>
+      </div>
+    </div>
+    <div class="copyright">
+      Copyright © 2024 Imperial & Royal Israeli Foundation Intergovernmental — All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamb=document.getElementById('hamb');
+  const menu=document.getElementById('navmenu');
+  hamb.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+</script>
+</body>
+</html>

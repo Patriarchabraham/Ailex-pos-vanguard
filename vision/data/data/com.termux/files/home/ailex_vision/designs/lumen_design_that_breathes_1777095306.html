@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — Design that breathes</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --bg-2: #111118;
+    --surface: #15151d;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --accent: #c2f542;
+    --accent-2: #7c5cff;
+    --gradient: linear-gradient(135deg, #c2f542 0%, #7c5cff 100%);
+    --radius: 14px;
+    --radius-lg: 24px;
+    --shadow: 0 20px 60px -20px rgba(124, 92, 255, 0.4);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(11, 11, 15, 0.7);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  nav.scrolled {
+    border-bottom-color: var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--gradient);
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+  }
+
+  .nav-cta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0b0f;
+  }
+
+  .btn-primary:hover {
+    background: #d3ff5e;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(194, 245, 66, 0.5);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-large {
+    padding: 16px 28px;
+    font-size: 1rem;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 160px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  h1 .gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    margin-top: 80px;
+    position: relative;
+  }
+
+  .preview-card {
+    background: linear-gradient(180deg, var(--bg-2), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .preview-bar span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .preview-bar span:first-child { background: #ff5f57; }
+  .preview-bar span:nth-child(2) { background: #febc2e; }
+  .preview-bar span:nth-child(3) { background: #28c840; }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .preview-tile {
+    aspect-ratio: 1.4;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .preview-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(194, 245, 66, 0.3);
+  }
+
+  .tile-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--gradient);
+    opacity: 0.9;
+  }
+
+  .tile-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tile-bar {
+    height: 6px;
+    border-radius: 4px;
+    background: var(--border);
+  }
+
+  .tile-bar.short { width: 60%; }
+  .tile-bar.medium { width: 80%; }
+
+  /* SECTION */
+  section {
+    padding: 100px 0;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+
+  .section-eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: all 0.3s ease;
+  }
+
+  .feature:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.15);
+    background: var(--bg-2);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(124, 92, 255, 0.15);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .feature h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .feature p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* STATS */
+  .stats {
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 40px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 56px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    position: relative;
+  }
+
+  .testimonial-quote {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gradient);
+  }
+
+  .author-info {
+    text-align: left;
+  }
+
+  .author-name {
+    font-weight: 600;
+  }
+
+  .author-role {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, rgba(124, 92, 255, 0.15), rgba(194, 245, 66, 0.08));
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 80px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(194, 245, 66, 0.1), transparent 50%);
+  }
+
+  .cta-card > * {
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 0 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    color: var(--text-muted);
+    margin-top: 12px;
+    max-width: 280px;
+    font-size: 0.95rem;
+  }
+
+  .footer-col h4 {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--text);
+  }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .preview-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    section { padding: 70px 0; }
+    .hero { padding: 130px 0 60px; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-actions .btn { width: 100%; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * { animation: fadeUp 0.8s ease backwards; }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-visual { animation: fadeUp 1s ease 0.5s backwards; }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      Lumen
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#stats">Customers</a></li>
+      <li><a href="#testimonial">Stories</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Sign in</a>
+      <a href="#" class="btn btn-primary">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      New · Lumen 2.0 is now available
+    </div>
+    <h1>Design that <span class="gradient-text">breathes</span><br/>built for modern teams.</h1>
+    <p class="hero-sub">A unified workspace where designers, engineers, and product teams ship beautiful work — faster than ever.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary btn-large">Start free trial →</a>
+      <a href="#" class="btn btn-ghost btn-large">Watch demo</a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="preview-card">
+        <div class="preview-bar">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="preview-grid">
+          <div class="preview-tile">
+            <div class="tile-icon"></div>
+            <div class="tile-bars">
+              <div class="tile-bar"></div>
+              <div class="tile-bar medium"></div>
+              <div class="tile-bar short"></div>
+            </div>
+          </div>
+          <div class="preview-tile">
+            <div class="tile-icon" style="background: linear-gradient(135deg,#7c5cff,#c2f542);"></div>
+            <div class="tile-bars">
+              <div class="tile-bar"></div>
+              <div class="tile-bar short"></div>
+              <div class="tile-bar medium"></div>
+            </div>
+          </div>
+          <div class="preview-tile">
+            <div class="tile-icon"></div>
+            <div class="tile-bars">
+              <div class="tile-bar medium"></div>
+              <div class="tile-bar"></div>
+              <div class="tile-bar short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Why Lumen</div>
+      <h2>Everything you need.<br/>Nothing you don't.</h2>
+      <p class="section-sub">Built from the ground up to remove friction and let your team do their best work.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning fast</h3>
+        <p>Sub-second load times across every device. Built on modern infrastructure that scales with you.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◇</div>
+        <h3>Pixel perfect</h3>
+        <p>Crafted components and design tokens that maintain consistency across your entire product.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚙</div>
+        <h3>Built to scale</h3>
+        <p>From startup to enterprise, Lumen grows with your team without sacrificing speed.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⌘</div>
+        <h3>Powerful shortcuts</h3>
+        <p>Keyboard-first workflows. Get more done with less clicks and never break your flow.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⟐</div>
+        <h3>Real-time sync</h3>
+        <p>Collaborate seamlessly. See changes as they happen and never worry about merge conflicts.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚿</div>
+        <h3>Secure by default</h3>
+        <p>SOC 2 Type II certified, end-to-end encryption, and granular permissions out of the box.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats" class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-num">120k+</div>
+        <div class="stat-label">Active teams</div>
+      </div>
+      <div>
+        <div class="stat-num">99.99%</div>
+        <div class="stat-label">Uptime SLA</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9/5</div>
+        <div class="stat-label">Customer rating</div>
+      </div>
+      <div>
+        <div class="stat-num">2.4M</div>
+        <div class="stat-label">Projects shipped</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonial">
+  <div class="container">
+    <div class="testimonial">
+      <p class="testimonial-quote">"Lumen completely transformed how our team ships product. It's the rare tool that feels obvious the moment you start using it — and indispensable a week later."</p>
+      <div class="testimonial-author">
+        <div class="avatar"></div>
+        <div class="author-info">
+          <div class="author-name">Maya Chen</div>
+          <div class="author-role">Head of Design, Northwave</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <h2>Ready to ship better, faster?</h2>
+      <p class="section-sub" style="max-width:500px;margin:16px auto 32px;">Start your 14-day trial. No credit card required.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary btn-large">Get started free →</a>
+        <a href="#" class="btn btn-ghost btn-large">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark"></span>
+          Lumen
+        </div>
+        <p>Design that breathes. Built for modern teams that care about craft.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lumen Labs, Inc. All rights reserved.</span>
+      <span>Made with care, everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+</body>
+</html>

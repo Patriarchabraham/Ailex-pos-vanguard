@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMA Prestige — Chi Siamo</title>
+<meta name="description" content="ROMA Prestige è nata dalla convinzione che ogni cammino conduce all'amore. Scopri la nostra missione, il nostro team e i valori che guidano ogni connessione autentica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roma-shared.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<style>
+/* HERO */
+.about-hero{position:relative;height:60vh;min-height:460px;display:flex;align-items:flex-end;overflow:hidden}
+.about-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=1920&q=85&auto=format&fit=crop') center/cover no-repeat;filter:brightness(.3)}
+.about-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,1) 0%,rgba(5,5,7,.4) 60%,transparent 100%)}
+.about-hero-cnt{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 56px 56px;width:100%}
+/* Mission */
+.mission-wrap{max-width:800px;margin:0 auto;text-align:center}
+.mission-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;font-style:italic;line-height:1.4;color:var(--cream);margin-bottom:24px}
+/* Values */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.value-card{padding:40px 28px;background:var(--panel);border:1px solid var(--border-s);text-align:center;transition:border-color .3s}
+.value-card:hover{border-color:var(--border)}
+.value-icon{font-size:2rem;margin-bottom:16px;display:block}
+.value-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:10px}
+.value-desc{font-size:.76rem;color:var(--muted2);line-height:1.8}
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.team-card{text-align:center}
+.team-img{width:120px;height:120px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:2px solid var(--border-s);transition:border-color .3s}
+.team-card:hover .team-img{border-color:var(--gold)}
+.team-img img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(20%);transition:filter .4s}
+.team-card:hover .team-img img{filter:grayscale(0)}
+.team-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:4px}
+.team-role{font-size:.65rem;letter-spacing:.12em;color:var(--gold-l);text-transform:uppercase;margin-bottom:8px}
+.team-bio{font-size:.72rem;color:var(--muted);line-height:1.7}
+/* Stats */
+.stats-about{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--noir)}
+.stat-about{text-align:center;padding:48px 20px;border:1px solid var(--border-s)}
+.stat-about-n{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:600;color:var(--gold-l);line-height:1;margin-bottom:8px}
+.stat-about-l{font-size:.6rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+/* Press */
+.press-grid{display:flex;gap:32px;align-items:center;justify-content:center;flex-wrap:wrap}
+.press-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--muted);letter-spacing:.1em;opacity:.5;transition:opacity .3s;cursor:default}
+.press-logo:hover{opacity:.8;color:var(--gold-l)}
+/* CTA */
+.about-cta{background:linear-gradient(135deg,var(--burgundy),var(--char));text-align:center;padding:80px 56px}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}.values-grid{grid-template-columns:1fr}.stats-about{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr}.about-hero-cnt{padding:0 20px 36px}}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="roma.html" class="logo">R<span>OMA</span><sub>PRESTIGE</sub></a>
+  <ul class="nav-l" id="navL">
+    <li><a href="roma.html#cammini">I Cammini</a></li>
+    <li><a href="roma.html#profili">Profili</a></li>
+    <li><a href="roma-serata.html">Serate</a></li>
+    <li><a href="roma-chi-siamo.html" style="color:var(--gold-l)">Chi Siamo</a></li>
+    <li><a href="roma-login.html" class="nav-acc">Accedi</a></li>
+    <li><a href="roma-onboarding.html" class="nav-cta">Iscriviti</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-cnt">
+    <div class="lbl">Chi Siamo</div>
+    <h1 class="h2" style="max-width:600px">La storia di <em>ROMA Prestige.</em></h1>
+    <p class="body-t">Nati nel 2021 a Roma, con una sola convinzione: che ogni cuore meriti la connessione giusta, al momento giusto, nel modo giusto.</p>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="sec" style="background:var(--noir)">
+  <div class="cnt">
+    <div class="mission-wrap" id="missionWrap">
+      <div class="lbl c" style="margin-bottom:20px">La Nostra Missione</div>
+      <p class="mission-quote">"Non cerchiamo di connettere profili. Cerchiamo di avvicinare persone. C'è una differenza enorme, e quella differenza è ROMA."</p>
+      <p style="font-size:.76rem;color:var(--muted);text-align:center;margin-bottom:32px">— Elisa Moretti, Co-Fondatrice</p>
+      <p class="body-t" style="text-align:center;margin:0 auto">ROMA Prestige è nata dall'osservazione che gli strumenti di incontro moderni trattano l'amore come un problema di ottimizzazione. Noi crediamo il contrario: l'amore è un cammino. Il nostro ruolo è creare le condizioni perché quel cammino abbia un inizio degno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="sec" style="background:var(--obsidian)">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="lbl c">I Nostri Valori</div>
+      <h2 class="h2" style="text-align:center">Cosa ci <em>guida.</em></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon">♡</span>
+        <div class="value-name">Autenticità</div>
+        <p class="value-desc">Ogni profilo è verificato. Ogni interazione è reale. Non tolleriamo finzione — né nei profili, né nelle connessioni, né nelle serate.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">✦</span>
+        <div class="value-name">Selezione</div>
+        <p class="value-desc">Siamo piccoli per scelta. Preferire la qualità alla quantità non è una limitazione: è il motivo per cui le nostre coppie trovano quello che cercano.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">◆</span>
+        <div class="value-name">Riservatezza</div>
+        <p class="value-desc">La tua privacy è assoluta. I tuoi dati non vengono mai venduti, condivisi o utilizzati al di fuori di ROMA. Punto.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">★</span>
+        <div class="value-name">Eleganza</div>
+        <p class="value-desc">Dall'interfaccia alle serate, ogni tocco è pensato per rispecchiare la cura e il rispetto che meriti in questa fase della vita.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">●</span>
+        <div class="value-name">Profondità</div>
+        <p class="value-desc">Preferiamo una connessione profonda a cento superficiali. Il nostro algoritmo pesa valori, stile di vita e cammino, non solo l'estetica.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">∞</span>
+        <div class="value-name">Cura</div>
+        <p class="value-desc">Il nostro team di concierge è disponibile per i membri Black. Non sei solo nel tuo cammino — siamo con te in ogni passo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-about">
+  <div class="stat-about">
+    <div class="stat-about-n" data-count="47000" data-suffix="+">0</div>
+    <div class="stat-about-l">Profili iscritti</div>
+  </div>
+  <div class="stat-about">
+    <div class="stat-about-n" data-count="12847" data-suffix="">0</div>
+    <div class="stat-about-l">Storie d'amore</div>
+  </div>
+  <div class="stat-about">
+    <div class="stat-about-n" data-count="8" data-suffix="">0</div>
+    <div class="stat-about-l">Città italiane</div>
+  </div>
+  <div class="stat-about">
+    <div class="stat-about-n" data-count="4" data-suffix="">0</div>
+    <div class="stat-about-l">Anni di storia</div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="sec" style="background:var(--noir)">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="lbl c">Il Team</div>
+      <h2 class="h2" style="text-align:center">Le persone <em>dietro ROMA.</em></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&q=85&auto=format&fit=crop&face" alt="Elisa Moretti" loading="lazy"></div>
+        <div class="team-name">Elisa Moretti</div>
+        <div class="team-role">Co-Fondatrice & CEO</div>
+        <p class="team-bio">Ex-consulente McKinsey, ha lasciato la finanza per costruire qualcosa che conta. Crede che l'amore sia l'unico KPI che vale davvero.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=85&auto=format&fit=crop&face" alt="Marco Ferretti" loading="lazy"></div>
+        <div class="team-name">Marco Ferretti</div>
+        <div class="team-role">Co-Fondatore & CTO</div>
+        <p class="team-bio">Ingegnere con un dottorato in psicologia computazionale. Ha costruito l'algoritmo di compatibilità di ROMA basandosi su 5 anni di ricerca.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=85&auto=format&fit=crop&face" alt="Valentina Greco" loading="lazy"></div>
+        <div class="team-name">Valentina Greco</div>
+        <div class="team-role">Head of Events</div>
+        <p class="team-bio">Sommelier e luxury event planner. Ogni serata ROMA porta la sua firma: un mix di eleganza italiana e intimità genuina.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=85&auto=format&fit=crop&face" alt="Andrea Ricci" loading="lazy"></div>
+        <div class="team-name">Andrea Ricci</div>
+        <div class="team-role">Head of Product</div>
+        <p class="team-bio">Designer con 15 anni di esperienza nel lusso. Ha plasmato l'identità visiva di ROMA: dove ogni dettaglio riflette rispetto per l'utente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="sec" style="background:var(--obsidian);padding:60px 56px">
+  <div class="cnt">
+    <div class="lbl c" style="margin-bottom:32px">Come parlano di noi</div>
+    <div class="press-grid">
+      <div class="press-logo">Il Corriere</div>
+      <div class="press-logo">La Repubblica</div>
+      <div class="press-logo">Vanity Fair</div>
+      <div class="press-logo">Vogue Italia</div>
+      <div class="press-logo">Il Sole 24 Ore</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="about-cta">
+  <div class="lbl c" style="margin-bottom:16px;justify-content:center">Unisciti a noi</div>
+  <h2 class="h2" style="text-align:center;color:var(--cream);margin-bottom:16px">Inizia il tuo <em>cammino.</em></h2>
+  <p class="body-t" style="text-align:center;margin:0 auto 36px">47.000 cuori hanno già trovato la loro direzione su ROMA Prestige. Il prossimo passo è il tuo.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <a href="roma-onboarding.html" class="btn-p">Iscriviti gratis ✦</a>
+    <a href="roma-serata.html" class="btn-g">Scopri le serate</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-g">
+    <div><div class="logo" style="margin-bottom:14px">R<span>OMA</span></div><p class="ft-d">Tutti i cammini per l'amore. Autenticità, eleganza e profondità al servizio del cuore italiano.</p><div class="ft-soc"><a class="soc" href="#">IG</a><a class="soc" href="#">FB</a><a class="soc" href="#">IN</a></div></div>
+    <div class="ft-c"><h4>Scopri</h4><ul><li><a href="roma.html#cammini">I Cammini</a></li><li><a href="roma.html#profili">Profili</a></li><li><a href="roma-serata.html">Serate</a></li></ul></div>
+    <div class="ft-c"><h4>Azienda</h4><ul><li><a href="roma-chi-siamo.html">Chi Siamo</a></li><li><a href="#">Lavora con noi</a></li><li><a href="#">Press</a></li></ul></div>
+    <div class="ft-c"><h4>Legale</h4><ul><li><a href="roma-privacy.html">Privacy</a></li><li><a href="#">Termini</a></li><li><a href="#">Cookie</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><div class="ft-cp">© 2026 ROMA Prestige S.r.l. · P.IVA 12345678901 · Roma</div><div class="ft-ci"><em>Roma</em> · <em>Milano</em> · <em>Firenze</em> · <em>Venezia</em> · <em>Napoli</em></div></div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+window.addEventListener('load',function(){
+  if(typeof gsap!=='undefined'){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('.about-hero-cnt>*',{opacity:0,y:24},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.14,delay:.2});
+    gsap.fromTo('#missionWrap',{opacity:0,y:30},{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#missionWrap',start:'top 82%',once:true}});
+    gsap.fromTo('.value-card',{opacity:0,y:24},{opacity:1,y:0,duration:.7,ease:'power2.out',stagger:.08,scrollTrigger:{trigger:'.values-grid',start:'top 82%',once:true}});
+    gsap.fromTo('.team-card',{opacity:0,y:24},{opacity:1,y:0,duration:.7,ease:'power2.out',stagger:.1,scrollTrigger:{trigger:'.team-grid',start:'top 84%',once:true}});
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const end=parseInt(el.dataset.count)||0,sfx=el.dataset.suffix||'',obj={v:0};
+      gsap.to(obj,{v:end,duration:2.2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},onUpdate(){el.textContent=Math.round(obj.v).toLocaleString('it-IT')+sfx;},onComplete(){el.textContent=end.toLocaleString('it-IT')+sfx;}});
+    });
+  }
+  if(typeof Lenis!=='undefined'){const l=new Lenis({duration:1.4});gsap?.ticker.add(t=>l.raf(t*1000));}
+  window.addEventListener('scroll',()=>document.getElementById('nav')?.classList.toggle('on',scrollY>50),{passive:true});
+  const ham=document.getElementById('ham'),navL=document.getElementById('navL');
+  ham?.addEventListener('click',()=>navL?.classList.toggle('open'));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+});
+function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(18px)';},3500);}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

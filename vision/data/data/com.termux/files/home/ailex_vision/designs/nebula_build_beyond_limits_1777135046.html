@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nebula — Build Beyond Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg: #050511;
+    --bg-2: #0a0a1f;
+    --accent: #6e3aff;
+    --accent-2: #00d4ff;
+    --accent-3: #ff3ea5;
+    --text: #ffffff;
+    --text-dim: rgba(255,255,255,0.65);
+    --glass: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.1);
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 5%;
+    backdrop-filter: blur(20px);
+    background: rgba(5,5,17,0.6);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+  
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(110,58,255,0.5);
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    background: var(--bg);
+    border-radius: 4px;
+  }
+  
+  nav ul {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  
+  nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav a:hover { color: var(--text); }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent-2);
+    transition: width 0.3s;
+  }
+  nav a:hover::after { width: 100%; }
+  
+  .btn {
+    padding: 12px 26px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    color: white;
+    box-shadow: 0 8px 32px rgba(110,58,255,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(110,58,255,0.6);
+  }
+  
+  .btn-ghost {
+    background: var(--glass);
+    color: white;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent-2);
+    background: rgba(0,212,255,0.1);
+  }
+  
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .hamburger span {
+    width: 26px; height: 2px;
+    background: white;
+    transition: 0.3s;
+  }
+  
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 5% 80px;
+    position: relative;
+    text-align: center;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(110,58,255,0.3), transparent 70%);
+    top: 20%; left: 50%;
+    transform: translateX(-50%);
+    filter: blur(80px);
+    z-index: 0;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+  }
+  
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #b8b8ff 50%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .hero p {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--text-dim);
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+  
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .hero-stats {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+  
+  /* SECTIONS */
+  section {
+    padding: 120px 5%;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 70px;
+  }
+  
+  .section-tag {
+    display: inline-block;
+    color: var(--accent-2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  
+  .section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .section-header p {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+  }
+  
+  /* FEATURES */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  
+  .feature-card {
+    padding: 36px 32px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(110,58,255,0.4);
+    background: rgba(110,58,255,0.05);
+    box-shadow: 0 20px 60px rgba(110,58,255,0.2);
+  }
+  .feature-card:hover::before { opacity: 1; }
+  
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(110,58,255,0.2), rgba(0,212,255,0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border: 1px solid rgba(110,58,255,0.3);
+  }
+  .feature-icon svg {
+    width: 26px; height: 26px;
+    stroke: var(--accent-2);
+  }
+  
+  .feature-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  
+  .feature-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+  
+  /* SHOWCASE */
+  .showcase {
+    background: linear-gradient(180deg, transparent, rgba(110,58,255,0.05), transparent);
+  }
+  
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  
+  .showcase-visual {
+    position: relative;
+    height: 480px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(110,58,255,0.15), rgba(0,212,255,0.1));
+    border: 1px solid var(--border);
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+  
+  .showcase-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(110,58,255,0.5), transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(0,212,255,0.4), transparent 50%);
+    animation: float 8s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(180deg); }
+  }
+  
+  .code-window {
+    position: absolute;
+    bottom: 30px; right: 30px;
+    width: 75%;
+    background: rgba(10,10,31,0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    backdrop-filter: blur(20px);
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.78rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .code-dots {
+    display: flex; gap: 6px;
+    margin-bottom: 12px;
+  }
+  .code-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #ffbd2e; }
+  .code-dots span:nth-child(3) { background: #28ca42; }
+  
+  .code-line { color: var(--text-dim); margin: 4px 0; }
+  .code-line .kw { color: #ff7eb6; }
+  .code-line .str { color: #82e3a3; }
+  .code-line .fn { color: var(--accent-2); }
+  
+  .showcase-text h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff, var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .showcase-text p {
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  
+  .check-list {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .check-list li {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-dim);
+  }
+  .check-list svg {
+    width: 20px; height: 20px;
+    color: var(--accent-2);
+    flex-shrink: 0;
+  }
+  
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .price-card {
+    padding: 40px 32px;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    transition: all 0.4s;
+    position: relative;
+  }
+  
+  .price-card.featured {
+    background: linear-gradient(180deg, rgba(110,58,255,0.15), rgba(255,255,255,0.03));
+    border-color: var(--accent);
+    transform: scale(1.04);
+    box-shadow: 0 20px 60px rgba(110,58,255,0.25);
+  }
+  
+  .price-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--accent-2);
+  }
+  .price-card.featured:hover { transform: translateY(-6px) scale(1.06); }
+  
+  .price-tag {
+    position: absolute;
+    top: -12px; right: 24px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  
+  .price-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  
+  .price-card .price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 16px 0 4px;
+  }
+  .price-card .price span {
+    font-size: 1rem;
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+  
+  .price-desc {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+  
+  .price-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .price-features li {
+    padding: 8px 0;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+  
+  .price-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 140px 5%;
+  }
+  
+  .cta-box {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, rgba(110,58,255,0.2), rgba(255,62,165,0.1));
+    border: 1px solid rgba(110,58,255,0.3);
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.3), transparent 70%);
+    top: -150px; right: -100px;
+    filter: blur(60px);
+  }
+  
+  .cta-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 18px;
+    position: relative;
+    background: linear-gradient(135deg, #fff, var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .cta-box p {
+    color: var(--text-dim);
+    margin-bottom: 36px;
+    position: relative;
+    font-size: 1.1rem;
+  }
+  
+  /* FOOTER */
+  footer {
+    padding: 60px 5% 30px;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+  }
+  
+  .footer-col h4 {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: var(--text-dim);
+  }
+  
+  .footer-col ul { list-style: none; }
+  .footer-col a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.92rem;
+    line-height: 2.2;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: white; }
+  
+  .footer-about p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-top: 16px;
+    max-width: 320px;
+  }
+  
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav ul, header .btn { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .showcase-grid { grid-template-columns: 1fr; gap: 40px; }
+    .showcase-visual { height: 360px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .price-card.featured { transform: scale(1); }
+    section { padding: 80px 5%; }
+    .cta-box { padding: 60px 24px; }
+    
+    nav.mobile-open ul {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: rgba(5,5,17,0.95);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header id="header">
+  <div class="logo">
+    <div class="logo-mark"></div>
+    Nebula
+  </div>
+  <nav id="nav">
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#showcase">Platform</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#cta" class="btn btn-primary">Get Started →</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge reveal">
+      <span class="badge-dot"></span>
+      New: AI Workflows v3.0 is now live
+    </div>
+    <h1 class="reveal">Build beyond limits.<br>Ship at light speed.</h1>
+    <p class="reveal">The next-generation platform for teams who refuse to compromise. Design, deploy and scale — all in one orbit.</p>
+    <div class="hero-cta reveal">
+      <a href="#cta" class="btn btn-primary">Start free trial →</a>
+      <a href="#showcase" class="btn btn-ghost">▶ Watch demo</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <div class="stat-num" data-count="50000">0</div>
+        <div class="stat-label">Active builders</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="99">0</div>
+        <div class="stat-label">% Uptime SLA</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="120">0</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="4">0</div>
+        <div class="stat-label">B+ Requests/mo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-header reveal">
+    <div class="section-tag">— Features</div>
+    <h2>Everything you need. Nothing you don't.</h2>
+    <p>A complete toolkit forged for modern product teams.</p>
+  </div>
+  <div class="features">
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <h3>Lightning Fast</h3>
+      <p>Edge-deployed infrastructure delivers sub-50ms responses anywhere on Earth.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <h3>Bank-Grade Security</h3>
+      <p>SOC 2 Type II, end-to-end encryption, zero-trust architecture by default.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      </div>
+      <h3>AI Native</h3>
+      <p>Built-in models, vector search and intelligent automations out of the box.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+      </div>
+      <h3>Modular Stack</h3>
+      <p>Compose your perfect workflow. 200+ integrations, infinite possibilities.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      </div>
+      <h3>Real-Time Insights</h3>
+      <p>Live dashboards and predictive analytics keep your team informed always.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      </div>
+      <h3>Built for Teams</h3>
+      <p>Granular roles, audit trails and seamless collaboration at any scale.</p>
+    </div>
+  </div>
+</section>
+
+<section id="showcase" class="showcase">
+  <div class="showcase-grid">
+    <div class="showcase-visual reveal">
+      <div class="code-window">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <div class="code-line"><span class="kw">import</span> { Nebula } <span class="kw">from</span> <span class="str">'@nebula/core'</span></div>
+        <div class="code-line"></div>
+        <div class="code-line"><span class="kw">const</span> app = <span class="fn">Nebula.create</span>({</div>
+        <div class="code-line">  region: <span class="str">'global'</span>,</div>
+        <div class="code-line">  ai: <span class="kw">true</span>,</div>
+        <div class="code-line">  scale: <span class="str">'auto'</span></div>
+        <div class="code-line">})</div>
+        <div class="code-line"></div>
+        <div class="code-line"><span class="kw">await</span> app.<span class="fn">deploy</span>() <span style="color:#666">// 🚀</span></div>
+      </div>
+    </div>
+    <div class="showcase-text reveal">
+      <div class="section-tag">— Platform</div>
+      <h2>From idea to production in minutes.</h2>
+      <p>Stop juggling tools. Nebula unifies your entire stack into one cohesive platform that scales as you grow.</p>
+      <ul class="check-list">
+        <li>
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          One-command deploys to global edge
+        </li>
+        <li>
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Auto-scaling infrastructure
+        </li>
+        <li>
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Real-time monitoring & alerts
+        </li>
+        <li>
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Full TypeScript support
+        </li>
+      </ul>
+      <a href="#cta" class="btn btn-primary">Explore platform →</a>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-header reveal">
+    <div class="section-tag">— Pricing</div>
+    <h2>Simple plans. Powerful results.</h2>
+    <p>Start free. Upgrade when you're ready. No hidden fees, ever.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <h3>Starter</h3>
+      <div class="price">$0<span>/mo</span></div>
+      <p class="price-desc">For solo builders & side projects.</p>
+      <ul class="price-features">
+        <li>1 project</li>
+        <li>10K requests/mo</li>
+        <li>Community support</li>
+        <li>Basic analytics</li>
+      </ul>
+      <a href="#" class="btn btn-ghost">Get started</a>
+    </div>
+    <div class="price-card featured reveal">
+      <span class="price-tag">POPULAR</span>
+      <h3>Pro</h3>
+      <div class="price">$29<span>/mo</span></div>
+      <p class="price-desc">For growing teams & startups.</p>
+      <ul class="price-features">
+        <li>Unlimited projects</li>
+        <li>1M requests/mo</li>
+        <li>Priority support</li>
+        <li>Advanced AI features</li>
+        <li>Team collaboration</li>
+      </ul>
+      <a href="#" class="btn btn-primary">Start free trial</a>
+    </div>
+    <div class="price-card reveal">
+      <h3>Enterprise</h3>
+      <div class="price">Custom</div>
+      <p class="price-desc">For organizations at scale.</p>
+      <ul class="price-features">
+        <li>Unlimited everything</li>
+        <li>Dedicated infrastructure</li>
+        <li>24/7 white-glove support</li>
+        <li>Custom SLA</li>
+        <li>SOC 2 compliance</li>
+      </ul>
+      <a href="#" class="btn btn-ghost">Contact sales</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="cta-box reveal">
+    <h2>Ready to ship faster?</h2>
+    <p>Join 50,000+ teams already building the future on Nebula.</p>
+    <div class="hero-cta" style="position:relative;">
+      <a href="#" class="btn btn-primary">Start free trial →</a>
+      <a href="#" class="btn btn-ghost">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-col footer-about">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        Nebula
+      </div>
+      <p>The next-generation platform for teams who refuse to compromise on speed, scale or design.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Changelog</a></li>
+        <li><a href="#">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">API</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Nebula Inc. All rights reserved.</span>
+    <span>Built with ⚡ on the edge.</span>
+  </div>
+</footer>
+
+<script>
+  // PARTICLES
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  
+  class Particle {
+    constructor() {
+      this.reset();
+      this.y = Math.random() * canvas.height;
+    }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedY = Math.random() * 0.5 + 0.1;
+      this.speedX = (Math.random() - 0.5) * 0.2;
+      this.opacity = Math.random() * 0.6 + 0.2;
+      this.color = Math.random() > 0.5 ? '110,58,255' : '0,212,255';
+    }
+    update() {
+      this.y -= this.speedY;
+      this.x += this.speedX;
+      if (this.y < -10) this.reset(), this.y = canvas.height + 10;
+      if (this.x < -10 || this.x > canvas.width + 10) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = `rgba(${this.color}, 0.8)`;
+      ctx.fill();
+    }
+  }
+  
+  for (let i = 0; i < 120; i++) particles.push(new Particle());
+  
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    
+    // Connect close particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(110,58,255,${0.15 * (1 - dist/120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    
+    requestAnimationFrame(animate);
+  }
+  animate();
+  
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  
+  // STATS COUNTER
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        const duration = 2000;
+        const start = performance.now();
+        const suffix = target > 1000 ? 'K+' : (target === 99 ? '.9' : (target < 10 ? 'B+' : '+'));
+        const displayTarget = target > 1000 ? target/1000 : target;
+        
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.floor(eased * displayTarget);
+          el.textContent = val + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  document.querySelectorAll('.stat-num').forEach(el => statObserver.observe(el));
+  
+  // HEADER SCROLL
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.style.background = 'rgba(5,5,17,0.85)';
+      header.style.padding = '14px 5%';
+    } else {
+      header.style.background = 'rgba(5,5,17,0.6)';
+      header.style.padding = '20px 5%';
+    }
+  });
+  
+  // MOBILE MENU
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav').classList.toggle('mobile-open');
+  });
+  
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('nav').classList.remove('mobile-open');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "ailex-pilot",
+  "displayName": "AILEX Pilot",
+  "description": "AI co-pilot for software engineering — 33 agents, Claude Opus/Sonnet/Haiku",
+  "version": "1.0.0",
+  "publisher": "ailex",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "ailex.ask",     "title": "AILEX: Ask about selected code" },
+      { "command": "ailex.fix",     "title": "AILEX: Fix selected code" },
+      { "command": "ailex.explain", "title": "AILEX: Explain selected code" },
+      { "command": "ailex.tests",   "title": "AILEX: Generate tests for selection" },
+      { "command": "ailex.cost",    "title": "AILEX: Show cost report" }
+    ],
+    "keybindings": [
+      { "command": "ailex.ask",     "key": "ctrl+shift+a", "mac": "cmd+shift+a" },
+      { "command": "ailex.fix",     "key": "ctrl+shift+f", "mac": "cmd+shift+f" },
+      { "command": "ailex.explain", "key": "ctrl+shift+e", "mac": "cmd+shift+e" }
+    ],
+    "configuration": {
+      "title": "AILEX Pilot",
+      "properties": {
+        "ailex.apiKey":        { "type": "string", "description": "Anthropic API key" },
+        "ailex.projectDir":    { "type": "string", "description": "Project root directory" },
+        "ailex.sessionBudget": { "type": "number", "default": 5.0, "description": "Session budget in USD" },
+        "ailex.format":        { "type": "string", "default": "concise", "enum": ["full","concise","json"] }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch":   "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0"
+  }
+}

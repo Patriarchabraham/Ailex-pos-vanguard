@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMA Prestige — I tuoi Match</title>
+<meta name="description" content="Scopri i tuoi match su ROMA Prestige. Profili selezionati per affinità, eleganza e destino. Messaggia, prenota serate e vivi il tuo cammino verso l'amore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roma-shared.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<style>
+body{padding-top:0}
+.dash-layout{display:grid;grid-template-columns:260px 1fr 300px;min-height:100vh;padding-top:64px}
+/* SIDEBAR */
+.sidebar{background:var(--noir);border-right:1px solid var(--border-s);padding:32px 20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.sidebar-user{display:flex;align-items:center;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--border-s);border-radius:var(--r);margin-bottom:16px}
+.user-avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);flex-shrink:0}
+.user-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.user-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:500;color:var(--cream)}
+.user-plan{font-size:.56rem;letter-spacing:.12em;color:var(--gold-l);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);font-size:.72rem;color:var(--muted2);transition:all .3s;cursor:pointer;text-decoration:none}
+.nav-item:hover{background:var(--panel);color:var(--ivory)}
+.nav-item.active{background:rgba(176,144,40,.08);border:1px solid var(--border-s);color:var(--gold-l)}
+.nav-item-icon{font-size:1rem;width:20px;text-align:center}
+.nav-divider{height:1px;background:var(--border-s);margin:8px 0}
+.sidebar-footer{margin-top:auto;padding-top:16px;border-top:1px solid var(--border-s)}
+.logout-btn{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r);font-size:.68rem;color:var(--muted);cursor:pointer;transition:color .3s;background:none;border:none;width:100%;font-family:'Montserrat',sans-serif}
+.logout-btn:hover{color:var(--rose)}
+/* MAIN */
+.dash-main{padding:32px 36px;background:var(--obsidian)}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.dash-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--cream)}
+.dash-title span{font-style:italic;color:var(--gold-l)}
+.filter-bar{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.filter-btn{padding:8px 18px;border:1px solid var(--border-s);background:transparent;color:var(--muted2);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;cursor:pointer;transition:all .3s;font-family:'Montserrat',sans-serif}
+.filter-btn.active{border-color:var(--gold);color:var(--gold-l);background:rgba(176,144,40,.08)}
+.filter-btn:hover{border-color:var(--border);color:var(--ivory)}
+/* Match cards */
+.matches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.match-card{position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .3s}
+.match-card:hover{transform:translateY(-4px)}
+.match-img{aspect-ratio:3/4;overflow:hidden}
+.match-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.match-card:hover .match-img img{transform:scale(1.06)}
+.match-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,.9) 0%,transparent 55%)}
+.match-info{position:absolute;bottom:0;left:0;right:0;padding:16px 14px}
+.match-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--cream)}
+.match-detail{font-size:.6rem;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+.match-tag{display:inline-block;background:rgba(88,10,24,.6);border:1px solid var(--border-s);padding:2px 8px;font-size:.52rem;color:var(--gold-l);border-radius:1px;margin-top:6px}
+.match-compat{position:absolute;top:10px;right:10px;background:var(--burgundy);border:1px solid var(--border);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:600;color:var(--gold-p)}
+.match-actions{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .3s}
+.match-card:hover .match-actions{opacity:1}
+.match-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(5,5,7,.7);color:var(--ivory);font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;backdrop-filter:blur(8px)}
+.match-btn.like:hover{border-color:var(--rose);color:var(--rose);background:rgba(190,74,98,.2)}
+.match-btn.msg:hover{border-color:var(--gold);color:var(--gold)}
+/* RIGHT PANEL */
+.dash-right{background:var(--noir);border-left:1px solid var(--border-s);padding:28px 20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+.panel-title{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.panel-title::before{content:'';width:20px;height:1px;background:var(--gold)}
+/* Upcoming events */
+.event-mini{border:1px solid var(--border-s);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;transition:border-color .3s;cursor:pointer}
+.event-mini:hover{border-color:var(--border)}
+.event-date-box{width:42px;height:42px;background:var(--burgundy);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.event-date-d{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold-p);line-height:1}
+.event-date-m{font-size:.5rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.event-info-title{font-size:.76rem;color:var(--cream);margin-bottom:3px}
+.event-info-city{font-size:.62rem;color:var(--muted)}
+/* Messages preview */
+.msg-preview{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-s);cursor:pointer;transition:all .3s}
+.msg-preview:hover{padding-left:8px}
+.msg-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1.5px solid var(--border-s)}
+.msg-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.msg-name{font-size:.76rem;color:var(--cream);margin-bottom:2px}
+.msg-text{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.msg-time{font-size:.58rem;color:var(--muted);margin-left:auto;flex-shrink:0}
+.msg-badge{width:8px;height:8px;background:var(--rose);border-radius:50%;margin-left:8px;flex-shrink:0}
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat-mini{text-align:center;padding:14px 8px;border:1px solid var(--border-s);border-radius:var(--r)}
+.stat-mini-n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--gold-l)}
+.stat-mini-l{font-size:.56rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+/* Mobile */
+@media(max-width:1100px){.dash-right{display:none}}
+@media(max-width:768px){.dash-layout{grid-template-columns:1fr;padding-top:64px}.sidebar{display:none}.dash-main{padding:20px}.matches-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+<nav id="nav" style="z-index:1001">
+  <a href="roma.html" class="logo">R<span>OMA</span><sub>PRESTIGE</sub></a>
+  <ul class="nav-l" id="navL">
+    <li><a href="#" class="active">I miei Match</a></li>
+    <li><a href="roma-serata.html">Serate</a></li>
+    <li><a href="roma-chi-siamo.html">Chi Siamo</a></li>
+    <li><a href="roma-login.html" class="nav-acc">Esci</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<div class="dash-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&q=85&auto=format&fit=crop&face" alt="Il mio profilo" loading="eager">
+      </div>
+      <div>
+        <div class="user-name">Giulia M.</div>
+        <div class="user-plan">✦ Prestige</div>
+      </div>
+    </div>
+
+    <a href="#" class="nav-item active"><span class="nav-item-icon">♡</span> I miei Match</a>
+    <a href="#" class="nav-item" onclick="showToast('Messaggi — prossimamente')"><span class="nav-item-icon">✉</span> Messaggi <span style="background:var(--rose);color:white;font-size:.5rem;padding:2px 6px;border-radius:8px;margin-left:auto">3</span></a>
+    <a href="roma-serata.html" class="nav-item"><span class="nav-item-icon">★</span> Serate Esclusive</a>
+    <a href="#" class="nav-item" onclick="showToast('Profilo — prossimamente')"><span class="nav-item-icon">◎</span> Il mio Profilo</a>
+    <a href="#" class="nav-item" onclick="showToast('Preferenze — prossimamente')"><span class="nav-item-icon">⚙</span> Preferenze</a>
+    <div class="nav-divider"></div>
+    <a href="roma.html#membership" class="nav-item"><span class="nav-item-icon">◆</span> Upgrade a Black</a>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="window.location.href='roma-login.html'">
+        <span>→</span> Esci
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1 class="dash-title">I tuoi <span>Match</span></h1>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:4px">Profili selezionati per affinità con il tuo cammino · Milano e dintorni</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="filter-btn" onclick="showToast('Filtri avanzati — Prestige')" style="display:flex;align-items:center;gap:6px">⚙ Filtri</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active">Tutti</button>
+      <button class="filter-btn" onclick="filterCam(this,'affinita')">Affinità Profonda</button>
+      <button class="filter-btn" onclick="filterCam(this,'eleganza')">Eleganza Condivisa</button>
+      <button class="filter-btn" onclick="filterCam(this,'destino')">Il Destino</button>
+      <button class="filter-btn" onclick="filterCam(this,'online')">Online ora</button>
+    </div>
+
+    <div class="matches-grid" id="matchGrid">
+      <!-- Match cards — verified portrait images -->
+      <div class="match-card" data-cam="affinita">
+        <div class="match-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=85&auto=format&fit=crop&face" alt="Marco, 38" loading="lazy"></div>
+        <div class="match-overlay"></div>
+        <div class="match-actions">
+          <button class="match-btn like" title="Mi piace" onclick="likeMatch(this)">♡</button>
+          <button class="match-btn msg" title="Messaggio" onclick="showToast('Messaggio a Marco')">✉</button>
+        </div>
+        <div class="match-info">
+          <div class="match-name">Marco, 38</div>
+          <div class="match-detail">Chirurgo · Roma</div>
+          <div class="match-tag">✦ Affinità Profonda</div>
+        </div>
+        <div class="match-compat">94%</div>
+      </div>
+      <div class="match-card" data-cam="eleganza">
+        <div class="match-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=85&auto=format&fit=crop&face" alt="Luca, 42" loading="lazy"></div>
+        <div class="match-overlay"></div>
+        <div class="match-actions">
+          <button class="match-btn like" onclick="likeMatch(this)">♡</button>
+          <button class="match-btn msg" onclick="showToast('Messaggio a Luca')">✉</button>
+        </div>
+        <div class="match-info">
+          <div class="match-name">Luca, 42</div>
+          <div class="match-detail">Editore · Venezia</div>
+          <div class="match-tag">✦ Eleganza Condivisa</div>
+        </div>
+        <div class="match-compat">89%</div>
+      </div>
+      <div class="match-card" data-cam="destino">
+        <div class="match-img"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&q=85&auto=format&fit=crop&face" alt="Alessandro, 36" loading="lazy"></div>
+        <div class="match-overlay"></div>
+        <div class="match-actions">
+          <button class="match-btn like" onclick="likeMatch(this)">♡</button>
+          <button class="match-btn msg" onclick="showToast('Messaggio ad Alessandro')">✉</button>
+        </div>
+        <div class="match-info">
+          <div class="match-name">Alessandro, 36</div>
+          <div class="match-detail">Avvocato · Napoli</div>
+          <div class="match-tag">✦ Il Destino</div>
+        </div>
+        <div class="match-compat">91%</div>
+      </div>
+      <div class="match-card" data-cam="affinita">
+        <div class="match-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=85&auto=format&fit=crop&face" alt="Davide, 40" loading="lazy"></div>
+        <div class="match-overlay"></div>
+        <div class="match-actions">
+          <button class="match-btn like" onclick="likeMatch(this)">♡</button>
+          <button class="match-btn msg" onclick="showToast('Messaggio a Davide')">✉</button>
+        </div>
+        <div class="match-info">
+          <div class="match-name">Davide, 40</div>
+          <div class="match-detail">Imprenditore · Milano</div>
+          <div class="match-tag">✦ Affinità Profonda</div>
+        </div>
+        <div class="match-compat">87%</div>
+      </div>
+      <div class="match-card" data-cam="eleganza">
+        <div class="match-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=85&auto=format&fit=crop&face" alt="Riccardo, 44" loading="lazy"></div>
+        <div class="match-overlay"></div>
+        <div class="match-actions">
+          <button class="match-btn like" onclick="likeMatch(this)">♡</button>
+          <button class="match-btn msg" onclick="showToast('Messaggio a Riccardo')">✉</button>
+        </div>
+        <div class="match-info">
+          <div class="match-name">Riccardo, 44</div>
+          <div class="match-detail">Architetto · Firenze</div>
+          <div class="match-tag">✦ Eleganza Condivisa</div>
+        </div>
+        <div class="match-compat">85%</div>
+      </div>
+      <div class="match-card" data-cam="destino">
+        <div class="match-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=85&auto=format&fit=crop&face" alt="Filippo, 35" loading="lazy"></div>
+        <div class="match-overlay"></div>
+        <div class="match-actions">
+          <button class="match-btn like" onclick="likeMatch(this)">♡</button>
+          <button class="match-btn msg" onclick="showToast('Messaggio a Filippo')">✉</button>
+        </div>
+        <div class="match-info">
+          <div class="match-name">Filippo, 35</div>
+          <div class="match-detail">Medico · Torino</div>
+          <div class="match-tag">✦ Il Destino</div>
+        </div>
+        <div class="match-compat">92%</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="dash-right">
+    <div>
+      <div class="panel-title">Le mie statistiche</div>
+      <div class="stats-row">
+        <div class="stat-mini"><div class="stat-mini-n">24</div><div class="stat-mini-l">Match</div></div>
+        <div class="stat-mini"><div class="stat-mini-n">3</div><div class="stat-mini-l">Messaggi</div></div>
+        <div class="stat-mini"><div class="stat-mini-n">1</div><div class="stat-mini-l">Serata</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel-title">Serate imminenti</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="roma-serata.html" class="event-mini">
+          <div class="event-date-box"><div class="event-date-d">15</div><div class="event-date-m">Mag</div></div>
+          <div><div class="event-info-title">Soirée al Palazzo</div><div class="event-info-city">✦ Roma · ore 20:30</div></div>
+        </a>
+        <a href="roma-serata.html" class="event-mini">
+          <div class="event-date-box"><div class="event-date-d">22</div><div class="event-date-m">Mag</div></div>
+          <div><div class="event-info-title">Villa Medicea</div><div class="event-info-city">✦ Firenze · ore 19:00</div></div>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="panel-title">Messaggi recenti</div>
+      <div>
+        <div class="msg-preview">
+          <div class="msg-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&auto=format&fit=crop&face" alt="Marco" loading="lazy"></div>
+          <div style="flex:1;min-width:0"><div class="msg-name">Marco</div><div class="msg-text">Ciao Giulia, come stai? Pensavo...</div></div>
+          <div class="msg-time">18:42</div>
+          <div class="msg-badge"></div>
+        </div>
+        <div class="msg-preview">
+          <div class="msg-avatar"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&q=80&auto=format&fit=crop&face" alt="Alessandro" loading="lazy"></div>
+          <div style="flex:1;min-width:0"><div class="msg-name">Alessandro</div><div class="msg-text">Ci sei alla serata di Roma?</div></div>
+          <div class="msg-time">16:05</div>
+          <div class="msg-badge"></div>
+        </div>
+        <div class="msg-preview" style="border-bottom:none">
+          <div class="msg-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&face" alt="Luca" loading="lazy"></div>
+          <div style="flex:1;min-width:0"><div class="msg-name">Luca</div><div class="msg-text">Hai letto il libro che ti ho...</div></div>
+          <div class="msg-time">Ieri</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="toast"></div>
+
+<script>
+window.addEventListener('load',function(){
+  if(typeof gsap!=='undefined'){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('.match-card',{opacity:0,y:20},{opacity:1,y:0,duration:.6,ease:'power2.out',stagger:.08});
+  }
+  if(typeof Lenis!=='undefined'){
+    const l=new Lenis({duration:1.2});
+    gsap?.ticker.add(t=>l.raf(t*1000));
+  }
+  const ham=document.getElementById('ham'),navL=document.getElementById('navL');
+  ham?.addEventListener('click',()=>navL?.classList.toggle('open'));
+});
+
+function likeMatch(btn){
+  btn.textContent='♥';btn.style.color='var(--rose)';btn.style.borderColor='var(--rose)';
+  showToast('♥ Match aggiunto ai preferiti!');
+}
+
+function filterCam(btn,cam){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.match-card').forEach(c=>{
+    if(cam==='online'||!cam||c.dataset.cam===cam){c.style.display='block';}
+    else{c.style.display='none';}
+  });
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');if(!t)return;
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(18px)';},3200);
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

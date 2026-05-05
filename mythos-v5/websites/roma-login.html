@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMA Prestige — Accedi al tuo profilo</title>
+<meta name="description" content="Accedi al tuo profilo ROMA Prestige e ritrova le tue connessioni, i tuoi match e le serate esclusive in Italia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roma-shared.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<style>
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.login-bg{position:fixed;inset:0;background:url('https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=1920&q=80&auto=format&fit=crop') center/cover no-repeat;filter:brightness(.12);z-index:0}
+.login-card{position:relative;z-index:1;width:100%;max-width:460px;background:rgba(22,22,32,.92);border:1px solid var(--border-s);border-radius:4px;padding:48px 44px;backdrop-filter:blur(24px)}
+.login-logo{text-align:center;margin-bottom:36px}
+.login-logo .logo{justify-content:center;font-size:1.5rem}
+.login-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;text-align:center;margin-bottom:8px;color:var(--cream)}
+.login-sub{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:36px}
+.form-stack{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.login-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--burgundy),var(--crimson));border:none;color:var(--gold-p);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border-radius:var(--r);cursor:pointer;transition:opacity .3s,transform .2s;font-family:'Montserrat',sans-serif;margin-top:4px}
+.login-btn:hover{opacity:.88;transform:translateY(-2px)}
+.login-divider{display:flex;align-items:center;gap:14px;margin:20px 0}
+.login-divider span{font-size:.6rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--border-s)}
+.social-btns{display:flex;flex-direction:column;gap:10px}
+.social-btn{width:100%;padding:13px 20px;border:1px solid var(--border-s);background:transparent;color:var(--muted2);font-size:.68rem;letter-spacing:.12em;border-radius:var(--r);cursor:pointer;transition:all .3s;font-family:'Montserrat',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+.social-btn:hover{border-color:var(--border);color:var(--ivory)}
+.social-icon{font-size:.9rem}
+.login-links{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border-s)}
+.login-links a{font-size:.65rem;color:var(--muted);transition:color .3s}
+.login-links a:hover{color:var(--gold-l)}
+.login-links .link-cta{color:var(--gold-l);font-weight:500}
+.remember{display:flex;align-items:center;gap:10px;font-size:.7rem;color:var(--muted);cursor:pointer}
+.remember input[type=checkbox]{width:14px;height:14px;accent-color:var(--gold);cursor:pointer}
+.field-row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.forgot{font-size:.6rem;color:var(--muted);transition:color .3s;text-align:right}
+.forgot:hover{color:var(--gold-l)}
+.password-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--muted);font-size:.75rem;background:none;border:none;color:var(--muted);transition:color .3s}
+.password-toggle:hover{color:var(--gold-l)}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="roma.html" class="logo">R<span>OMA</span><sub>PRESTIGE</sub></a>
+  <ul class="nav-l" id="navL">
+    <li><a href="roma.html#cammini">I Cammini</a></li>
+    <li><a href="roma.html#profili">Profili</a></li>
+    <li><a href="roma-serata.html">Serate</a></li>
+    <li><a href="roma-chi-siamo.html">Chi Siamo</a></li>
+    <li><a href="roma-login.html" class="nav-acc">Accedi</a></li>
+    <li><a href="roma-onboarding.html" class="nav-cta">Iscriviti</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<!-- LOGIN -->
+<div class="login-page">
+  <div class="login-bg"></div>
+  <div class="login-card" id="loginCard">
+    <div class="login-logo">
+      <div class="logo">R<span>OMA</span></div>
+    </div>
+    <h1 class="login-title">Bentornato</h1>
+    <p class="login-sub">Accedi al tuo cammino verso l'amore</p>
+
+    <form id="loginForm" novalidate>
+      <div class="form-stack">
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="fg" style="position:relative">
+          <label>Password</label>
+          <input type="password" name="password" id="passInput" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" id="passToggle">👁</button>
+        </div>
+        <div class="field-row">
+          <label class="remember">
+            <input type="checkbox" name="remember">
+            Ricordami
+          </label>
+          <a href="#" class="forgot">Password dimenticata?</a>
+        </div>
+      </div>
+      <button type="submit" class="login-btn">Accedi al mio cammino ✦</button>
+    </form>
+
+    <div class="login-divider"><span>oppure</span></div>
+
+    <div class="social-btns">
+      <button class="social-btn" onclick="showToast('✦ Accesso Google — presto disponibile')">
+        <span class="social-icon">G</span> Continua con Google
+      </button>
+      <button class="social-btn" onclick="showToast('✦ Accesso Apple — presto disponibile')">
+        <span class="social-icon">⌘</span> Continua con Apple
+      </button>
+    </div>
+
+    <div class="login-links">
+      <a href="#">Privacy Policy</a>
+      <span style="color:var(--muted);font-size:.65rem">Non hai un account? <a href="roma-onboarding.html" class="link-cta">Iscriviti gratis</a></span>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer style="margin-top:0;padding-top:0">
+  <div class="ft-bot" style="border-top:1px solid var(--border-s);padding:20px 56px">
+    <div class="ft-cp">© 2026 ROMA Prestige. Tutti i diritti riservati.</div>
+    <div class="ft-ci"><em>Roma</em> · <em>Milano</em> · <em>Firenze</em> · <em>Venezia</em> · <em>Napoli</em></div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load',function(){
+  if(typeof Lenis!=='undefined'){
+    const l=new Lenis({duration:1.4});
+    gsap?.ticker.add(t=>l.raf(t*1000));
+    gsap?.ticker.lagSmoothing(0);
+  }
+  window.addEventListener('scroll',()=>document.getElementById('nav')?.classList.toggle('on',scrollY>40),{passive:true});
+  const ham=document.getElementById('ham'),navL=document.getElementById('navL');
+  ham?.addEventListener('click',()=>navL?.classList.toggle('open'));
+
+  // Password toggle
+  document.getElementById('passToggle')?.addEventListener('click',function(){
+    const inp=document.getElementById('passInput');
+    inp.type=inp.type==='password'?'text':'password';
+    this.textContent=inp.type==='password'?'👁':'🙈';
+  });
+
+  // Card entrance
+  if(typeof gsap!=='undefined'){
+    gsap.fromTo('#loginCard',{opacity:0,y:32,scale:.97},{opacity:1,y:0,scale:1,duration:.9,ease:'expo.out'});
+  }
+
+  // Form submit
+  document.getElementById('loginForm')?.addEventListener('submit',function(e){
+    e.preventDefault();
+    const email=this.querySelector('[type=email]').value;
+    if(!email){showToast('⚠️ Inserisci la tua email');return;}
+    this.querySelector('.login-btn').textContent='Accesso in corso...';
+    setTimeout(()=>{window.location.href='roma-dashboard.html';},1200);
+  });
+});
+
+function showToast(msg){
+  const t=document.getElementById('toast');if(!t)return;
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(18px)';},3500);
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMA Prestige — Privacy Policy</title>
+<meta name="description" content="Informativa sulla privacy di ROMA Prestige. Come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali in conformità con il GDPR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:wght@0,400;0,700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roma-shared.css">
+<style>
+.legal-page{display:grid;grid-template-columns:240px 1fr;gap:64px;max-width:1100px;margin:0 auto;padding:120px 56px 80px}
+.legal-nav{position:sticky;top:100px;align-self:start;height:fit-content}
+.legal-nav h4{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.legal-nav ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.legal-nav ul a{font-size:.72rem;color:var(--muted);transition:color .3s;line-height:1.5;display:block;padding:4px 0;border-left:2px solid transparent;padding-left:10px}
+.legal-nav ul a:hover,.legal-nav ul a.active{color:var(--gold-l);border-left-color:var(--gold)}
+.legal-content h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--cream);margin-bottom:12px}
+.legal-meta{font-size:.68rem;color:var(--muted);margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--border-s)}
+.legal-section{margin-bottom:48px;scroll-margin-top:100px}
+.legal-section h2{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--cream);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border-s)}
+.legal-section h3{font-size:.82rem;color:var(--gold-l);font-weight:600;margin:20px 0 10px;letter-spacing:.06em;text-transform:uppercase}
+.legal-section p{font-size:.82rem;color:var(--muted2);line-height:1.95;margin-bottom:12px}
+.legal-section ul{list-style:none;display:flex;flex-direction:column;gap:8px;padding-left:16px;margin-bottom:16px}
+.legal-section ul li{font-size:.8rem;color:var(--muted2);line-height:1.8;position:relative;padding-left:14px}
+.legal-section ul li::before{content:'–';position:absolute;left:0;color:var(--gold)}
+.legal-section table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.76rem}
+.legal-section table th{background:var(--panel);color:var(--ivory);padding:10px 14px;text-align:left;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--border-s)}
+.legal-section table td{padding:10px 14px;color:var(--muted2);border-bottom:1px solid var(--border-s);vertical-align:top}
+.legal-section table tr:last-child td{border-bottom:none}
+.legal-highlight{background:rgba(176,144,40,.06);border:1px solid var(--border-s);border-left:3px solid var(--gold);padding:16px 20px;border-radius:var(--r);margin:16px 0}
+.legal-highlight p{margin-bottom:0;font-size:.8rem}
+.contact-box{background:var(--panel);border:1px solid var(--border-s);padding:24px;border-radius:var(--r)}
+.contact-box p{margin-bottom:6px}
+@media(max-width:900px){.legal-page{grid-template-columns:1fr;padding:100px 20px 60px}.legal-nav{display:none}}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="roma.html" class="logo">R<span>OMA</span><sub>PRESTIGE</sub></a>
+  <ul class="nav-l" id="navL">
+    <li><a href="roma.html">Home</a></li>
+    <li><a href="roma-chi-siamo.html">Chi Siamo</a></li>
+    <li><a href="roma-login.html" class="nav-acc">Accedi</a></li>
+    <li><a href="roma-onboarding.html" class="nav-cta">Iscriviti</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<div class="legal-page">
+  <!-- SIDEBAR NAV -->
+  <aside class="legal-nav">
+    <h4>Indice</h4>
+    <ul>
+      <li><a href="#titolare">Titolare del trattamento</a></li>
+      <li><a href="#dati">Dati raccolti</a></li>
+      <li><a href="#finalita">Finalità del trattamento</a></li>
+      <li><a href="#base">Base giuridica</a></li>
+      <li><a href="#conservazione">Conservazione</a></li>
+      <li><a href="#condivisione">Condivisione</a></li>
+      <li><a href="#diritti">I tuoi diritti</a></li>
+      <li><a href="#cookie">Cookie</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="legal-content">
+    <h1>Informativa sulla Privacy</h1>
+    <div class="legal-meta">
+      Ultimo aggiornamento: <strong>1 Gennaio 2026</strong> · Versione 3.2 · In conformità con GDPR (EU) 2016/679
+    </div>
+
+    <div class="legal-highlight">
+      <p><strong>In sintesi:</strong> ROMA Prestige raccoglie solo i dati necessari per fornirti il servizio di incontri. Non vendiamo mai i tuoi dati a terzi. Puoi richiedere la cancellazione in qualsiasi momento. I tuoi dati risiedono su server europei.</p>
+    </div>
+
+    <div class="legal-section" id="titolare">
+      <h2>1. Titolare del trattamento</h2>
+      <p>Il titolare del trattamento dei dati personali è:</p>
+      <div class="contact-box">
+        <p><strong style="color:var(--cream)">ROMA Prestige S.r.l.</strong></p>
+        <p>Via del Corso 42, 00186 Roma (RM), Italia</p>
+        <p>P.IVA: 12345678901</p>
+        <p>Email: <a href="mailto:privacy@romaprestige.it" style="color:var(--gold-l)">privacy@romaprestige.it</a></p>
+        <p>DPO (Responsabile Protezione Dati): avv. Laura Bianchi</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="dati">
+      <h2>2. Dati personali raccolti</h2>
+      <h3>Dati forniti direttamente</h3>
+      <ul>
+        <li>Dati anagrafici: nome, cognome, data di nascita, città di residenza</li>
+        <li>Dati di contatto: indirizzo email</li>
+        <li>Informazioni del profilo: fotografia, professione, interessi, cammino scelto</li>
+        <li>Preferenze di ricerca: fascia d'età, interessi, valori</li>
+        <li>Dati di pagamento (solo per piani a pagamento): processati tramite Stripe — non conserviamo i dati della carta</li>
+      </ul>
+      <h3>Dati raccolti automaticamente</h3>
+      <ul>
+        <li>Log di accesso: indirizzo IP, browser, sistema operativo, data e ora</li>
+        <li>Dati di utilizzo: pagine visitate, durata sessione, interazioni con profili</li>
+        <li>Cookie tecnici essenziali (vedi sezione Cookie)</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="finalita">
+      <h2>3. Finalità del trattamento</h2>
+      <table>
+        <tr><th>Finalità</th><th>Descrizione</th><th>Base giuridica</th></tr>
+        <tr><td>Erogazione del servizio</td><td>Gestione account, match, messaggi</td><td>Contratto (art. 6.1.b)</td></tr>
+        <tr><td>Pagamenti</td><td>Elaborazione abbonamenti</td><td>Contratto (art. 6.1.b)</td></tr>
+        <tr><td>Sicurezza</td><td>Prevenzione frodi, verifica identità</td><td>Legittimo interesse (art. 6.1.f)</td></tr>
+        <tr><td>Miglioramento algoritmo</td><td>Analisi anonimizzata della compatibilità</td><td>Legittimo interesse (art. 6.1.f)</td></tr>
+        <tr><td>Comunicazioni</td><td>Email transazionali, notifiche eventi</td><td>Contratto / Consenso</td></tr>
+        <tr><td>Obblighi legali</td><td>Conservazione fiscale, risposta autorità</td><td>Obbligo legale (art. 6.1.c)</td></tr>
+      </table>
+    </div>
+
+    <div class="legal-section" id="base">
+      <h2>4. Base giuridica</h2>
+      <p>Il trattamento dei tuoi dati si basa su: (a) esecuzione del contratto di iscrizione; (b) tuo consenso esplicito per dati sensibili come orientamento romantico; (c) legittimo interesse per miglioramento del servizio e sicurezza; (d) obbligo legale per la conservazione fiscale.</p>
+      <p>Puoi revocare il consenso in qualsiasi momento senza pregiudicare la liceità del trattamento precedente.</p>
+    </div>
+
+    <div class="legal-section" id="conservazione">
+      <h2>5. Conservazione dei dati</h2>
+      <ul>
+        <li>Dati account attivo: per tutta la durata del contratto + 30 giorni dopo cancellazione</li>
+        <li>Dati di pagamento: 10 anni per obblighi fiscali (solo riferimenti, non dati carta)</li>
+        <li>Log di sicurezza: 12 mesi</li>
+        <li>Backup anonimizzati: 36 mesi</li>
+      </ul>
+      <p>Puoi richiedere la cancellazione immediata inviando email a privacy@romaprestige.it. Daremo riscontro entro 30 giorni.</p>
+    </div>
+
+    <div class="legal-section" id="condivisione">
+      <h2>6. Condivisione con terzi</h2>
+      <div class="legal-highlight">
+        <p><strong>Non vendiamo mai i tuoi dati.</strong> Li condividiamo solo quando strettamente necessario.</p>
+      </div>
+      <ul>
+        <li><strong style="color:var(--cream)">Stripe:</strong> processore pagamenti — certificato PCI DSS Level 1</li>
+        <li><strong style="color:var(--cream)">AWS (Irlanda):</strong> hosting e storage — server EU, certificati ISO 27001</li>
+        <li><strong style="color:var(--cream)">SendGrid:</strong> invio email transazionali — solo indirizzo email</li>
+        <li><strong style="color:var(--cream)">Autorità pubbliche:</strong> solo su richiesta formale e motivata</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="diritti">
+      <h2>7. I tuoi diritti (GDPR)</h2>
+      <ul>
+        <li><strong style="color:var(--cream)">Accesso (art. 15):</strong> richiedere copia di tutti i tuoi dati</li>
+        <li><strong style="color:var(--cream)">Rettifica (art. 16):</strong> correggere dati inesatti</li>
+        <li><strong style="color:var(--cream)">Cancellazione (art. 17):</strong> richiedere la rimozione dei tuoi dati</li>
+        <li><strong style="color:var(--cream)">Portabilità (art. 20):</strong> ricevere i tuoi dati in formato strutturato</li>
+        <li><strong style="color:var(--cream)">Opposizione (art. 21):</strong> opporti al trattamento per legittimo interesse</li>
+        <li><strong style="color:var(--cream)">Reclamo:</strong> presentare reclamo al Garante Privacy italiano (www.garanteprivacy.it)</li>
+      </ul>
+      <p>Per esercitare i tuoi diritti: <a href="mailto:privacy@romaprestige.it" style="color:var(--gold-l)">privacy@romaprestige.it</a> — risposta entro 30 giorni.</p>
+    </div>
+
+    <div class="legal-section" id="cookie">
+      <h2>8. Cookie</h2>
+      <p>Utilizziamo solo cookie tecnici essenziali per il funzionamento del servizio. Non utilizziamo cookie di profilazione o marketing di terze parti senza il tuo consenso esplicito.</p>
+      <table>
+        <tr><th>Cookie</th><th>Tipo</th><th>Durata</th><th>Scopo</th></tr>
+        <tr><td>roma_session</td><td>Sessione</td><td>Chiusura browser</td><td>Autenticazione</td></tr>
+        <tr><td>roma_pref</td><td>Persistente</td><td>1 anno</td><td>Preferenze UI</td></tr>
+        <tr><td>roma_csrf</td><td>Sessione</td><td>Chiusura browser</td><td>Sicurezza CSRF</td></tr>
+      </table>
+    </div>
+
+    <div class="legal-section" id="contatti">
+      <h2>9. Contatti</h2>
+      <p>Per qualsiasi domanda sulla nostra privacy policy o per esercitare i tuoi diritti:</p>
+      <div class="contact-box">
+        <p><strong style="color:var(--cream)">Email:</strong> <a href="mailto:privacy@romaprestige.it" style="color:var(--gold-l)">privacy@romaprestige.it</a></p>
+        <p><strong style="color:var(--cream)">Posta:</strong> ROMA Prestige S.r.l. — Ufficio Privacy, Via del Corso 42, 00186 Roma</p>
+        <p><strong style="color:var(--cream)">Telefono:</strong> +39 06 1234 5678 (lun–ven 9:00–17:00)</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="ft-g">
+    <div><div class="logo" style="margin-bottom:14px">R<span>OMA</span></div><p class="ft-d">ROMA Prestige S.r.l. · Via del Corso 42, Roma · P.IVA 12345678901</p></div>
+    <div class="ft-c"><h4>Legale</h4><ul><li><a href="roma-privacy.html" style="color:var(--gold-l)">Privacy Policy</a></li><li><a href="#">Termini di Servizio</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+    <div class="ft-c"><h4>ROMA</h4><ul><li><a href="roma.html">Home</a></li><li><a href="roma-chi-siamo.html">Chi Siamo</a></li><li><a href="roma-onboarding.html">Iscriviti</a></li></ul></div>
+    <div class="ft-c"><h4>Contatti</h4><ul><li><a href="mailto:privacy@romaprestige.it">privacy@romaprestige.it</a></li><li><a href="#">+39 06 1234 5678</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><div class="ft-cp">© 2026 ROMA Prestige S.r.l. · Tutti i diritti riservati</div></div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+window.addEventListener('scroll',function(){
+  document.getElementById('nav')?.classList.toggle('on',scrollY>40);
+  // Highlight active section in sidebar
+  var sections=['titolare','dati','finalita','base','conservazione','condivisione','diritti','cookie','contatti'];
+  sections.forEach(function(id){
+    var el=document.getElementById(id);
+    var link=document.querySelector('.legal-nav a[href="#'+id+'"]');
+    if(el&&link){var r=el.getBoundingClientRect();if(r.top<=120&&r.bottom>120){link.classList.add('active');}else{link.classList.remove('active');}}
+  });
+},{passive:true});
+var ham=document.getElementById('ham'),navL=document.getElementById('navL');
+ham?.addEventListener('click',function(){navL?.classList.toggle('open');});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

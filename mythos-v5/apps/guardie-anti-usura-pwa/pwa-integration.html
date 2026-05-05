@@ -1,0 +1,80 @@
+<!--
+  PWA INTEGRATION SNIPPET
+  Add this to <head> of guardie-anti-usura.html to enable PWA
+-->
+
+<!-- PWA Meta Tags -->
+<meta name="application-name" content="Guardie Anti Usura">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anti Usura">
+<meta name="msapplication-TileColor" content="#0a1628">
+<meta name="msapplication-TileImage" content="/icons/icon-192.png">
+<meta name="theme-color" content="#d4af37">
+
+<!-- Manifest -->
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png">
+
+<!-- PWA Install Script (add before </body>) -->
+<script>
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  // Show custom install banner
+  const banner = document.createElement('div');
+  banner.id = 'pwa-banner';
+  banner.innerHTML = `
+    <div style="position:fixed;bottom:80px;left:16px;right:16px;z-index:998;
+      background:linear-gradient(135deg,#0d1e3a,#0a1628);
+      border:1px solid rgba(212,175,55,.4);border-radius:16px;
+      padding:16px 20px;display:flex;align-items:center;gap:14px;
+      box-shadow:0 8px 40px rgba(0,0,0,.5)">
+      <div style="font-size:2rem">📱</div>
+      <div style="flex:1">
+        <div style="color:#fff;font-weight:700;font-size:.9rem">Installa l'App</div>
+        <div style="color:rgba(255,255,255,.6);font-size:.78rem">Accesso rapido al numero verde</div>
+      </div>
+      <button onclick="installPWA()" style="background:#d4af37;color:#0a1628;border:none;
+        padding:9px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem">
+        Installa
+      </button>
+      <button onclick="document.getElementById('pwa-banner').remove()" style="background:none;
+        border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1.1rem;padding:4px">✕</button>
+    </div>`;
+  document.body.appendChild(banner);
+
+  // Auto-hide after 8s
+  setTimeout(() => banner?.remove(), 8000);
+});
+
+async function installPWA() {
+  document.getElementById('pwa-banner')?.remove();
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const result = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  if (result.outcome === 'accepted') {
+    console.log('PWA installed');
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  console.log('Guardie Anti Usura app installed');
+});
+</script>

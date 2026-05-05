@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIIC — File a Document</title>
+  <meta name="description" content="Submit documents for international certification, authentication, registration and arbitration with the Supreme International Intergovernment Court. Secure 4-step filing process.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="siic-shared.css">
+  <style>
+    .file-hero{position:relative;min-height:360px;display:flex;align-items:center;background:var(--navy);overflow:hidden;}
+    .file-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat;opacity:.12;}
+    .file-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,var(--navy) 0%,transparent 50%,var(--navy) 100%);}
+    .file-hero-content{position:relative;padding:5rem 0 3rem;}
+    .file-hero-content .eyebrow{font-family:'Courier Prime',monospace;color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem;}
+    .file-hero-content h1{font-family:'Cinzel',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:#fff;margin-bottom:.8rem;}
+    .file-hero-content p{font-family:'Montserrat',sans-serif;color:var(--silver);font-size:.95rem;max-width:540px;}
+
+    .file-layout{display:grid;grid-template-columns:1fr 340px;gap:3rem;align-items:start;padding:4rem 0 5rem;}
+    @media(max-width:960px){.file-layout{grid-template-columns:1fr;}}
+
+    .stepper{display:flex;gap:0;margin-bottom:2.5rem;}
+    .step-item{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;}
+    .step-item:not(:last-child)::after{content:'';position:absolute;top:18px;left:50%;width:100%;height:2px;background:rgba(201,168,76,.2);z-index:0;}
+    .step-item.done::after,.step-item.active::after{background:rgba(201,168,76,.6);}
+    .step-num{width:38px;height:38px;border-radius:50%;border:2px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.85rem;color:var(--silver);background:var(--deep);position:relative;z-index:1;transition:all .3s;}
+    .step-item.active .step-num{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.12);}
+    .step-item.done .step-num{border-color:var(--gold);color:var(--navy);background:var(--gold);}
+    .step-label{font-family:'Montserrat',sans-serif;font-size:.7rem;color:var(--silver);margin-top:.5rem;text-align:center;font-weight:500;}
+    .step-item.active .step-label{color:var(--gold);}
+
+    .step-panel{display:none;}
+    .step-panel.active{display:block;}
+
+    .form-card{background:var(--deep);border:1px solid rgba(201,168,76,.18);border-radius:16px;padding:2.5rem;}
+    .form-title{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.5rem;}
+    .form-subtitle{font-family:'Montserrat',sans-serif;font-size:.85rem;color:var(--silver);margin-bottom:2rem;line-height:1.6;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+    .form-group{margin-bottom:1.4rem;}
+    .form-group label{display:block;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:600;color:var(--silver);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem;}
+    .form-group select,.form-group input,.form-group textarea{width:100%;padding:.8rem 1rem;background:var(--royal);border:1px solid rgba(201,168,76,.18);border-radius:8px;color:#fff;font-family:'Montserrat',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}
+    .form-group select:focus,.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);}
+    .form-group textarea{min-height:100px;resize:vertical;}
+    .form-group select option{background:var(--deep);}
+    .svc-description-preview{background:var(--royal);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:1rem 1.2rem;margin-top:.8rem;font-family:'Montserrat',sans-serif;font-size:.82rem;color:var(--silver);line-height:1.6;min-height:56px;}
+    .svc-description-preview .svc-prev-fee{font-family:'Cinzel',serif;color:var(--gold);font-size:1.05rem;margin-top:.5rem;}
+
+    .drop-zone{border:2px dashed rgba(201,168,76,.3);border-radius:12px;padding:3.5rem 2rem;text-align:center;cursor:pointer;transition:all .25s;background:rgba(201,168,76,.02);}
+    .drop-zone:hover,.drop-zone.drag-over{border-color:var(--gold);background:rgba(201,168,76,.06);}
+    .drop-icon{font-size:2.8rem;margin-bottom:1rem;}
+    .drop-title{font-family:'Cinzel',serif;font-size:1rem;color:#fff;margin-bottom:.4rem;}
+    .drop-sub{font-family:'Montserrat',sans-serif;font-size:.8rem;color:var(--silver);}
+    .drop-btn{display:inline-block;margin-top:1rem;padding:.55rem 1.3rem;border:1px solid var(--gold);color:var(--gold);border-radius:6px;font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;}
+    .drop-btn:hover{background:var(--gold);color:var(--navy);}
+    .file-types{font-family:'Courier Prime',monospace;font-size:.72rem;color:var(--silver);opacity:.6;margin-top:.8rem;}
+
+    .payment-summary{background:var(--royal);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;}
+    .pay-row{display:flex;justify-content:space-between;font-family:'Montserrat',sans-serif;font-size:.85rem;color:var(--silver);padding:.4rem 0;}
+    .pay-row.total{border-top:1px solid rgba(201,168,76,.2);margin-top:.5rem;padding-top:.9rem;font-weight:700;color:#fff;font-size:1rem;}
+    .pay-row.total span:last-child{font-family:'Cinzel',serif;color:var(--gold);}
+
+    .step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;}
+    .step-nav button{padding:.75rem 1.8rem;font-family:'Montserrat',sans-serif;font-size:.88rem;font-weight:600;border-radius:8px;cursor:pointer;border:none;transition:all .2s;}
+    .btn-back{background:transparent;border:1px solid rgba(201,168,76,.3)!important;color:var(--silver);}
+    .btn-back:hover{border-color:var(--gold)!important;color:var(--gold);}
+    .btn-next{background:var(--gold);color:var(--navy);}
+    .btn-next:hover{background:var(--gold-l);}
+
+    .sidebar-info{display:flex;flex-direction:column;gap:1.5rem;}
+    .info-card{background:var(--deep);border:1px solid rgba(201,168,76,.15);border-radius:12px;padding:1.5rem;}
+    .info-card-title{font-family:'Cinzel',serif;font-size:.95rem;font-weight:600;color:var(--gold);margin-bottom:1rem;}
+    .info-step-list{list-style:none;padding:0;margin:0;}
+    .info-step-list li{font-family:'Montserrat',sans-serif;font-size:.82rem;color:var(--silver);padding:.55rem 0;border-bottom:1px solid rgba(184,192,216,.06);display:flex;gap:.75rem;align-items:flex-start;line-height:1.5;}
+    .info-step-num{font-family:'Cinzel',serif;font-size:.9rem;color:var(--gold);font-weight:700;flex-shrink:0;}
+    .security-badges{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem;}
+    .sec-badge{display:flex;align-items:center;gap:.7rem;font-family:'Montserrat',sans-serif;font-size:.78rem;color:var(--silver);}
+    .sec-badge-icon{font-size:1.1rem;}
+    .sidebar-img{width:100%;height:140px;object-fit:cover;border-radius:10px;opacity:.65;border:1px solid rgba(201,168,76,.12);}
+    .est-time{font-family:'Courier Prime',monospace;font-size:.85rem;color:var(--gold);margin-top:.5rem;}
+
+    .success-overlay{display:none;position:fixed;inset:0;background:rgba(6,10,24,.95);z-index:9999;align-items:center;justify-content:center;}
+    .success-overlay.show{display:flex;}
+    .success-box{background:var(--deep);border:1px solid var(--gold);border-radius:20px;padding:3rem;max-width:560px;width:90%;text-align:center;}
+    .success-icon{font-size:3.5rem;margin-bottom:1.2rem;}
+    .success-title{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;color:var(--gold);margin-bottom:.8rem;}
+    .success-sub{font-family:'Montserrat',sans-serif;font-size:.9rem;color:var(--silver);line-height:1.7;margin-bottom:2rem;}
+    .token-cert-preview{background:var(--royal);border:1px solid rgba(201,168,76,.3);border-radius:12px;padding:1.5rem;margin:1.5rem 0;text-align:left;}
+    .token-generating{font-family:'Courier Prime',monospace;font-size:.82rem;color:var(--gold);margin-bottom:.8rem;}
+    .token-id-display{font-family:'Courier Prime',monospace;font-size:1.05rem;color:#fff;letter-spacing:.08em;word-break:break-all;}
+    .token-cert-rows{margin-top:1rem;}
+    .token-cert-row{display:flex;justify-content:space-between;font-family:'Montserrat',sans-serif;font-size:.78rem;color:var(--silver);padding:.35rem 0;border-bottom:1px solid rgba(201,168,76,.08);}
+    .token-cert-row span:last-child{color:#fff;font-weight:500;}
+  </style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+
+<nav id="siic-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="siic.html">
+      <span class="nav-logo-seal">⚖</span>
+      <span class="nav-logo-text">SIIC</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="siic.html">Home</a></li>
+      <li><a href="siic-services.html">Services</a></li>
+      <li><a href="siic-verify.html">Verify</a></li>
+      <li><a href="siic-file.html" class="active">File</a></li>
+      <li><a href="siic-about.html">About</a></li>
+      <li><a href="siic-login.html">Login</a></li>
+      <li><a href="siic-register.html" class="nav-cta">Register</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="file-hero">
+  <div class="file-hero-bg"></div>
+  <div class="file-hero-overlay"></div>
+  <div class="cnt">
+    <div class="file-hero-content">
+      <div class="eyebrow">Document Registry · SIIC Filing Portal</div>
+      <h1>File a Document</h1>
+      <p>Submit your documents for international certification, authentication or registration through the SIIC secure filing portal. All submissions are encrypted and processed under international treaty provisions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding:0 0 5rem;">
+  <div class="cnt">
+    <div class="file-layout">
+
+      <div class="form-area">
+        <div class="stepper" id="stepper">
+          <div class="step-item active" data-step="1">
+            <div class="step-num">1</div>
+            <div class="step-label">Select Service</div>
+          </div>
+          <div class="step-item" data-step="2">
+            <div class="step-num">2</div>
+            <div class="step-label">Document Details</div>
+          </div>
+          <div class="step-item" data-step="3">
+            <div class="step-num">3</div>
+            <div class="step-label">Upload</div>
+          </div>
+          <div class="step-item" data-step="4">
+            <div class="step-num">4</div>
+            <div class="step-label">Payment</div>
+          </div>
+        </div>
+
+        <form id="filing-form" novalidate>
+
+          <div class="step-panel active" id="panel-1">
+            <div class="form-card">
+              <div class="form-title">Select Certification Service</div>
+              <div class="form-subtitle">Choose the service that best matches your document type. Each service is governed by specific SIIC regulations and international conventions.</div>
+              <div class="form-group">
+                <label for="service-select">Service Type</label>
+                <select id="service-select" name="service">
+                  <option value="">— Select a service —</option>
+                  <option value="001" data-fee="150" data-time="3–5 days" data-desc="Official authentication and apostille certification for documents intended for international legal use, recognised under the Hague Convention.">SIIC-SVC-001 · Document Authentication &amp; Apostille · $150</option>
+                  <option value="002" data-fee="2400" data-time="10–15 days" data-desc="Formal registration of bilateral and multilateral treaties in the SIIC permanent registry with full legal enforceability.">SIIC-SVC-002 · International Treaty Registration · $2,400</option>
+                  <option value="003" data-fee="890" data-time="5–7 days" data-desc="International registration of corporate charters and articles of incorporation across multiple jurisdictions.">SIIC-SVC-003 · Corporate Charter Registration · $890</option>
+                  <option value="004" data-fee="3200" data-time="2–3 days" data-desc="Expedited filing for international commercial and state arbitration proceedings under SIIC arbitration rules.">SIIC-SVC-004 · International Arbitration Filing · $3,200</option>
+                  <option value="005" data-fee="75" data-time="24 hours" data-desc="Biometric-backed digital identity verification and issuance of SIIC identity credentials for member states.">SIIC-SVC-005 · Digital Identity Verification · $75</option>
+                  <option value="006" data-fee="450" data-time="7–10 days" data-desc="Cross-jurisdictional registration of patents, trademarks, copyrights and trade secrets in the SIIC IP registry.">SIIC-SVC-006 · Intellectual Property Registration · $450</option>
+                  <option value="007" data-fee="1200" data-time="5–7 days" data-desc="International registration of real property titles and cross-border property transfers with full legal recognition.">SIIC-SVC-007 · Real Estate &amp; Asset Registration · $1,200</option>
+                  <option value="008" data-fee="320" data-time="3–4 days" data-desc="Official registration of blockchain smart contracts in the SIIC distributed registry with legal enforceability.">SIIC-SVC-008 · Smart Contract Registration · $320</option>
+                  <option value="009" data-fee="95" data-time="2–3 days" data-desc="International authentication of birth records for legal identity recognition across member state jurisdictions.">SIIC-SVC-009 · Birth Certificate Authentication · $95</option>
+                  <option value="010" data-fee="120" data-time="3–4 days" data-desc="Authentication of marriage certificates ensuring spousal rights and legal status across international borders.">SIIC-SVC-010 · Marriage &amp; Civil Union Certificate · $120</option>
+                  <option value="011" data-fee="95" data-time="2–3 days" data-desc="Authentication of death certificates for estate proceedings and inheritance claims across SIIC member jurisdictions.">SIIC-SVC-011 · Death Certificate Authentication · $95</option>
+                  <option value="012" data-fee="180" data-time="5–7 days" data-desc="Authoritative verification of academic degrees and professional certifications for international institutions.">SIIC-SVC-012 · Academic Credential Verification · $180</option>
+                  <option value="013" data-fee="650" data-time="3–5 days" data-desc="Verification of diplomatic credentials and official government appointments for international representation.">SIIC-SVC-013 · Diplomatic Credential Authentication · $650</option>
+                  <option value="014" data-fee="340" data-time="5–7 days" data-desc="International recognition of business operating licences enabling cross-border commercial activity compliance.">SIIC-SVC-014 · Business License International · $340</option>
+                  <option value="015" data-fee="280" data-time="2–3 days" data-desc="Authentication of court orders and legal decrees enabling cross-border enforcement under SIIC treaty provisions.">SIIC-SVC-015 · Court Order Authentication · $280</option>
+                  <option value="016" data-fee="780" data-time="3–5 days" data-desc="Digital tokenization of physical and financial assets on the SIIC distributed ledger with fractional ownership support.">SIIC-SVC-016 · Asset Transfer Tokenization · $780</option>
+                </select>
+              </div>
+              <div class="svc-description-preview" id="svc-preview">
+                <em style="opacity:.5;">Service description will appear here after selection.</em>
+              </div>
+              <div class="step-nav">
+                <span></span>
+                <button type="button" class="btn-next" onclick="goStep(2)">Continue to Document Details →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-panel" id="panel-2">
+            <div class="form-card">
+              <div class="form-title">Document Details</div>
+              <div class="form-subtitle">Provide accurate information about the document being submitted. All details are verified against the uploaded files during processing.</div>
+              <div class="form-group">
+                <label for="doc-name">Document Title / Name</label>
+                <input type="text" id="doc-name" name="doc_name" placeholder="e.g. Certificate of Incorporation — Meridian Holdings Ltd.">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="doc-type">Document Type</label>
+                  <select id="doc-type" name="doc_type">
+                    <option value="">Select type</option>
+                    <option>Official Government Document</option>
+                    <option>Corporate Legal Document</option>
+                    <option>Court Order / Judgment</option>
+                    <option>Academic Certificate</option>
+                    <option>Identity Document</option>
+                    <option>Property Title Deed</option>
+                    <option>Treaty / Agreement</option>
+                    <option>Diplomatic Instrument</option>
+                    <option>Digital / Blockchain Record</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="doc-country">Country of Origin</label>
+                  <select id="doc-country" name="country">
+                    <option value="">Select country</option>
+                    <option>United States</option>
+                    <option>United Kingdom</option>
+                    <option>France</option>
+                    <option>Germany</option>
+                    <option>Italy</option>
+                    <option>Switzerland</option>
+                    <option>Singapore</option>
+                    <option>United Arab Emirates</option>
+                    <option>Japan</option>
+                    <option>Brazil</option>
+                    <option>Other (specify in notes)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="doc-language">Document Language</label>
+                  <select id="doc-language" name="language">
+                    <option>English</option>
+                    <option>French</option>
+                    <option>Spanish</option>
+                    <option>Arabic</option>
+                    <option>Mandarin Chinese</option>
+                    <option>German</option>
+                    <option>Italian</option>
+                    <option>Portuguese</option>
+                    <option>Russian</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="doc-date">Document Issuance Date</label>
+                  <input type="date" id="doc-date" name="doc_date">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="doc-purpose">Purpose of Certification</label>
+                <textarea id="doc-purpose" name="purpose" placeholder="Describe the intended use of this certified document (e.g. international commercial transaction, immigration application, court proceedings, regulatory compliance...)"></textarea>
+              </div>
+              <div class="step-nav">
+                <button type="button" class="btn-back" onclick="goStep(1)">← Back</button>
+                <button type="button" class="btn-next" onclick="goStep(3)">Continue to Upload →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-panel" id="panel-3">
+            <div class="form-card">
+              <div class="form-title">Upload Documents</div>
+              <div class="form-subtitle">Upload the original document files for authentication. All files are encrypted with AES-256 and stored in the SIIC secure vault.</div>
+              <div class="drop-zone" id="drop-zone">
+                <div class="drop-icon">📂</div>
+                <div class="drop-title">Drag &amp; Drop your files here</div>
+                <div class="drop-sub">Or click to browse from your device</div>
+                <div class="drop-btn" id="browse-btn">Browse Files</div>
+                <div class="file-types">Accepted: PDF · DOCX · JPG · PNG · TIFF · Max 50MB per file</div>
+                <input type="file" id="file-input" name="document" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.tiff" style="display:none;" multiple>
+              </div>
+              <div id="file-list" style="margin-top:1rem;display:none;">
+                <div style="font-family:'Montserrat',sans-serif;font-size:.8rem;color:var(--silver);padding:.6rem 1rem;background:var(--royal);border-radius:6px;" id="file-name-display"></div>
+              </div>
+              <div style="margin-top:1.5rem;">
+                <div style="font-family:'Cinzel',serif;font-size:.9rem;color:var(--silver);margin-bottom:.8rem;">Additional Options</div>
+                <div style="display:flex;flex-direction:column;gap:.6rem;">
+                  <label style="display:flex;align-items:center;gap:.75rem;font-family:'Montserrat',sans-serif;font-size:.83rem;color:var(--silver);cursor:pointer;">
+                    <input type="checkbox" name="translation" style="accent-color:var(--gold);"> Request certified translation (additional fee may apply)
+                  </label>
+                  <label style="display:flex;align-items:center;gap:.75rem;font-family:'Montserrat',sans-serif;font-size:.83rem;color:var(--silver);cursor:pointer;">
+                    <input type="checkbox" name="notarised" style="accent-color:var(--gold);"> Document is already notarised / apostilled
+                  </label>
+                  <label style="display:flex;align-items:center;gap:.75rem;font-family:'Montserrat',sans-serif;font-size:.83rem;color:var(--silver);cursor:pointer;">
+                    <input type="checkbox" name="expedite" style="accent-color:var(--gold);"> Request expedited processing (+50% fee)
+                  </label>
+                </div>
+              </div>
+              <div class="step-nav">
+                <button type="button" class="btn-back" onclick="goStep(2)">← Back</button>
+                <button type="button" class="btn-next" onclick="goStep(4)">Continue to Payment →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-panel" id="panel-4">
+            <div class="form-card">
+              <div class="form-title">Payment &amp; Submit</div>
+              <div class="form-subtitle">Review your filing details and complete payment to submit your document to the SIIC registry.</div>
+
+              <div class="payment-summary">
+                <div class="pay-row"><span>Service Fee</span><span id="pay-service-fee">$—</span></div>
+                <div class="pay-row"><span>Processing Time</span><span id="pay-proc-time">—</span></div>
+                <div class="pay-row"><span>SIIC Registry Fee</span><span>$15.00</span></div>
+                <div class="pay-row"><span>Secure Vault Storage (1 year)</span><span>$9.00</span></div>
+                <div class="pay-row total"><span>Total Due</span><span id="pay-total">$—</span></div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="card-name">Cardholder Name</label>
+                  <input type="text" id="card-name" name="card_name" placeholder="Name on card">
+                </div>
+                <div class="form-group">
+                  <label for="card-number">Card Number</label>
+                  <input type="text" id="card-number" name="card_number" placeholder="•••• •••• •••• ••••" maxlength="19">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry Date</label>
+                  <input type="text" id="card-expiry" name="card_expiry" placeholder="MM / YY" maxlength="7">
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV</label>
+                  <input type="text" id="card-cvv" name="card_cvv" placeholder="•••" maxlength="4">
+                </div>
+              </div>
+              <label style="display:flex;align-items:flex-start;gap:.75rem;font-family:'Montserrat',sans-serif;font-size:.82rem;color:var(--silver);cursor:pointer;margin-bottom:1.5rem;">
+                <input type="checkbox" name="terms" style="accent-color:var(--gold);margin-top:.2rem;flex-shrink:0;">
+                I acknowledge that this filing is subject to the SIIC Treaty Registry Rules (2021) and that all information provided is accurate and complete to the best of my knowledge.
+              </label>
+              <div class="step-nav">
+                <button type="button" class="btn-back" onclick="goStep(3)">← Back</button>
+                <button type="submit" class="btn-next" style="background:var(--gold);color:var(--navy);">Submit &amp; Pay →</button>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <aside class="sidebar-info">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80" alt="SIIC secure data center infrastructure" class="sidebar-img" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80" alt="Advanced circuit technology for digital certification" class="sidebar-img" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80" alt="SIIC international institutional headquarters" class="sidebar-img" loading="lazy">
+
+        <div class="info-card">
+          <div class="info-card-title">How It Works</div>
+          <ul class="info-step-list">
+            <li><span class="info-step-num">01</span><span>Select the appropriate SIIC certification service for your document type and jurisdiction.</span></li>
+            <li><span class="info-step-num">02</span><span>Provide document details including type, country of origin and intended legal purpose.</span></li>
+            <li><span class="info-step-num">03</span><span>Upload your original documents securely. All files are AES-256 encrypted in transit and at rest.</span></li>
+            <li><span class="info-step-num">04</span><span>Complete payment. Your file enters the processing queue immediately upon confirmation.</span></li>
+            <li><span class="info-step-num">05</span><span>Receive your SIIC certification token via email. Track status in your portal at any time.</span></li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Security &amp; Compliance</div>
+          <div class="security-badges">
+            <div class="sec-badge"><span class="sec-badge-icon">🔒</span><span>256-bit SSL/TLS encryption on all transmissions</span></div>
+            <div class="sec-badge"><span class="sec-badge-icon">🛡</span><span>ISO 27001 certified document vault</span></div>
+            <div class="sec-badge"><span class="sec-badge-icon">✅</span><span>GDPR and international privacy compliant</span></div>
+            <div class="sec-badge"><span class="sec-badge-icon">🌐</span><span>Recognised in 193 member state jurisdictions</span></div>
+            <div class="sec-badge"><span class="sec-badge-icon">⛓</span><span>Blockchain-anchored token integrity</span></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Estimated Processing</div>
+          <div class="body-t" style="font-size:.82rem;margin-bottom:.5rem;">Processing time varies by service. Standard queue is monitored by SIIC examiners in Geneva, New York and Singapore.</div>
+          <div class="est-time" id="sidebar-est-time">Select a service to see processing time</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Filing Submitted</div>
+    <div class="success-sub">Your document has been received by the SIIC Registry. A unique certification token is being generated and anchored to the SIIC distributed ledger.</div>
+    <div class="token-cert-preview">
+      <div class="token-generating" id="token-generating">⟳ Generating your SIIC token...</div>
+      <div class="token-id-display" id="token-id-display" style="display:none;"></div>
+      <div class="token-cert-rows" id="token-cert-rows" style="display:none;">
+        <div class="token-cert-row"><span>Status</span><span><span class="badge badge-pending">Processing</span></span></div>
+        <div class="token-cert-row"><span>Issued</span><span id="token-date"></span></div>
+        <div class="token-cert-row"><span>SHA-256</span><span style="font-family:'Courier Prime',monospace;font-size:.7rem;" id="token-hash"></span></div>
+        <div class="token-cert-row"><span>Block</span><span style="font-family:'Courier Prime',monospace;" id="token-block"></span></div>
+      </div>
+    </div>
+    <p style="font-family:'Montserrat',sans-serif;font-size:.82rem;color:var(--silver);">A confirmation email has been sent. Track your filing status in your <a href="siic-portal.html" style="color:var(--gold);">secure portal</a>.</p>
+    <a href="siic-portal.html" class="btn-p" style="display:inline-block;margin-top:1rem;">Go to My Portal</a>
+  </div>
+</div>
+
+<footer id="siic-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">⚖ SIIC</div>
+      <p class="footer-tagline">Supreme International Intergovernment Court<br>Registry &amp; Certification Division</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <a href="siic-services.html">All Services</a>
+        <a href="siic-file.html">File a Document</a>
+        <a href="siic-verify.html">Verify a Token</a>
+        <a href="siic-portal.html">My Portal</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Institution</div>
+        <a href="siic-about.html">About SIIC</a>
+        <a href="siic-about.html#governance">Governance</a>
+        <a href="siic-about.html#legal">Legal Framework</a>
+        <a href="siic-about.html#locations">Offices</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Account</div>
+        <a href="siic-login.html">Login</a>
+        <a href="siic-register.html">Register</a>
+        <a href="siic-portal.html">Dashboard</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Supreme International Intergovernment Court. All rights reserved. SIIC tokens are legally binding instruments under the Geneva Digital Registry Convention (2021).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script>
+  var currentStep = 1;
+  var selectedFee = 0;
+
+  function goStep(n) {
+    var panels = document.querySelectorAll('.step-panel');
+    var steps = document.querySelectorAll('.step-item');
+    panels.forEach(function(p) { p.classList.remove('active'); });
+    steps.forEach(function(s, i) {
+      s.classList.remove('active', 'done');
+      if (i + 1 < n) s.classList.add('done');
+      if (i + 1 === n) s.classList.add('active');
+    });
+    document.getElementById('panel-' + n).classList.add('active');
+    currentStep = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('service-select').addEventListener('change', function() {
+    var opt = this.options[this.selectedIndex];
+    var preview = document.getElementById('svc-preview');
+    var fee = parseInt(opt.getAttribute('data-fee')) || 0;
+    var time = opt.getAttribute('data-time') || '';
+    var desc = opt.getAttribute('data-desc') || '';
+    selectedFee = fee;
+    if (desc) {
+      preview.innerHTML = desc + '<div class="svc-prev-fee">$' + fee.toLocaleString() + ' · ' + time + '</div>';
+    } else {
+      preview.innerHTML = '<em style="opacity:.5;">Service description will appear here after selection.</em>';
+    }
+    document.getElementById('sidebar-est-time').textContent = time ? 'Estimated: ' + time : 'Select a service to see processing time';
+    document.getElementById('pay-service-fee').textContent = fee ? '$' + fee.toLocaleString() + '.00' : '$—';
+    document.getElementById('pay-proc-time').textContent = time || '—';
+    var total = fee + 24;
+    document.getElementById('pay-total').textContent = fee ? '$' + total.toLocaleString() + '.00' : '$—';
+  });
+
+  var dropZone = document.getElementById('drop-zone');
+  var fileInput = document.getElementById('file-input');
+  var browseBtn = document.getElementById('browse-btn');
+
+  browseBtn.addEventListener('click', function(e) { e.stopPropagation(); fileInput.click(); });
+  dropZone.addEventListener('click', function() { fileInput.click(); });
+  dropZone.addEventListener('dragover', function(e) { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', function() { dropZone.classList.remove('drag-over'); });
+  dropZone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    showFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', function() { showFiles(this.files); });
+
+  function showFiles(files) {
+    if (!files || !files.length) return;
+    var names = Array.from(files).map(function(f) { return '✓ ' + f.name; }).join(' · ');
+    document.getElementById('file-name-display').textContent = names;
+    document.getElementById('file-list').style.display = 'block';
+  }
+
+  document.getElementById('filing-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showSuccess();
+  });
+
+  function showSuccess() {
+    var overlay = document.getElementById('success-overlay');
+    overlay.classList.add('show');
+    var types = ['AUTH', 'REG', 'ARB', 'IP', 'ID', 'SC', 'ASSET'];
+    var type = types[Math.floor(Math.random() * types.length)];
+    var digits = Math.floor(100000 + Math.random() * 900000);
+    var tokenId = 'SIIC-2026-' + type + '-' + digits;
+    setTimeout(function() {
+      document.getElementById('token-generating').style.display = 'none';
+      var tokenDisplay = document.getElementById('token-id-display');
+      tokenDisplay.textContent = tokenId;
+      tokenDisplay.style.display = 'block';
+      document.getElementById('token-cert-rows').style.display = 'block';
+      var now = new Date();
+      document.getElementById('token-date').textContent = now.toISOString().split('T')[0];
+      document.getElementById('token-hash').textContent = generateHash();
+      document.getElementById('token-block').textContent = '#' + Math.floor(18000000 + Math.random() * 1000000);
+    }, 2200);
+  }
+
+  function generateHash() {
+    var chars = '0123456789abcdef';
+    var h = '';
+    for (var i = 0; i < 16; i++) h += chars[Math.floor(Math.random() * 16)];
+    return h + '...';
+  }
+
+  window.addEventListener('load', function() {
+    if (typeof Lenis !== 'undefined') {
+      var lenis = new Lenis({ duration: 1.2, easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo('.file-hero-content', { opacity: 0, y: 35 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out' });
+      gsap.fromTo('.stepper', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .8, delay: .3, ease: 'power2.out' });
+      gsap.fromTo('.form-card', { opacity: 0, y: 30 }, {
+        opacity: 1, y: 0, duration: .9, ease: 'power3.out',
+        scrollTrigger: { trigger: '.form-card', start: 'top 88%' }
+      });
+      gsap.fromTo('.sidebar-info .info-card', { opacity: 0, x: 25 }, {
+        opacity: 1, x: 0, duration: .7, stagger: .12, ease: 'power2.out',
+        scrollTrigger: { trigger: '.sidebar-info', start: 'top 85%' }
+      });
+      gsap.fromTo('.sidebar-img', { opacity: 0, scale: .96 }, {
+        opacity: .65, scale: 1, duration: .8, stagger: .15,
+        scrollTrigger: { trigger: '.sidebar-info', start: 'top 90%' }
+      });
+    }
+
+    var nav = document.getElementById('siic-nav');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 60) nav.classList.add('on'); else nav.classList.remove('on');
+    });
+    var hamburger = document.getElementById('nav-hamburger');
+    var navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    });
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

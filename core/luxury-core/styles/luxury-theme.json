@@ -1,0 +1,28 @@
+{
+  "themeName": "AILEX Luxury Aura",
+  "version": "1.0.0",
+  "colors": {
+    "background": "#030306",
+    "foreground": "#f0f0f0",
+    "primary": "#cc0000",
+    "secondary": "#d4af37",
+    "muted": "#888888",
+    "border": "rgba(255,255,255,0.08)",
+    "glow": "rgba(204,0,0,0.4)"
+  },
+  "typography": {
+    "header": "Orbitron, sans-serif",
+    "body": "Inter, sans-serif",
+    "accent": "Playfair Display, serif",
+    "letterSpacing": {
+      "luxury": "5px",
+      "tight": "-0.05em",
+      "wide": "0.2em"
+    }
+  },
+  "animation": {
+    "damping": 30,
+    "stiffness": 280,
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  }
+}

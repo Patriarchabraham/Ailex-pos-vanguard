@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardie Anti Usura Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   AILEX LUXURY DESIGN SYSTEM — ALWAYS APPLIED
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* Colours — override with brand palette */
+  --primary:    #0a1628;
+  --accent:     #d4af37;
+  --accent2:    #f0c84e;
+  --bg:         #0a1628;
+  --bg-2:       color-mix(in srgb, #0a1628 95%, white 5%);
+  --text:       #e8eaf2;
+  --text-muted: color-mix(in srgb, #e8eaf2 60%, #0a1628);
+  --border:     color-mix(in srgb, #d4af37 20%, transparent);
+  --glass:      color-mix(in srgb, #0a1628 70%, transparent);
+  --glass-border: color-mix(in srgb, #d4af37 25%, transparent);
+  --shadow:     0 20px 60px rgba(0,0,0,0.4);
+  --shadow-accent: 0 8px 40px color-mix(in srgb, #d4af37 30%, transparent);
+  --radius:     16px;
+  --radius-sm:  8px;
+  --radius-lg:  24px;
+  --font-h:     'Playfair Display', serif;
+  --font-b:     'Inter', system-ui, sans-serif;
+  --max-w:      1200px;
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);
+     line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none;transition:opacity var(--transition)}
+a:hover{opacity:.8}
+
+/* Typography — luxury hierarchy */
+h1,h2,h3,h4,h5,h6{font-family:var(--font-h);line-height:1.2;font-weight:700}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900}
+h2{font-size:clamp(1.8rem,3vw,2.8rem)}
+h3{font-size:clamp(1.1rem,2vw,1.5rem)}
+
+/* Luxury gradient text — use on main headings */
+.grad-text{
+  background:linear-gradient(135deg, #e8eaf2 0%, #d4af37 50%, #f0c84e 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+
+/* Layout */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+.section-pad{padding:clamp(60px,8vw,120px) 0}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.text-center{text-align:center}
+
+/* Section labels */
+.s-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;
+          color:var(--accent);margin-bottom:12px}
+.s-title{font-size:clamp(1.8rem,3vw,2.8rem);color:var(--text);margin-bottom:16px}
+.s-sub{font-size:1rem;color:var(--text-muted);max-width:60ch}
+
+/* Luxury buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;
+     border-radius:var(--radius-sm);font-weight:600;font-size:.95rem;
+     transition:all var(--transition);cursor:pointer;border:none;letter-spacing:.02em}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-accent);opacity:1}
+.btn-outline{background:transparent;border:2px solid var(--glass-border);color:var(--text)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ghost{background:transparent;color:var(--accent)}
+
+/* Luxury cards — glassmorphism */
+.card{background:var(--glass);border:1px solid var(--glass-border);
+      border-radius:var(--radius-lg);padding:32px;
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      transition:all var(--transition)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);
+            border-color:var(--accent)}
+
+/* Image overlay sections */
+.img-section{position:relative;overflow:hidden}
+.img-section img{width:100%;height:100%;object-fit:cover}
+.img-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+
+/* Luxury sticky header */
+.luxury-header{position:sticky;top:0;z-index:100;
+               background:color-mix(in srgb, #0a1628 92%, transparent);
+               backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+               border-bottom:1px solid var(--glass-border);
+               transition:box-shadow var(--transition)}
+.luxury-header.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 24px;
+           height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+/* Scroll animations */
+[data-animate]{opacity:0;transform:translateY(24px);
+               transition:opacity .65s ease,transform .65s ease}
+[data-animate].visible{opacity:1;transform:none}
+[data-animate][data-delay="1"]{transition-delay:.12s}
+[data-animate][data-delay="2"]{transition-delay:.24s}
+[data-animate][data-delay="3"]{transition-delay:.36s}
+[data-animate][data-delay="4"]{transition-delay:.48s}
+
+/* Luxury badge */
+.badge{display:inline-flex;align-items:center;gap:8px;
+       background:color-mix(in srgb, #d4af37 12%, transparent);
+       border:1px solid var(--glass-border);
+       padding:8px 20px;border-radius:99px;
+       font-size:.75rem;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent)}
+
+/* Counter animation */
+[data-count]{font-family:var(--font-h);font-weight:900}
+
+/* Luxury divider */
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--accent),transparent);
+         margin:0;border:none;opacity:.3}
+
+/* Responsive */
+@media(max-width:768px){
+  .desktop-only{display:none!important}
+  .nav-menu{display:none;flex-direction:column;position:absolute;
+            top:68px;left:0;right:0;
+            background:color-mix(in srgb,#0a1628 97%,transparent);
+            padding:16px 24px;border-bottom:1px solid var(--glass-border)}
+  .nav-menu.open{display:flex}
+  .hamburger{display:flex!important;flex-direction:column;gap:5px;cursor:pointer;
+             padding:8px;border:none;background:none}
+  .hamburger span{display:block;width:22px;height:2px;
+                  background:var(--text);border-radius:2px;transition:.3s}
+}
+@media(min-width:769px){.hamburger{display:none}}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;
+  background:url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1600&q=80') center/cover no-repeat}
+.hero-ov{position:absolute;inset:0;background:rgba(10,10,20,.85)}
+.hero-c{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px}
+</style></head>
+<body>
+<nav class="luxury-header"><div class="nav-inner">
+  <div style="font-family:var(--font-h);font-weight:900;font-size:1.1rem;color:var(--text)">Guardie Anti Usura Portal</div>
+</div></nav>
+<section class="hero"><div class="hero-ov"></div>
+<canvas id="luxury-particles"></canvas>
+<div class="hero-c">
+  <div class="badge" data-animate>Demo Mode — Set ANTHROPIC_API_KEY</div>
+  <h1 class="grad-text" style="margin:20px 0" data-animate data-delay="1">Guardie Anti Usura Portal</h1>
+  <p style="color:var(--text-muted);margin-bottom:32px;font-size:1.1rem" data-animate data-delay="2">Ultra luxury portal — demo mode active</p>
+  <div data-animate data-delay="3">
+    <a href="#" class="btn btn-primary">Get Started</a>
+    <a href="#" class="btn btn-outline" style="margin-left:12px">Learn More</a>
+  </div>
+</div></section>
+<footer style="background:#050c1a;padding:48px 24px;text-align:center;color:rgba(255,255,255,.5)">
+  <p>© 2024 Guardie Anti Usura Portal — Luxury Portal</p>
+</footer>
+
+<script>
+// ── PARTICLES ──────────────────────────────────────────────────────
+(function(){
+  const cv=document.getElementById('luxury-particles');
+  if(!cv)return;
+  const cx=cv.getContext('2d');
+  let W,H,ps=[];
+  function rz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  rz();window.addEventListener('resize',rz);
+  const COLOR=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#d4af37';
+  class P{
+    constructor(){this.x=Math.random()*W;this.y=Math.random()*H;
+      this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
+      this.r=Math.random()*1.8+.4;this.a=Math.random()*.5+.15}
+    update(){this.x+=this.vx;this.y+=this.vy;
+      if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1}
+    draw(){cx.beginPath();cx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      cx.fillStyle=`rgba(212,175,55,${this.a})`;cx.fill()}
+  }
+  for(let i=0;i<65;i++)ps.push(new P());
+  function loop(){
+    cx.clearRect(0,0,W,H);ps.forEach(p=>{p.update();p.draw()});
+    for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
+      const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){cx.strokeStyle=`rgba(212,175,55,${.12*(1-d/110)})`;
+        cx.lineWidth=.4;cx.beginPath();
+        cx.moveTo(ps[i].x,ps[i].y);cx.lineTo(ps[j].x,ps[j].y);cx.stroke()}}
+    requestAnimationFrame(loop)}
+  loop();
+})();
+
+// ── SCROLL ANIMATIONS ──────────────────────────────────────────────
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      animateCounters(e.target);
+    }
+  });
+},{threshold:.12}).observe.call(
+  new IntersectionObserver(()=>{}),document.body
+);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');animateCounters(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('[data-animate]').forEach(el=>io.observe(el));
+
+// ── COUNTER ANIMATION ──────────────────────────────────────────────
+function animateCounters(scope){
+  const els=[scope,...scope.querySelectorAll('[data-count]')];
+  els.forEach(el=>{
+    if(!el.dataset.count||el.dataset.done)return;
+    el.dataset.done='1';
+    const target=parseInt(el.dataset.count);
+    const suffix=el.dataset.suffix||'';
+    const prefix=el.dataset.prefix||'';
+    let cur=0;const step=target/60;
+    const t=setInterval(()=>{
+      cur=Math.min(cur+step,target);
+      el.textContent=prefix+Math.floor(cur).toLocaleString('it-IT')+suffix;
+      if(cur>=target)clearInterval(t);
+    },18);
+  });
+}
+
+// ── STICKY HEADER ─────────────────────────────────────────────────
+const header=document.querySelector('.luxury-header');
+if(header)window.addEventListener('scroll',()=>
+  header.classList.toggle('scrolled',window.scrollY>60));
+
+// ── HAMBURGER MENU ────────────────────────────────────────────────
+const ham=document.querySelector('.hamburger');
+const menu=document.querySelector('.nav-menu');
+if(ham&&menu){
+  ham.addEventListener('click',()=>menu.classList.toggle('open'));
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('nav'))menu.classList.remove('open');
+  });
+}
+
+// ── FAQ ACCORDION ─────────────────────────────────────────────────
+document.querySelectorAll('.faq-trigger').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+
+// ── SMOOTH SCROLL ─────────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+// ── FORM HANDLER ──────────────────────────────────────────────────
+document.querySelectorAll('form[data-luxury]').forEach(form=>{
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=form.querySelector('[type=submit]');
+    const orig=btn?.innerHTML;
+    if(btn){btn.innerHTML='<span>Invio in corso...</span>';btn.disabled=true}
+    await new Promise(r=>setTimeout(r,1200));
+    form.innerHTML=`<div style="text-align:center;padding:52px 24px">
+      <div style="font-size:3.5rem;margin-bottom:20px">✅</div>
+      <h3 style="font-family:var(--font-h);font-size:1.6rem;color:var(--text);margin-bottom:12px">
+        Richiesta Ricevuta
+      </h3>
+      <p style="color:var(--text-muted);line-height:1.6">
+        Ti risponderemo entro 24 ore al contatto fornito.<br>
+        Per urgenze: <a href="tel:800000000" style="color:var(--accent)">800 000 XXX</a>
+      </p>
+    </div>`;
+  });
+});
+</script>
+</body></html>

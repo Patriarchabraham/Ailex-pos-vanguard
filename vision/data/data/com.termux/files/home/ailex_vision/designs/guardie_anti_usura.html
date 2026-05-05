@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardie Anti Usura — Proteggiamo le Vittime dell'Usura in Italia</title>
+<meta name="description" content="Organizzazione antiusura italiana dal 1996. Consulenza legale gratuita, denuncia riservata, supporto concreto. Numero verde 800 000 XXX — 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy2:#0d1e3a;--gold:#d4af37;--gold2:#f0c84e;--red:#cc3300;--white:#fff;--text:#e8eaf2;--muted:#8a9ab5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:var(--gold);text-decoration:none;transition:.2s}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.pad{padding:100px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.tc{text-align:center}
+.label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
+.title{font-size:clamp(1.8rem,3vw,2.8rem);color:var(--white);margin-bottom:16px}
+.sub{font-size:1rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:8px;font-weight:600;font-size:.95rem;transition:all .2s;cursor:pointer;border:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 4px 20px rgba(204,51,0,.35)}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(204,51,0,.5);color:#fff}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);color:var(--navy)}
+.btn-out{border:2px solid rgba(255,255,255,.35);color:#fff}
+.btn-out:hover{border-color:var(--gold);color:var(--gold)}
+[data-a]{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+[data-a].in{opacity:1;transform:none}
+[data-a][data-d="1"]{transition-delay:.15s}[data-a][data-d="2"]{transition-delay:.3s}[data-a][data-d="3"]{transition-delay:.45s}
+
+/* TOPBAR */
+.topbar{background:var(--red);padding:10px 24px;text-align:center;font-size:.875rem;font-weight:600;color:#fff}
+.topbar a{color:#fff}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,175,55,.2)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#fff}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--muted);font-size:.875rem;font-weight:500}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--red)!important;color:#fff!important;padding:8px 18px;border-radius:6px;font-weight:600!important}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
+.ham span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1600&q=80') center/cover no-repeat}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,22,40,.93),rgba(10,22,40,.78) 60%,rgba(10,22,40,.88))}
+#cv{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-c{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:80px 24px 40px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.3);padding:8px 20px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;color:#fff;margin-bottom:20px;max-width:800px}
+.hero h1 span{color:var(--gold)}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.75);max-width:600px;margin-bottom:36px}
+.emerg-box{background:rgba(204,51,0,.15);border:2px solid var(--red);border-radius:12px;padding:20px 28px;margin-bottom:36px;display:inline-flex;align-items:center;gap:16px;max-width:560px}
+.emerg-box .ico{font-size:2rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.emerg-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:4px}
+.emerg-num{font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:.05em}
+.emerg-note{font-size:.78rem;color:rgba(255,255,255,.6)}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.hs{border-left:2px solid var(--gold);padding-left:14px}
+.hs-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);display:block}
+.hs-lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ALERT BANNER */
+.alert{background:linear-gradient(135deg,#8b0000,var(--red),#8b0000);padding:18px 24px;text-align:center;font-size:.9rem;font-weight:600;color:#fff}
+
+/* USURY SECTION */
+.usura{background:var(--navy2);padding:100px 0}
+.img-block{position:relative;border-radius:16px;overflow:hidden;height:420px}
+.img-block img{object-fit:cover}
+.img-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,22,40,.85),rgba(204,51,0,.3));display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.img-ov blockquote{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;font-style:italic;line-height:1.5}
+.img-ov cite{display:block;margin-top:12px;font-size:.78rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-style:normal}
+.ucards{display:flex;flex-direction:column;gap:18px}
+.uc{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.15);border-radius:12px;padding:22px;display:flex;gap:14px;transition:.2s}
+.uc:hover{border-color:rgba(212,175,55,.4)}
+.uc-ico{width:46px;height:46px;background:rgba(204,51,0,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.uc h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;margin-bottom:6px}
+.uc p{font-size:.875rem;color:var(--muted);line-height:1.5}
+
+/* STEPS SPLIT */
+.steps-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.steps-img{position:relative;overflow:hidden}
+.steps-img .ov{position:absolute;inset:0;background:linear-gradient(to right,transparent 40%,var(--navy) 100%)}
+.steps-con{background:var(--navy);padding:80px 56px;display:flex;flex-direction:column;justify-content:center}
+.step{display:flex;gap:18px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid rgba(212,175,55,.1)}
+.step:last-of-type{border:none;margin:0;padding:0}
+.snum{width:46px;height:46px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;flex-shrink:0}
+.stxt h3{color:#fff;font-size:1.05rem;margin-bottom:6px}
+.stxt p{color:var(--muted);font-size:.875rem}
+
+/* FORM */
+.form-sec{background:var(--navy2);padding:100px 0}
+.form-card{background:rgba(13,30,58,.9);border:1px solid rgba(212,175,55,.25);border-radius:20px;padding:48px;backdrop-filter:blur(20px);max-width:700px;margin:0 auto}
+.fnote{font-size:.8rem;color:var(--muted);padding:12px 16px;background:rgba(212,175,55,.06);border-radius:8px;border-left:3px solid var(--gold);margin-bottom:28px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px 14px;color:#fff;font-family:'Inter',sans-serif;font-size:.9rem;transition:.2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{background:var(--navy2)}
+textarea{resize:vertical;min-height:90px}
+.full{grid-column:1/-1}
+.cb-wrap{display:flex;gap:12px;align-items:flex-start;padding:14px;background:rgba(212,175,55,.04);border-radius:8px;border:1px solid rgba(212,175,55,.1)}
+.cb-wrap input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--gold)}
+.cb-wrap label{text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:400}
+
+/* SERVICES */
+.srv{background:var(--navy);padding:100px 0}
+.sc{position:relative;border-radius:16px;overflow:hidden;height:380px}
+.sc img{transition:transform .5s}
+.sc:hover img{transform:scale(1.05)}
+.sc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,.95) 40%,rgba(10,22,40,.4) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:.3s}
+.sc:hover .sc-ov{background:linear-gradient(to top,rgba(10,22,40,.98) 50%,rgba(10,22,40,.55) 100%)}
+.sbadge{display:inline-block;background:var(--gold);color:var(--navy);padding:4px 12px;border-radius:99px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.sc h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:7px}
+.sc p{font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:14px}
+.sc-link{color:var(--gold);font-size:.85rem;font-weight:600}
+
+/* STATS */
+.stats{position:relative;padding:100px 0}
+.stats-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80') center/cover}
+.stats-ov{position:absolute;inset:0;background:rgba(10,22,40,.87)}
+.stats-c{position:relative;z-index:2}
+.sb{text-align:center;padding:28px 20px}
+.sb .n{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--gold);display:block;margin-bottom:8px}
+.sb .d{font-size:.95rem;color:rgba(255,255,255,.75)}
+
+/* CHI SIAMO */
+.cs{padding:0;background:var(--navy2)}
+.cs-split{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.cs-img{position:relative;overflow:hidden}
+.cs-img .ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(13,30,58,.3),rgba(13,30,58,.7))}
+.cs-con{background:var(--navy2);padding:80px 56px;display:flex;flex-direction:column;justify-content:center}
+.vi{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.vi-ico{color:var(--gold);font-size:1.1rem;margin-top:2px;flex-shrink:0}
+.vi h4{color:#fff;font-size:.93rem;margin-bottom:4px}
+.vi p{color:var(--muted);font-size:.83rem}
+
+/* TESTIMONIALS */
+.test{background:var(--navy);padding:100px 0}
+.tc-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.1);border-radius:16px;padding:30px;position:relative}
+.tc-card::before{content:'"';font-family:'Playfair Display',serif;font-size:5rem;color:rgba(212,175,55,.12);position:absolute;top:-10px;left:18px;line-height:1}
+.tc-text{font-size:.9rem;color:var(--text);line-height:1.7;margin-bottom:22px;font-style:italic}
+.tc-auth{display:flex;align-items:center;gap:12px}
+.tc-av{width:42px;height:42px;background:rgba(212,175,55,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:.88rem}
+.tc-name{font-weight:600;color:#fff;font-size:.85rem}
+.tc-role{font-size:.78rem;color:var(--muted)}
+
+/* FAQ */
+.faq{background:var(--navy2);padding:100px 0}
+.faq-list{max-width:800px;margin:0 auto}
+.fi{border:1px solid rgba(212,175,55,.1);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.fi.open{border-color:rgba(212,175,55,.35)}
+.fq{width:100%;background:rgba(255,255,255,.02);border:none;padding:18px 22px;text-align:left;font-family:'Playfair Display',serif;font-size:1rem;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:.2s}
+.fq:hover{background:rgba(212,175,55,.04);color:var(--gold)}
+.fq .ic{color:var(--gold);font-size:1.2rem;transition:transform .3s;flex-shrink:0}
+.fi.open .fq .ic{transform:rotate(45deg)}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.fi.open .fa{max-height:500px}
+.fai{padding:0 22px 18px;font-size:.875rem;color:var(--muted);line-height:1.7}
+.fai strong{color:#fff}
+
+/* CITIES */
+.cities{background:var(--navy);padding:80px 0}
+.cg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ct{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:10px 18px;font-size:.875rem;font-weight:600;color:var(--text);transition:.2s;cursor:pointer}
+.ct:hover{background:rgba(212,175,55,.15);border-color:var(--gold);color:var(--gold)}
+
+/* EMERGENCY CTA */
+.emcta{padding:0}
+.ec-split{display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+.ec-img{position:relative;overflow:hidden}
+.ec-img .ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,22,40,.35),rgba(10,22,40,.65))}
+.ec-con{background:var(--red);padding:80px 56px;display:flex;flex-direction:column;justify-content:center}
+.ec-num{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;color:#fff;margin:16px 0}
+.etags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.etag{background:rgba(255,255,255,.15);padding:6px 14px;border-radius:99px;font-size:.78rem;color:#fff;font-weight:600}
+
+/* PARTNERS */
+.partners{background:var(--navy2);padding:60px 0;border-top:1px solid rgba(212,175,55,.08)}
+.pl{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.pb{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:10px 22px;border-radius:8px;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.05em}
+
+/* FOOTER */
+footer{background:#050c1a;color:rgba(255,255,255,.5);padding:64px 0 32px}
+.fg2{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:44px}
+.fl{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.fc a{display:block;font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:8px}
+.fc a:hover{color:var(--gold)}
+.fc h4{color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.fci{display:flex;gap:10px;font-size:.85rem;margin-bottom:8px}
+.fci .ll{color:rgba(255,255,255,.3);flex-shrink:0}
+.fb{border-top:1px solid rgba(255,255,255,.06);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.78rem}
+.sl{display:flex;gap:8px}
+.sl a{width:34px;height:34px;background:rgba(255,255,255,.06);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);font-size:.78rem;font-weight:700;transition:.2s}
+.sl a:hover{background:var(--gold);color:var(--navy)}
+
+/* MOBILE EMERGENCY */
+.mob-em{position:fixed;bottom:22px;right:22px;background:var(--red);color:#fff;padding:13px 20px;border-radius:50px;font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:0 6px 24px rgba(204,51,0,.5);z-index:999;display:flex;align-items:center;gap:8px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .grid2,.steps-wrap,.cs-split,.ec-split,.fg2{grid-template-columns:1fr}
+  .steps-con,.cs-con,.ec-con{padding:56px 28px}
+  .steps-img,.cs-img,.ec-img{height:260px}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(10,22,40,.98);padding:18px 24px;border-bottom:1px solid rgba(212,175,55,.12)}
+  .nav-links.open{display:flex}
+  .ham{display:flex}
+  .nav-cta{display:none}
+  .hero-c{padding-top:40px}
+  .emerg-box{flex-direction:column;align-items:flex-start}
+  .hero-stats{gap:20px}
+  .fg{grid-template-columns:1fr}
+  .steps-img .ov{background:linear-gradient(to bottom,transparent,var(--navy))}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">☎ Numero Verde Gratuito: <a href="tel:800000000">800 000 XXX</a> &nbsp;|&nbsp; Linea di Emergenza Attiva 24 ore su 24, 7 giorni su 7</div>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" class="nav-logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M17 2L3 8v10c0 7.5 5.5 14 14 16 8.5-2 14-8.5 14-16V8L17 2z" fill="rgba(212,175,55,.15)" stroke="#d4af37" stroke-width="1.4"/><path d="M13 17l3 3 6-6" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Guardie Anti Usura
+    </a>
+    <ul class="nav-links" id="nl">
+      <li><a href="#chisiamo">Chi Siamo</a></li>
+      <li><a href="#denunciare">Denunciare</a></li>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+      <li><a href="tel:800000000" class="nav-cta">☎ 800 000 XXX</a></li>
+    </ul>
+    <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <canvas id="cv"></canvas>
+  <div class="hero-c">
+    <div class="badge" data-a>⚖ Organizzazione Antiusura Italiana — Dal 1996</div>
+    <h1 data-a data-d="1">Proteggiamo chi è<br><span>vittima dell'usura</span></h1>
+    <p class="hero-sub" data-a data-d="2">Consulenza legale gratuita. Denuncia sicura e anonima. Supporto concreto dal primo giorno fino alla sentenza definitiva.</p>
+    <div class="emerg-box" data-a data-d="2">
+      <div class="ico">🚨</div>
+      <div>
+        <div class="emerg-lbl">Sei in pericolo adesso?</div>
+        <div class="emerg-num">800 000 XXX</div>
+        <div class="emerg-note">Gratuito · Riservato · Risposta immediata 24/7</div>
+      </div>
+    </div>
+    <div class="hero-ctas" data-a data-d="3">
+      <a href="#denunciare" class="btn btn-red">⚖ Denuncia Subito</a>
+      <a href="#servizi" class="btn btn-gold">Consulenza Gratuita</a>
+      <a href="#faq" class="btn btn-out">I Tuoi Diritti →</a>
+    </div>
+    <div class="hero-stats" data-a data-d="3">
+      <div class="hs"><span class="hs-num" data-c="2847" data-s="+">0</span><span class="hs-lbl">Vittime Aiutate</span></div>
+      <div class="hs"><span class="hs-num" data-c="94" data-s="%">0</span><span class="hs-lbl">Casi Risolti</span></div>
+      <div class="hs"><span class="hs-num" data-c="28">0</span><span class="hs-lbl">Anni Esperienza</span></div>
+      <div class="hs"><span class="hs-num" data-c="15">0</span><span class="hs-lbl">Sedi Operative</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="alert">⚠️ L'usura è punita dall'<strong>Art. 644 del Codice Penale</strong> con fino a 10 anni di reclusione — Se sei vittima, la legge è dalla tua parte</div>
+
+<!-- USURY -->
+<section class="usura">
+  <div class="container">
+    <div class="grid2">
+      <div class="img-block" data-a>
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80" alt="Documenti legali e codice antiusura" loading="lazy">
+        <div class="img-ov">
+          <blockquote>"L'usura non è un reato senza vittime. Ogni giorno distrugge famiglie, aziende e vite intere."</blockquote>
+          <cite>Guardie Anti Usura — Rapporto Annuale 2024</cite>
+        </div>
+      </div>
+      <div>
+        <p class="label" data-a>Riconosci il reato</p>
+        <h2 class="title" data-a>Cos'è l'usura?</h2>
+        <p class="sub" data-a style="margin-bottom:32px">Interessi oltre il tasso soglia Bankitalia, ricatto, pressioni psicologiche: l'usura è un reato grave. Riconoscerla è il primo passo per liberarsene.</p>
+        <div class="ucards">
+          <div class="uc" data-a data-d="1">
+            <div class="uc-ico">💸</div>
+            <div><h3>Tassi Impossibili</h3><p>Interessi superiori al tasso soglia fissato dalla Banca d'Italia ogni trimestre. È automaticamente reato ai sensi dell'Art. 644 c.p.</p></div>
+          </div>
+          <div class="uc" data-a data-d="2">
+            <div class="uc-ico">😰</div>
+            <div><h3>Ricatto e Minacce</h3><p>Pressioni psicologiche e fisiche, controllo della vita quotidiana, minacce a familiari. La paura è l'arma principale degli usurai.</p></div>
+          </div>
+          <div class="uc" data-a data-d="3">
+            <div class="uc-ico">📑</div>
+            <div><h3>Agiottaggio</h3><p>Speculazione su cambiali, assegni e titoli di credito di chi è in difficoltà. Acquisto a prezzi stracciati per ricavare profitti illeciti.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="denunciare">
+  <div class="steps-wrap">
+    <div class="steps-img">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&q=80" alt="Consulenza legale gratuita antiusura" loading="lazy">
+      <div class="ov"></div>
+    </div>
+    <div class="steps-con">
+      <p class="label" data-a>Come procedere</p>
+      <h2 class="title" data-a>Denunciare in 3 Passi</h2>
+      <p class="sub" style="margin-bottom:36px;font-size:.9rem" data-a>Non devi fare nulla da solo. Siamo noi a guidarti dall'inizio alla fine.</p>
+      <div class="step" data-a data-d="1">
+        <div class="snum">1</div>
+        <div class="stxt"><h3>Contattaci in sicurezza</h3><p>Chiama il numero verde 800 000 XXX o usa il modulo riservato. Nessun dato condiviso senza il tuo consenso.</p></div>
+      </div>
+      <div class="step" data-a data-d="2">
+        <div class="snum">2</div>
+        <div class="stxt"><h3>Consulenza gratuita</h3><p>Un avvocato specializzato valuta la tua situazione, spiega i diritti e costruisce con te la strategia migliore.</p></div>
+      </div>
+      <div class="step" data-a data-d="3">
+        <div class="snum">3</div>
+        <div class="stxt"><h3>Procedimento assistito</h3><p>Ti accompagniamo dall'esposto fino alla sentenza. Accesso ai fondi di solidarietà statali durante il processo.</p></div>
+      </div>
+      <a href="#form" class="btn btn-gold" style="margin-top:20px;align-self:flex-start" data-a>Inizia Adesso — Completamente Gratuito →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-sec" id="form">
+  <div class="container">
+    <div class="tc" style="margin-bottom:48px">
+      <p class="label" data-a>Modulo sicuro</p>
+      <h2 class="title" data-a>Denuncia Riservata</h2>
+      <p class="sub" style="margin:0 auto" data-a>Tutti i dati sono protetti e non vengono mai condivisi con terzi senza il tuo consenso scritto.</p>
+    </div>
+    <div class="form-card" data-a>
+      <h2 style="font-size:1.4rem;margin-bottom:8px;color:#fff">🔒 Modulo di Segnalazione Sicura</h2>
+      <div class="fnote">📋 Dati trattati ai sensi dell'Art. 13 GDPR — Finalità: contrasto all'usura. Puoi procedere anche in forma completamente anonima.</div>
+      <form id="rf" onsubmit="doSubmit(event)">
+        <div class="fg">
+          <div><label for="tipo">Tipo di vittima *</label>
+            <select id="tipo" required>
+              <option value="">Seleziona...</option>
+              <option>Privato Cittadino</option><option>Imprenditore / Titolare d'azienda</option>
+              <option>Artigiano</option><option>Commerciante</option>
+              <option>Agricoltore</option><option>Libero Professionista</option><option>Altro</option>
+            </select></div>
+          <div><label for="reg">Regione *</label>
+            <select id="reg" required>
+              <option value="">Seleziona...</option>
+              <option>Abruzzo</option><option>Basilicata</option><option>Calabria</option>
+              <option>Campania</option><option>Emilia-Romagna</option><option>Friuli-Venezia Giulia</option>
+              <option>Lazio</option><option>Liguria</option><option>Lombardia</option>
+              <option>Marche</option><option>Molise</option><option>Piemonte</option>
+              <option>Puglia</option><option>Sardegna</option><option>Sicilia</option>
+              <option>Toscana</option><option>Trentino-Alto Adige</option>
+              <option>Umbria</option><option>Valle d'Aosta</option><option>Veneto</option>
+            </select></div>
+          <div class="full"><label for="desc">Descrizione breve (facoltativa)</label>
+            <textarea id="desc" placeholder="Descrivi brevemente la situazione. Non è obbligatorio inserire dati sensibili in questa fase..."></textarea></div>
+          <div class="full"><label for="cont">Contatto riservato — email o telefono (facoltativo)</label>
+            <input type="text" id="cont" placeholder="Inserisci se vuoi essere ricontattato in modo riservato"></div>
+          <div class="full">
+            <div class="cb-wrap">
+              <input type="checkbox" id="gdpr" required>
+              <label for="gdpr">Accetto il trattamento dei dati ai sensi del GDPR e del D.Lgs. 196/2003 per le sole finalità di contrasto all'usura. I dati non verranno ceduti a terzi senza mio esplicito consenso scritto. *</label>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:22px">
+          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;font-size:1rem;padding:16px">🔒 Invia Segnalazione Sicura</button>
+          <p style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:14px">Risposta entro 24 ore · Oppure chiama direttamente: <a href="tel:800000000" style="color:var(--gold)">800 000 XXX</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servizi" class="srv">
+  <div class="container">
+    <div class="tc" style="margin-bottom:52px">
+      <p class="label" data-a>Tutti gratuiti per le vittime</p>
+      <h2 class="title" data-a>I Nostri Servizi</h2>
+    </div>
+    <div class="grid3">
+      <div class="sc" data-a data-d="1">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=80" alt="Consulenza legale antiusura" loading="lazy">
+        <div class="sc-ov">
+          <span class="sbadge">Gratuito</span>
+          <h3>Consulenza Legale</h3>
+          <p>Avvocati specializzati in diritto penale antiusura. Prima consulenza sempre gratuita. Assistenza completa fino alla sentenza.</p>
+          <span class="sc-link">Prenota Consulenza →</span>
+        </div>
+      </div>
+      <div class="sc" data-a data-d="2">
+        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=80" alt="Supporto psicologico vittime usura" loading="lazy">
+        <div class="sc-ov">
+          <span class="sbadge">Gratuito</span>
+          <h3>Supporto Psicologico</h3>
+          <p>Psicologi ed esperti ti accompagnano nel percorso di uscita. Supporto per te e la tua famiglia durante tutta la procedura.</p>
+          <span class="sc-link">Richiedi Supporto →</span>
+        </div>
+      </div>
+      <div class="sc" data-a data-d="3">
+        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=900&q=80" alt="Assistenza finanziaria fondi solidarietà" loading="lazy">
+        <div class="sc-ov">
+          <span class="sbadge">Gratuito</span>
+          <h3>Assistenza Finanziaria</h3>
+          <p>Accesso ai Fondi di Solidarietà statali (L.108/1996), rinegoziazione debiti, percorso di recupero economico.</p>
+          <span class="sc-link">Valuta Situazione →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats">
+  <div class="stats-bg"></div>
+  <div class="stats-ov"></div>
+  <div class="stats-c container">
+    <div class="tc" style="margin-bottom:52px">
+      <p class="label" data-a>I numeri dell'emergenza</p>
+      <h2 class="title" data-a>L'usura in Italia: la realtà</h2>
+    </div>
+    <div class="grid4" data-a>
+      <div class="sb"><span class="n" data-c="300" data-s="K+">0</span><span class="d">famiglie colpite ogni anno dall'usura</span></div>
+      <div class="sb"><span class="n" data-p="€" data-c="20" data-s="B">0</span><span class="d">il mercato illegale del credito usurario</span></div>
+      <div class="sb"><span class="n" data-c="70" data-s="%">0</span><span class="d">delle vittime non denuncia per paura</span></div>
+      <div class="sb"><span class="n" data-c="2" data-s="x">0</span><span class="d">più a rischio imprenditori e artigiani</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chisiamo" class="cs">
+  <div class="cs-split">
+    <div class="cs-img">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900&q=80" alt="Il team di esperti Guardie Anti Usura" loading="lazy">
+      <div class="ov"></div>
+    </div>
+    <div class="cs-con">
+      <p class="label" data-a>Dal 1996</p>
+      <h2 class="title" data-a>Chi Siamo</h2>
+      <p class="sub" style="margin-bottom:30px" data-a>Guardie Anti Usura è un'organizzazione indipendente nata nel 1996 con una missione precisa: proteggere i cittadini italiani dall'usura e supportare le vittime nel percorso verso la giustizia.</p>
+      <div data-a>
+        <div class="vi"><span class="vi-ico">⚖</span><div><h4>Indipendenza Totale</h4><p>Non siamo un ente pubblico. Siamo liberi da ogni pressione politica o finanziaria.</p></div></div>
+        <div class="vi"><span class="vi-ico">🔒</span><div><h4>Riservatezza Assoluta</h4><p>I dati delle vittime non vengono mai divulgati senza esplicito consenso scritto.</p></div></div>
+        <div class="vi"><span class="vi-ico">🤝</span><div><h4>Sempre Gratuito</h4><p>Ogni servizio alle vittime è completamente gratuito. Nessun costo nascosto.</p></div></div>
+        <div class="vi"><span class="vi-ico">🇮🇹</span><div><h4>Presenza Nazionale</h4><p>15 sedi operative in tutta Italia per assistenza di prossimità.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test">
+  <div class="container">
+    <div class="tc" style="margin-bottom:52px">
+      <p class="label" data-a>Chi ce l'ha fatta</p>
+      <h2 class="title" data-a>Storie di Rinascita</h2>
+      <p class="sub" style="margin:0 auto" data-a>Testimonianze anonimizzate per proteggere la privacy delle vittime.</p>
+    </div>
+    <div class="grid3">
+      <div class="tc-card" data-a data-d="1">
+        <p class="tc-text">"Avevo perso tutto: la mia officina, i risparmi, la speranza. Guardie Anti Usura mi ha aiutato non solo legalmente ma anche psicologicamente. Dopo 18 mesi il mio aggressore è stato condannato e ho potuto ricominciare."</p>
+        <div class="tc-auth"><div class="tc-av">G.M.</div><div><div class="tc-name">G.M.</div><div class="tc-role">Meccanico, Napoli</div></div></div>
+      </div>
+      <div class="tc-card" data-a data-d="2">
+        <p class="tc-text">"Per due anni ho vissuto nel terrore. Chiamavo il numero verde di notte quando non riuscivo a dormire e rispondevano sempre. Oggi ho una nuova vita. Grazie di cuore a tutto il team."</p>
+        <div class="tc-auth"><div class="tc-av">L.P.</div><div><div class="tc-name">L.P.</div><div class="tc-role">Commerciante, Palermo</div></div></div>
+      </div>
+      <div class="tc-card" data-a data-d="3">
+        <p class="tc-text">"Non sapevo nemmeno che quello che mi facevano fosse un reato. Pensavo di essere io il colpevole. Grazie a loro ho capito i miei diritti e ho denunciato. Il debito è stato annullato dal giudice."</p>
+        <div class="tc-auth"><div class="tc-av">F.R.</div><div><div class="tc-name">F.R.</div><div class="tc-role">Imprenditore edile, Milano</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="tc" style="margin-bottom:52px">
+      <p class="label" data-a>Domande frequenti</p>
+      <h2 class="title" data-a>Conosci i Tuoi Diritti</h2>
+    </div>
+    <div class="faq-list">
+      <div class="fi" data-a><button class="fq" onclick="tf(this)">Cosa prevede la legge sull'usura?<span class="ic">+</span></button><div class="fa"><div class="fai">L'<strong>Art. 644 del Codice Penale</strong> punisce il reato di usura con la reclusione da 2 a 10 anni e multa da €5.000 a €30.000. La pena è aggravata se commessa in danno di chi è in stato di bisogno. La legge 108/1996 definisce il "tasso soglia" — pubblicato ogni trimestre dalla Banca d'Italia — oltre il quale il prestito è automaticamente usurario.</div></div></div>
+      <div class="fi" data-a><button class="fq" onclick="tf(this)">Chi può denunciare l'usura?<span class="ic">+</span></button><div class="fa"><div class="fai"><strong>Qualsiasi cittadino</strong> vittima di usura può denunciare — anche anonimamente nella fase iniziale. Possono denunciare: privati, imprenditori, artigiani, commercianti, agricoltori, liberi professionisti, ma anche parenti di vittime dirette. Non servono prove immediate: sarà la magistratura, supportata dai nostri esperti, a raccoglierle.</div></div></div>
+      <div class="fi" data-a><button class="fq" onclick="tf(this)">Cosa succede dopo la denuncia?<span class="ic">+</span></button><div class="fa"><div class="fai">Scattano protezioni immediate: <strong>1)</strong> Il debito con l'usuraio viene sospeso. <strong>2)</strong> Accesso al <strong>Fondo di Solidarietà</strong> (L.108/1996) per liquidità immediata. <strong>3)</strong> Indagini delle forze dell'ordine con possibili misure cautelari contro l'usuraio. <strong>4)</strong> Guardie Anti Usura vi affianca durante tutto il procedimento senza costi.</div></div></div>
+      <div class="fi" data-a><button class="fq" onclick="tf(this)">Rischio di perdere casa o attività?<span class="ic">+</span></button><div class="fa"><div class="fai">Esistono strumenti legali di protezione. Il <strong>Fondo di Solidarietà per le Vittime dell'Usura</strong> (gestito da CONSAP) garantisce prestiti a tasso zero per continuare l'attività durante il processo. È spesso possibile ottenere il sequestro preventivo dei beni dell'usuraio. I nostri avvocati attiveranno tutte le protezioni disponibili per la tua specifica situazione.</div></div></div>
+      <div class="fi" data-a><button class="fq" onclick="tf(this)">Devo restituire i soldi all'usuraio?<span class="ic">+</span></button><div class="fa"><div class="fai"><strong>No.</strong> I contratti di prestito usurario sono <strong>nulli ab origine</strong> (Art. 1418 c.c.). Non sei obbligato a pagare gli interessi usurari, e in molti casi il giudice dichiara che non sei nemmeno tenuto a restituire il capitale — specialmente se hai già pagato somme superiori al prestito originale. Valutazione caso per caso con i nostri avvocati specializzati.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section class="cities">
+  <div class="container tc">
+    <p class="label" data-a>Presenza nazionale</p>
+    <h2 class="title" data-a>15 Sedi in Tutta Italia</h2>
+    <p class="sub" style="margin:0 auto 36px" data-a>Da Nord a Sud, una sede Guardie Anti Usura è sempre raggiungibile per una consulenza in presenza.</p>
+    <div class="cg" data-a>
+      <span class="ct">🏙 Milano</span><span class="ct">🏛 Roma</span><span class="ct">🌊 Napoli</span>
+      <span class="ct">🏔 Torino</span><span class="ct">🌴 Palermo</span><span class="ct">🍝 Bologna</span>
+      <span class="ct">🌺 Firenze</span><span class="ct">☀ Bari</span><span class="ct">🌋 Catania</span>
+      <span class="ct">🚢 Venezia</span><span class="ct">⚓ Genova</span><span class="ct">🌿 Verona</span>
+      <span class="ct">🏝 Messina</span><span class="ct">🍊 Reggio Calabria</span><span class="ct">🌊 Cagliari</span>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="container tc">
+    <p style="font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:22px">Riconosciuti e collaboranti con</p>
+    <div class="pl">
+      <span class="pb">Ministero dell'Interno</span>
+      <span class="pb">Guardia di Finanza</span>
+      <span class="pb">CONSAP</span>
+      <span class="pb">ANBSC</span>
+      <span class="pb">Confesercenti</span>
+      <span class="pb">Confartigianato</span>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGENCY CTA -->
+<section id="contatti" class="emcta">
+  <div class="ec-split">
+    <div class="ec-img">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80" alt="Persone libere dall'usura che ricomincia" loading="lazy">
+      <div class="ov"></div>
+    </div>
+    <div class="ec-con">
+      <p style="font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.7);margin-bottom:12px">Non aspettare</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);color:#fff;line-height:1.3">Ogni giorno di usura è un giorno di paura. Inizia oggi a liberarti.</h2>
+      <div class="ec-num">📞 800 000 XXX</div>
+      <p style="color:rgba(255,255,255,.8);margin-bottom:22px;font-size:.95rem">Il coraggio di chiamare è il primo passo verso la libertà.</p>
+      <div class="etags">
+        <span class="etag">✓ Gratuito</span>
+        <span class="etag">✓ Riservato</span>
+        <span class="etag">✓ 24 ore su 24</span>
+        <span class="etag">✓ 7 giorni su 7</span>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
+        <a href="tel:800000000" style="background:#fff;color:var(--red);padding:14px 26px;border-radius:8px;font-weight:700;font-size:.95rem">Chiama Adesso</a>
+        <a href="#form" style="border:2px solid rgba(255,255,255,.4);color:#fff;padding:14px 26px;border-radius:8px;font-weight:600;font-size:.95rem">Scrivi in Sicurezza</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fg2">
+      <div>
+        <div class="fl">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 1.5L2 6.5v7.5c0 6 4.5 11 11 13 6.5-2 11-7 11-13V6.5L13 1.5z" fill="rgba(212,175,55,.18)" stroke="#d4af37" stroke-width="1.2"/><path d="M9 13l3 3 5-5" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Guardie Anti Usura
+        </div>
+        <p style="font-size:.85rem;line-height:1.6;margin-bottom:18px">Dal 1996 al fianco delle vittime dell'usura in Italia. Organizzazione indipendente di supporto, consulenza e assistenza legale gratuita.</p>
+        <div class="sl">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="fc">
+        <h4>Organizzazione</h4>
+        <a href="#chisiamo">Chi Siamo</a>
+        <a href="#">La Nostra Storia</a>
+        <a href="#">Il Nostro Team</a>
+        <a href="#">Le Nostre Sedi</a>
+        <a href="#">Trasparenza</a>
+      </div>
+      <div class="fc">
+        <h4>Servizi</h4>
+        <a href="#servizi">Consulenza Legale</a>
+        <a href="#servizi">Supporto Psicologico</a>
+        <a href="#servizi">Assistenza Finanziaria</a>
+        <a href="#form">Denuncia Anonima</a>
+        <a href="#faq">Risorse Legali</a>
+      </div>
+      <div class="fc">
+        <h4>Contatti</h4>
+        <div class="fci"><span class="ll">📞</span><span>800 000 XXX (gratuito)</span></div>
+        <div class="fci"><span class="ll">✉</span><span>info@guardieantiusura.it</span></div>
+        <div class="fci"><span class="ll">🕐</span><span>Lun–Ven 9:00–18:00</span></div>
+        <div class="fci"><span class="ll">🚨</span><span>Emergenze: 24/7</span></div>
+      </div>
+    </div>
+    <div class="fb">
+      <p>© 2024 Guardie Anti Usura. Tutti i diritti riservati. | <a href="#">Privacy</a> | <a href="#">Cookie</a> | <a href="#">Accessibilità</a> | <a href="#">Note Legali</a></p>
+      <p style="color:rgba(255,255,255,.25);font-size:.75rem">Organizzazione indipendente — non ente pubblico — Art. 644 c.p.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:800000000" class="mob-em" aria-label="Chiama emergenza antiusura">📞 Emergenza</a>
+
+<script>
+// PARTICLES
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let W,H,ps=[];
+function rz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+rz();window.addEventListener('resize',rz);
+class P{constructor(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;this.r=Math.random()*1.7+.4;this.a=Math.random()*.45+.15}
+update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1}
+draw(){cx.beginPath();cx.arc(this.x,this.y,this.r,0,Math.PI*2);cx.fillStyle=`rgba(212,175,55,${this.a})`;cx.fill()}}
+for(let i=0;i<60;i++)ps.push(new P());
+(function loop(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.update();p.draw()});
+for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.strokeStyle=`rgba(212,175,55,${.1*(1-d/100)})`;cx.lineWidth=.4;cx.beginPath();cx.moveTo(ps[i].x,ps[i].y);cx.lineTo(ps[j].x,ps[j].y);cx.stroke()}}
+requestAnimationFrame(loop)})();
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');animC(e.target)}})},{threshold:.12});
+document.querySelectorAll('[data-a]').forEach(el=>io.observe(el));
+
+// COUNTERS
+function animC(sc){
+  const els=[sc,...sc.querySelectorAll('[data-c]')];
+  els.forEach(el=>{
+    if(!el.dataset.c||el.dataset.done)return;el.dataset.done='1';
+    const target=parseInt(el.dataset.c),s=el.dataset.s||'',p=el.dataset.p||'';
+    let cur=0,step=target/55;
+    const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=p+Math.floor(cur)+s;if(cur>=target)clearInterval(t)},20);
+  });
+}
+
+// FAQ
+function tf(btn){
+  const fi=btn.parentElement;
+  const was=fi.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(f=>f.classList.remove('open'));
+  if(!was)fi.classList.add('open');
+}
+
+// NAV
+document.getElementById('ham').addEventListener('click',function(){
+  document.getElementById('nl').classList.toggle('open');
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('nav'))document.getElementById('nl').classList.remove('open');
+});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+// FORM
+function doSubmit(e){
+  e.preventDefault();
+  e.target.innerHTML='<div style="text-align:center;padding:48px 0"><div style="font-size:3rem;margin-bottom:16px">✅</div><h3 style="color:#fff;font-family:Playfair Display,serif;font-size:1.4rem;margin-bottom:12px">Segnalazione Ricevuta</h3><p style="color:var(--muted)">Ti risponderemo entro 24 ore.<br>Oppure chiama: <a href="tel:800000000" style="color:var(--gold)">800 000 XXX</a></p></div>';
+}
+</script>
+</body>
+</html>

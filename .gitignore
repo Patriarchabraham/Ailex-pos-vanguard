@@ -1,0 +1,39 @@
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Environment
+.env
+.env.*
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Large files
+*.mp4
+*.mov
+
+# Session data
+session_memory*.json
+session_memory*.db
+
+# Checkpoints
+.ailex_checkpoints/
+.ailex_graph_checkpoints/

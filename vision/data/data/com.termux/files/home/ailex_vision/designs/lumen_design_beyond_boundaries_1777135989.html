@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — Design Beyond Boundaries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Inter', sans-serif;
+    background:#0a0a14;
+    color:#e8e8f0;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  /* Particle Canvas */
+  #particles {
+    position:fixed; top:0; left:0;
+    width:100%; height:100%;
+    z-index:0; pointer-events:none;
+  }
+
+  /* Header */
+  header {
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    padding:20px 6%;
+    background:rgba(10,10,20,0.6);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    display:flex; justify-content:space-between; align-items:center;
+    transition:all 0.3s ease;
+  }
+  .logo {
+    font-family:'Cormorant Garamond', serif;
+    font-size:28px;
+    font-weight:600;
+    background:linear-gradient(135deg, #a78bfa, #ec4899, #f59e0b);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    letter-spacing:2px;
+  }
+  nav ul {
+    display:flex; gap:40px; list-style:none;
+  }
+  nav a {
+    color:#cbd5e1;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:400;
+    letter-spacing:0.5px;
+    transition:color 0.3s ease;
+    position:relative;
+  }
+  nav a:hover { color:#fff; }
+  nav a::after {
+    content:'';
+    position:absolute; bottom:-6px; left:0;
+    width:0; height:1px;
+    background:linear-gradient(90deg, #a78bfa, #ec4899);
+    transition:width 0.3s ease;
+  }
+  nav a:hover::after { width:100%; }
+
+  .hamburger {
+    display:none;
+    flex-direction:column;
+    gap:5px; cursor:pointer;
+  }
+  .hamburger span {
+    width:25px; height:2px;
+    background:#e8e8f0;
+    transition:all 0.3s ease;
+  }
+
+  /* Hero */
+  .hero {
+    min-height:100vh;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    padding:120px 6% 80px;
+    z-index:1;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at top, rgba(167,139,250,0.15), transparent 50%),
+               radial-gradient(ellipse at bottom right, rgba(236,72,153,0.12), transparent 50%);
+    z-index:-1;
+  }
+  .hero-content {
+    text-align:center;
+    max-width:1000px;
+    z-index:2;
+  }
+  .hero-tag {
+    display:inline-block;
+    padding:8px 20px;
+    border:1px solid rgba(167,139,250,0.3);
+    border-radius:50px;
+    background:rgba(167,139,250,0.05);
+    backdrop-filter:blur(10px);
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#c4b5fd;
+    margin-bottom:30px;
+  }
+  .hero h1 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(48px, 8vw, 110px);
+    font-weight:500;
+    line-height:1.05;
+    margin-bottom:30px;
+    background:linear-gradient(135deg, #ffffff 0%, #c4b5fd 40%, #ec4899 80%, #f59e0b 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    letter-spacing:-2px;
+  }
+  .hero h1 em {
+    font-style:italic;
+    font-weight:400;
+  }
+  .hero p {
+    font-size:18px;
+    color:#94a3b8;
+    max-width:600px;
+    margin:0 auto 50px;
+    line-height:1.7;
+  }
+  .cta-group {
+    display:flex; gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn {
+    padding:16px 36px;
+    border-radius:50px;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:all 0.3s ease;
+    border:none;
+  }
+  .btn-primary {
+    background:linear-gradient(135deg, #a78bfa, #ec4899);
+    color:#fff;
+    box-shadow:0 10px 30px rgba(167,139,250,0.3);
+  }
+  .btn-primary:hover {
+    transform:translateY(-3px);
+    box-shadow:0 15px 40px rgba(236,72,153,0.4);
+  }
+  .btn-ghost {
+    background:rgba(255,255,255,0.05);
+    color:#e8e8f0;
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+  }
+  .btn-ghost:hover {
+    background:rgba(255,255,255,0.1);
+    transform:translateY(-3px);
+  }
+
+  /* Sections */
+  section {
+    padding:140px 6%;
+    position:relative;
+    z-index:1;
+  }
+  .section-header {
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 80px;
+  }
+  .section-tag {
+    color:#a78bfa;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .section-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(36px, 5vw, 64px);
+    font-weight:500;
+    line-height:1.1;
+    margin-bottom:20px;
+    background:linear-gradient(135deg, #fff, #c4b5fd);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .section-subtitle {
+    color:#94a3b8;
+    font-size:17px;
+  }
+
+  /* Features Grid */
+  .features-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:30px;
+    max-width:1300px;
+    margin:0 auto;
+  }
+  .feature-card {
+    padding:40px 32px;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position:relative;
+    overflow:hidden;
+  }
+  .feature-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(167,139,250,0.5), transparent);
+    opacity:0;
+    transition:opacity 0.4s ease;
+  }
+  .feature-card:hover {
+    transform:translateY(-8px) scale(1.02);
+    background:rgba(255,255,255,0.07);
+    border-color:rgba(167,139,250,0.3);
+    box-shadow:0 30px 60px rgba(167,139,250,0.15);
+  }
+  .feature-card:hover::before { opacity:1; }
+  .feature-icon {
+    width:56px; height:56px;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(167,139,250,0.2), rgba(236,72,153,0.2));
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:24px;
+    border:1px solid rgba(167,139,250,0.2);
+  }
+  .feature-icon svg {
+    width:26px; height:26px;
+    stroke:#c4b5fd;
+  }
+  .feature-card h3 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:14px;
+    color:#fff;
+  }
+  .feature-card p {
+    color:#94a3b8;
+    font-size:15px;
+  }
+
+  /* Showcase Split */
+  .showcase {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+    max-width:1300px;
+    margin:0 auto;
+  }
+  .showcase-visual {
+    position:relative;
+    height:500px;
+    border-radius:24px;
+    background:linear-gradient(135deg, #1e1b4b, #4c1d95, #831843);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .showcase-visual::after {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 30%, rgba(167,139,250,0.4), transparent 50%),
+               radial-gradient(circle at 70% 70%, rgba(236,72,153,0.4), transparent 50%);
+  }
+  .floating-orb {
+    position:absolute;
+    border-radius:50%;
+    filter:blur(40px);
+    animation:float 8s ease-in-out infinite;
+  }
+  .orb-1 {
+    width:200px; height:200px;
+    background:rgba(167,139,250,0.6);
+    top:20%; left:15%;
+  }
+  .orb-2 {
+    width:160px; height:160px;
+    background:rgba(236,72,153,0.5);
+    bottom:20%; right:15%;
+    animation-delay:-4s;
+  }
+  .orb-3 {
+    width:120px; height:120px;
+    background:rgba(245,158,11,0.4);
+    top:50%; left:50%;
+    animation-delay:-2s;
+  }
+  @keyframes float {
+    0%,100% { transform:translate(0,0) scale(1); }
+    50% { transform:translate(20px,-30px) scale(1.1); }
+  }
+  .showcase-text h2 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(36px, 4vw, 56px);
+    font-weight:500;
+    line-height:1.1;
+    margin-bottom:24px;
+    background:linear-gradient(135deg, #fff, #c4b5fd);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .showcase-text p {
+    color:#94a3b8;
+    font-size:16px;
+    margin-bottom:24px;
+  }
+  .stat-row {
+    display:flex; gap:40px;
+    margin-top:40px;
+    padding-top:40px;
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family:'Cormorant Garamond', serif;
+    font-size:42px;
+    font-weight:600;
+    background:linear-gradient(135deg, #a78bfa, #ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .stat-label {
+    color:#94a3b8;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align:center;
+    max-width:900px;
+    margin:0 auto;
+    padding:80px 50px;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(167,139,250,0.2);
+    border-radius:32px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-section::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at top, rgba(167,139,250,0.15), transparent 60%);
+    pointer-events:none;
+  }
+  .cta-section h2 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(36px, 5vw, 64px);
+    font-weight:500;
+    line-height:1.1;
+    margin-bottom:24px;
+    background:linear-gradient(135deg, #fff, #ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    position:relative;
+  }
+  .cta-section p {
+    color:#94a3b8;
+    font-size:17px;
+    margin-bottom:40px;
+    position:relative;
+  }
+
+  /* Footer */
+  footer {
+    padding:60px 6% 40px;
+    border-top:1px solid rgba(255,255,255,0.05);
+    background:rgba(10,10,20,0.6);
+    backdrop-filter:blur(20px);
+    text-align:center;
+    position:relative;
+    z-index:1;
+  }
+  .footer-links {
+    display:flex; gap:30px; justify-content:center;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+  }
+  .footer-links a {
+    color:#94a3b8;
+    text-decoration:none;
+    font-size:14px;
+    transition:color 0.3s ease;
+  }
+  .footer-links a:hover { color:#c4b5fd; }
+  .footer-copy {
+    color:#64748b;
+    font-size:13px;
+  }
+
+  /* Reveal */
+  .reveal {
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* Mobile */
+  @media (max-width:768px) {
+    nav ul { display:none; }
+    .hamburger { display:flex; }
+    .showcase { grid-template-columns:1fr; gap:50px; }
+    .showcase-visual { height:350px; }
+    section { padding:90px 6%; }
+    .stat-row { flex-wrap:wrap; gap:25px; }
+    .cta-section { padding:50px 25px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="logo">LUMEN</div>
+  <nav>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag reveal">✦ Crafted in 2025</div>
+    <h1 class="reveal">Design <em>beyond</em><br/>boundaries.</h1>
+    <p class="reveal">We build digital experiences that move people — minimal in form, infinite in feeling. Where light meets logic.</p>
+    <div class="cta-group reveal">
+      <a href="#features" class="btn btn-primary">Explore Studio →</a>
+      <a href="#contact" class="btn btn-ghost">Start a Project</a>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">A spectrum of craft</h2>
+    <p class="section-subtitle">Three disciplines, one vision — to make every interaction feel inevitable.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+        </svg>
+      </div>
+      <h3>Brand Systems</h3>
+      <p>Identity that scales — from logomark to full ecosystem, designed to last decades, not seasons.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <h3>Web Experiences</h3>
+      <p>Interfaces engineered with motion, depth and clarity. Every pixel earns its place on the canvas.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.091 3.091zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+        </svg>
+      </div>
+      <h3>Motion & 3D</h3>
+      <p>Storytelling through movement. We bring still ideas to breathing, immersive realities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="showcase">
+    <div class="showcase-visual reveal">
+      <div class="floating-orb orb-1"></div>
+      <div class="floating-orb orb-2"></div>
+      <div class="floating-orb orb-3"></div>
+    </div>
+    <div class="showcase-text reveal">
+      <div class="section-tag">Our Vision</div>
+      <h2>Light is the<br/>first material.</h2>
+      <p>Before pixels, before code — there is intention. We start every project by asking what feeling should remain when the screen goes dark.</p>
+      <p>The answer becomes the system. The system becomes the work.</p>
+      <div class="stat-row">
+        <div>
+          <div class="stat-num">120+</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div>
+          <div class="stat-num">14</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+        <div>
+          <div class="stat-num">9</div>
+          <div class="stat-label">Years Crafting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-tag">The Process</div>
+    <h2 class="section-title">Slow, then sudden</h2>
+    <p class="section-subtitle">We move deliberately through discovery — and then everything happens at once.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+        </svg>
+      </div>
+      <h3>01 — Discover</h3>
+      <p>Workshops, audits and listening. We understand before we design.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128z"/>
+        </svg>
+      </div>
+      <h3>02 — Define</h3>
+      <p>Strategy meets aesthetic. We sketch the architecture of the experience.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+        </svg>
+      </div>
+      <h3>03 — Deliver</h3>
+      <p>Pixel-perfect handoff or full development — built to perform.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cta-section reveal">
+    <h2>Let's build something<br/>worth remembering.</h2>
+    <p>We're taking on a few new partners this quarter. Tell us what you're working on.</p>
+    <div class="cta-group">
+      <a href="mailto:hello@lumen.studio" class="btn btn-primary">Start a Conversation →</a>
+      <a href="#" class="btn btn-ghost">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="#">Twitter</a>
+    <a href="#">Instagram</a>
+    <a href="#">Dribbble</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Behance</a>
+  </div>
+  <div class="footer-copy">© 2025 Lumen Studio · Designed with intention.</div>
+</footer>
+
+<script>
+  // Particle System
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.size = Math.random() * 1.8 + 0.4;
+      this.opacity = Math.random() * 0.5 + 0.2;
+      const colors = ['167,139,250', '236,72,153', '245,158,11'];
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function connect() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(167,139,250,${0.12 * (1 - dist / 130)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    connect();
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Header scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.style.background = 'rgba(10,10,20,0.85)';
+    } else {
+      header.style.background = 'rgba(10,10,20,0.6)';
+    }
+  });
+</script>
+</body>
+</html>

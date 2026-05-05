@@ -1,0 +1,9 @@
+{
+  "DEX": {
+    "prompt_additions": [
+      "Isolate player with console.log + error boundary | Write regression test for player first | Separate player state from render"
+    ],
+    "success_count": 1,
+    "failure_count": 0
+  }
+}

@@ -1,0 +1,799 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — Design that moves</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --bg-soft: #12121a;
+    --surface: #16161f;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f7;
+    --text-dim: #a1a1aa;
+    --accent: #c4f542;
+    --accent-2: #7c5cff;
+    --gradient: linear-gradient(135deg, #c4f542 0%, #7c5cff 100%);
+    --radius: 14px;
+    --max: 1200px;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(16px);
+    background: rgba(11, 11, 15, 0.7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+
+  .logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gradient);
+    box-shadow: 0 0 16px var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    transition: color 0.2s var(--ease);
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0b0f;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196, 245, 66, 0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 100px 0 80px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.25), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .gradient {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta {
+    margin-top: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .stars { color: var(--accent); letter-spacing: 2px; }
+
+  /* ---------- SHOWCASE CARD ---------- */
+  .showcase {
+    position: relative;
+    margin: 60px auto 0;
+    max-width: 1080px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, var(--surface), var(--bg-soft));
+    border: 1px solid var(--border);
+    padding: 24px;
+    box-shadow: 0 40px 100px -20px rgba(124, 92, 255, 0.3);
+  }
+
+  .showcase-frame {
+    border-radius: 14px;
+    background: #0a0a10;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .showcase-side {
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+  }
+
+  .ss-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+
+  .ss-item.active {
+    background: rgba(196, 245, 66, 0.1);
+    color: var(--accent);
+  }
+
+  .showcase-main {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ss-bar {
+    height: 12px;
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  .ss-bar.w-60 { width: 60%; }
+  .ss-bar.w-40 { width: 40%; }
+  .ss-bar.accent { background: var(--gradient); width: 30%; }
+
+  .ss-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ss-card {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .ss-card:nth-child(1) { background: linear-gradient(135deg, #7c5cff, #c4f542); }
+  .ss-card:nth-child(2) { background: linear-gradient(135deg, #16161f, #2a2a3a); }
+
+  @media (max-width: 720px) {
+    .showcase-frame { grid-template-columns: 1fr; }
+    .showcase-side { display: none; }
+  }
+
+  /* ---------- LOGOS ---------- */
+  .logos {
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logos-label {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-bottom: 28px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .logos-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    opacity: 0.6;
+  }
+
+  .logos-row span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-dim);
+  }
+
+  /* ---------- FEATURES ---------- */
+  .section {
+    padding: 120px 0;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 64px;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-head h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-head p {
+    color: var(--text-dim);
+    font-size: 1.08rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: all 0.3s var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature:hover {
+    transform: translateY(-4px);
+    border-color: rgba(196, 245, 66, 0.3);
+  }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(196, 245, 66, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 1.3rem;
+  }
+
+  .feature h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .feature p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- BIG STATEMENT ---------- */
+  .statement {
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .statement-quote {
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    max-width: 900px;
+    margin: 0 auto 32px;
+  }
+
+  .statement-author {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    transition: all 0.3s var(--ease);
+  }
+
+  .price-card.featured {
+    background: linear-gradient(180deg, rgba(196, 245, 66, 0.08), var(--surface));
+    border-color: rgba(196, 245, 66, 0.4);
+    position: relative;
+  }
+
+  .price-card.featured::before {
+    content: 'Most popular';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #0b0b0f;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .price-card h3 {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .price {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+
+  .price span {
+    font-size: 1rem;
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+
+  .price-desc {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-bottom: 28px;
+  }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .price-features li {
+    padding: 10px 0;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .price-features li:last-child { border: none; }
+
+  .price-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    margin: 80px 24px;
+    border-radius: 24px;
+    background: var(--gradient);
+    padding: 80px 40px;
+    text-align: center;
+    color: #0b0b0f;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .cta p {
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+    opacity: 0.85;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta .btn-primary {
+    background: #0b0b0f;
+    color: var(--text);
+  }
+
+  .cta .btn-primary:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 0 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-top: 14px;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col a {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; }
+    .section { padding: 80px 0; }
+    .statement { padding: 80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      Lumen
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#">Customers</a></li>
+      <li><a href="#">Docs</a></li>
+    </ul>
+    <a href="#" class="btn btn-primary">Get started →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Now in public beta — v2.0 just shipped
+    </div>
+    <h1>
+      Design that <span class="gradient">moves</span><br />
+      at the speed of thought.
+    </h1>
+    <p>
+      Lumen is the all-in-one workspace for modern product teams. Plan, design, and ship beautiful work together — without the chaos.
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary">Start free trial</a>
+      <a href="#" class="btn btn-ghost">Watch demo →</a>
+    </div>
+    <div class="hero-meta">
+      <div><span class="stars">★★★★★</span> 4.9 / 5 from 2,300+ reviews</div>
+      <div>No credit card required</div>
+    </div>
+
+    <div class="showcase">
+      <div class="showcase-frame">
+        <aside class="showcase-side">
+          <div class="ss-item active">◆ Dashboard</div>
+          <div class="ss-item">○ Projects</div>
+          <div class="ss-item">○ Team</div>
+          <div class="ss-item">○ Analytics</div>
+          <div class="ss-item">○ Settings</div>
+        </aside>
+        <div class="showcase-main">
+          <div class="ss-bar w-40"></div>
+          <div class="ss-bar accent"></div>
+          <div class="ss-bar w-60"></div>
+          <div class="ss-grid">
+            <div class="ss-card"></div>
+            <div class="ss-card"></div>
+            <div class="ss-card"></div>
+            <div class="ss-card"></div>
+            <div class="ss-card"></div>
+            <div class="ss-card"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="container">
+    <p class="logos-label">Trusted by teams at</p>
+    <div class="logos-row">
+      <span>Northwind</span>
+      <span>Acme Co.</span>
+      <span>Vertex</span>
+      <span>Helios</span>
+      <span>Quantia</span>
+      <span>Stellar</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything you need. Nothing you don't.</h2>
+      <p>A focused toolkit built for the way modern teams actually work — collaborative, async, and beautifully fast.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning fast</h3>
+        <p>Sub-50ms interactions, instant search, and zero-loading states across the entire product.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◆</div>
+        <h3>Collaborative by default</h3>
+        <p>Real-time cursors, threaded comments, and shared workspaces that just work.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚙</div>
+        <h3>Powerful integrations</h3>
+        <p>Connect to 100+ tools including Slack, GitHub, Figma, and Linear. APIs included.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>Enterprise security</h3>
+        <p>SOC 2 Type II, SSO, SCIM provisioning, and granular permissions out of the box.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">✦</div>
+        <h3>AI-assisted</h3>
+        <p>Smart suggestions, auto-summaries, and contextual help powered by frontier models.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">↗</div>
+        <h3>Built to scale</h3>
+        <p>From two-person startups to 10,000-person organizations. The platform grows with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="container">
+    <p class="statement-quote">
+      "Lumen replaced four tools for us. The clarity it brought our team is hard to overstate — we ship twice as fast now."
+    </p>
+    <p class="statement-author">— Maya Chen, Head of Product at Vertex</p>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, honest pricing.</h2>
+      <p>Start free. Upgrade when you're ready. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">$0<span>/mo</span></div>
+        <p class="price-desc">For individuals getting started.</p>
+        <ul class="price-features">
+          <li>Up to 3 projects</li>
+          <li>Community support</li>
+          <li>Basic integrations</li>
+          <li>1 GB storage</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Get started</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Pro</h3>
+        <div class="price">$24<span>/mo</span></div>
+        <p class="price-desc">For growing teams that need more.</p>
+        <ul class="price-features">
+          <li>Unlimited projects</li>
+          <li>Priority support</li>
+          <li>All integrations</li>
+          <li>100 GB storage</li>
+          <li>Advanced analytics</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Start free trial</a>
+      </div>
+      <div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <p class="price-desc">For organizations with complex needs.</p>
+        <ul class="price-features">
+          <li>Everything in Pro</li>
+          <li>SSO & SCIM</li>
+          <li>Dedicated CSM</li>
+          <li>Custom cont

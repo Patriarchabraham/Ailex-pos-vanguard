@@ -1,0 +1,101 @@
+/* SIIC — Supreme International Intergovernment Court
+   Shared Design System v1.0 */
+
+:root{
+  --navy:#060A18;--deep:#0B1228;--royal:#0F1745;--panel:#101830;--char:#161E40;
+  --gold:#C9A84C;--gold-l:#E0C066;--gold-p:#F5E8B8;--gold-d:#A88830;
+  --silver:#B8C0D8;--white:#EEF0F8;--cream:#F5F2EC;
+  --muted:#5A6080;--muted2:#8890B0;
+  --border:rgba(201,168,76,.22);--border-s:rgba(201,168,76,.08);
+  --glass:rgba(6,10,24,.88);
+  --verified:#0D4A28;--verified-l:#1A7A40;
+  --pending:#5C3A0A;--pending-l:#C87820;
+  --revoked:#5C0A0A;--revoked-l:#C82020;
+  --r:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--navy);color:var(--white);font-family:'Montserrat',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+button{border:none;cursor:pointer;font-family:inherit}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ── NAV ─── */
+nav{position:fixed;inset:0 0 auto;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;transition:all .4s;border-bottom:1px solid transparent}
+nav.on{background:var(--glass);backdrop-filter:blur(24px);padding:12px 56px;border-color:var(--border-s)}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-seal{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--gold)}
+.logo-text{display:flex;flex-direction:column;gap:0}
+.logo-main{font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);line-height:1.2}
+.logo-sub{font-size:.45rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1}
+.nav-l{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-l a{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);transition:color .3s}
+.nav-l a:hover{color:var(--gold-l)}
+.nav-portal{background:linear-gradient(135deg,#1A3060,var(--royal));padding:10px 22px;border-radius:var(--r);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-p);font-weight:500;border:1px solid var(--border-s);transition:all .3s}
+.nav-portal:hover{border-color:var(--border);box-shadow:0 4px 24px rgba(201,168,76,.2)}
+.nav-verify{border:1px solid var(--border);padding:10px 22px;border-radius:var(--r);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);font-weight:500;transition:all .3s;background:transparent}
+.nav-verify:hover{background:rgba(201,168,76,.08)}
+.ham{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer;z-index:1010}
+.ham b{display:block;width:22px;height:1px;background:var(--white);transition:.3s}
+
+/* ── FOOTER ─── */
+footer{background:var(--deep);border-top:1px solid var(--border-s);padding:56px 56px 28px}
+.ft-g{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.ft-desc{font-size:.7rem;color:var(--muted);max-width:280px;line-height:1.9;margin:14px 0 18px}
+.ft-soc{display:flex;gap:8px}
+.soc{width:34px;height:34px;border:1px solid var(--border-s);display:flex;align-items:center;justify-content:center;font-size:.7rem;border-radius:var(--r);transition:all .3s}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+.ft-c h4{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.ft-c ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ft-c ul a{font-size:.7rem;color:var(--muted);transition:color .3s}.ft-c ul a:hover{color:var(--gold-l)}
+.ft-bot{border-top:1px solid var(--border-s);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-cp{font-size:.56rem;color:var(--muted)}.ft-ci{font-size:.54rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.ft-ci em{color:var(--gold-l);font-style:normal}
+
+/* ── COMMON ─── */
+.sec{padding:100px 56px}
+.cnt{max-width:1200px;margin:0 auto}
+.lbl{display:flex;align-items:center;gap:14px;font-size:.54rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.lbl::before{content:'';width:28px;height:1px;background:var(--gold)}
+.lbl.c{justify-content:center}.lbl.c::before{display:none}.lbl.c::after{content:'';width:28px;height:1px;background:var(--gold)}
+.h2{font-family:'Cinzel',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;line-height:1.2;margin-bottom:18px;color:var(--white)}
+.h2 em{font-style:italic;font-family:'Cormorant Garamond',serif;color:var(--gold-l)}
+.body-t{color:var(--muted2);max-width:540px;font-size:.84rem;line-height:1.95}
+.rule{width:48px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0}
+
+/* ── BUTTONS ─── */
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--royal),#1E2870);color:var(--gold-p);padding:14px 32px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-radius:var(--r);border:1px solid var(--border);transition:all .3s}
+.btn-p:hover{border-color:var(--gold);box-shadow:0 8px 32px rgba(201,168,76,.2)}
+.btn-g{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);color:var(--gold-l);padding:14px 32px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;border-radius:var(--r);transition:all .3s;background:transparent}
+.btn-g:hover{background:rgba(201,168,76,.06);border-color:var(--gold)}
+
+/* ── STATUS BADGES ─── */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:2px;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.badge-verified{background:var(--verified);border:1px solid var(--verified-l);color:#80FFB0}
+.badge-pending{background:var(--pending);border:1px solid var(--pending-l);color:#FFD080}
+.badge-revoked{background:var(--revoked);border:1px solid var(--revoked-l);color:#FF8080}
+.badge-active{background:rgba(15,23,69,.8);border:1px solid var(--border);color:var(--gold-l)}
+
+/* ── TOKEN DISPLAY ─── */
+.token-card{background:var(--panel);border:1px solid var(--border-s);border-radius:var(--r);padding:20px 22px}
+.token-id{font-family:'Courier New',monospace;font-size:.85rem;color:var(--gold-l);letter-spacing:.08em;margin-bottom:6px}
+.token-hash{font-family:'Courier New',monospace;font-size:.62rem;color:var(--muted);word-break:break-all;margin-bottom:10px}
+.token-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.6rem;color:var(--muted);letter-spacing:.08em}
+.token-meta span{display:flex;align-items:center;gap:4px}
+
+/* ── FORMS ─── */
+.fg{position:relative}
+.fg label{position:absolute;top:13px;left:16px;font-size:.56rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;transition:.3s;pointer-events:none}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--panel);border:1px solid var(--border-s);color:var(--white);padding:26px 16px 10px;font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:300;outline:none;border-radius:var(--r);transition:border-color .3s;-webkit-appearance:none}
+.fg select{padding-top:24px;cursor:pointer}.fg textarea{padding-top:28px;resize:vertical;min-height:100px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+
+/* ── RESPONSIVE ─── */
+@media(max-width:1024px){.ft-g{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:768px){
+  nav{padding:14px 20px}nav.on{padding:10px 20px}
+  .nav-l{display:none;position:fixed;inset:0;background:rgba(6,10,24,.97);backdrop-filter:blur(28px);flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:900}
+  .nav-l.open{display:flex}.nav-l a{font-size:.75rem}.ham{display:flex}.nav-portal,.nav-verify{display:none}
+  .sec{padding:72px 20px}footer{padding:48px 20px 24px}.ft-g{grid-template-columns:1fr}.ft-bot{flex-direction:column;text-align:center}
+}

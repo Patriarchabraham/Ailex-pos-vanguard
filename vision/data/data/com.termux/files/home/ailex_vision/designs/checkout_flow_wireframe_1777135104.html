@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout Flow Wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; color: #404040; }
+  body { background: #f0f0f0; padding: 20px; }
+  .wireframe { max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  .header { background: #d0d0d0; padding: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .logo { width: 100px; height: 30px; background: #a0a0a0; display: flex; align-items: center; justify-content: center; color: #404040; font-size: 12px; }
+  .secure-badge { width: 120px; height: 24px; background: #a0a0a0; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+  /* Progress Stepper */
+  .stepper { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 20px; margin-bottom: 20px; border: 1px solid #d0d0d0; }
+  .step { display: flex; align-items: center; flex: 1; }
+  .step-circle { width: 32px; height: 32px; border-radius: 50%; background: #d0d0d0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .step-circle.active { background: #404040; color: #f0f0f0; }
+  .step-circle.complete { background: #707070; color: #f0f0f0; }
+  .step-label { margin-left: 10px; font-size: 13px; }
+  .step-line { flex: 1; height: 2px; background: #d0d0d0; margin: 0 10px; }
+  .step-line.complete { background: #707070; }
+
+  /* Main Layout */
+  .main { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+
+  /* Form Sections */
+  .section { background: #fff; border: 1px solid #d0d0d0; padding: 20px; margin-bottom: 20px; }
+  .section-title { font-size: 16px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #d0d0d0; }
+  .form-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .form-field { flex: 1; }
+  .form-field label { display: block; font-size: 12px; margin-bottom: 4px; color: #707070; }
+  .form-field .input { width: 100%; height: 36px; background: #f0f0f0; border: 1px solid #d0d0d0; padding: 8px; font-size: 12px; color: #a0a0a0; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 13px; }
+  .checkbox { width: 16px; height: 16px; background: #f0f0f0; border: 1px solid #a0a0a0; }
+
+  /* Payment Methods */
+  .payment-options { display: flex; gap: 10px; margin-bottom: 15px; }
+  .payment-option { flex: 1; border: 1px solid #d0d0d0; padding: 12px; text-align: center; font-size: 12px; background: #f0f0f0; }
+  .payment-option.selected { border: 2px solid #404040; background: #fff; }
+
+  /* Order Summary */
+  .summary { background: #fff; border: 1px solid #d0d0d0; padding: 20px; position: sticky; top: 20px; }
+  .item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+  .item-img { width: 60px; height: 60px; background: #d0d0d0; position: relative; flex-shrink: 0; }
+  .item-img::before, .item-img::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, transparent 49%, #a0a0a0 49%, #a0a0a0 51%, transparent 51%); }
+  .item-img::after { background: linear-gradient(-45deg, transparent 49%, #a0a0a0 49%, #a0a0a0 51%, transparent 51%); }
+  .item-details { flex: 1; font-size: 12px; }
+  .item-name { color: #404040; margin-bottom: 4px; }
+  .item-meta { color: #a0a0a0; font-size: 11px; }
+  .item-price { color: #404040; font-size: 13px; }
+
+  .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+  .summary-row.total { border-top: 1px solid #d0d0d0; margin-top: 10px; padding-top: 12px; font-size: 16px; font-weight: bold; }
+
+  .promo-row { display: flex; gap: 8px; margin: 15px 0; }
+  .promo-input { flex: 1; height: 32px; background: #f0f0f0; border: 1px solid #d0d0d0; padding: 6px; font-size: 12px; color: #a0a0a0; }
+  .btn-secondary { background: #d0d0d0; border: none; padding: 0 12px; font-size: 12px; cursor: pointer; }
+
+  /* CTA Button */
+  .btn-primary { width: 100%; background: #404040; color: #f0f0f0; border: none; padding: 14px; font-size: 14px; cursor: pointer; margin-top: 15px; }
+  .btn-back { background: none; border: 1px solid #a0a0a0; padding: 10px 20px; font-size: 13px; cursor: pointer; margin-top: 10px; }
+
+  /* Footer */
+  .footer { display: flex; justify-content: center; gap: 20px; margin-top: 30px; padding: 20px; font-size: 11px; color: #707070; }
+  .trust-badge { width: 60px; height: 30px; background: #d0d0d0; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- CHECKOUT FLOW WIREFRAME                      -->
+<!-- Single-page checkout with progress stepper   -->
+<!-- ============================================ -->
+<div class="wireframe">
+
+  <!-- HEADER: Minimal header for checkout focus, removes main nav to reduce abandonment -->
+  <div class="header">
+    <div class="logo">[LOGO]</div>
+    <div class="secure-badge">🔒 SECURE CHECKOUT</div>
+  </div>
+
+  <!-- PROGRESS STEPPER: Shows user where they are in the checkout flow -->
+  <div class="stepper">
+    <div class="step">
+      <div class="step-circle complete">✓</div>
+      <div class="step-label">Cart</div>
+    </div>
+    <div class="step-line complete"></div>
+    <div class="step">
+      <div class="step-circle complete">✓</div>
+      <div class="step-label">Shipping</div>
+    </div>
+    <div class="step-line complete"></div>
+    <div class="step">
+      <div class="step-circle active">3</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <div class="step-label">Review</div>
+    </div>
+  </div>
+
+  <!-- MAIN TWO-COLUMN LAYOUT: Form (left) + Order Summary (right) -->
+  <div class="main">
+
+    <!-- LEFT COLUMN: Checkout Forms -->
+    <div class="form-column">
+
+      <!-- CONTACT INFO SECTION -->
+      <div class="section">
+        <div class="section-title">1. Contact Information</div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Email Address</label>
+            <div class="input">lorem@ipsum.com</div>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <div class="checkbox"></div>
+          <span>Email me with news and offers</span>
+        </div>
+      </div>
+
+      <!-- SHIPPING ADDRESS SECTION -->
+      <div class="section">
+        <div class="section-title">2. Shipping Address</div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>First Name</label>
+            <div class="input">Lorem</div>
+          </div>
+          <div class="form-field">
+            <label>Last Name</label>
+            <div class="input">Ipsum</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Street Address</label>
+            <div class="input">123 Lorem Street</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>City</label>
+            <div class="input">Dolor City</div>
+          </div>
+          <div class="form-field">
+            <label>State</label>
+            <div class="input">[Dropdown ▾]</div>
+          </div>
+          <div class="form-field">
+            <label>ZIP Code</label>
+            <div class="input">00000</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Phone Number</label>
+            <div class="input">(555) 555-5555</div>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <div class="checkbox"></div>
+          <span>Save this address for future orders</span>
+        </div>
+      </div>
+
+      <!-- SHIPPING METHOD SECTION: Radio options for delivery speed -->
+      <div class="section">
+        <div class="section-title">3. Shipping Method</div>
+        <div class="payment-options">
+          <div class="payment-option selected">
+            <strong>Standard</strong><br>
+            5-7 days<br>
+            FREE
+          </div>
+          <div class="payment-option">
+            <strong>Express</strong><br>
+            2-3 days<br>
+            $9.99
+          </div>
+          <div class="payment-option">
+            <strong>Overnight</strong><br>
+            1 day<br>
+            $24.99
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT SECTION: Multiple payment methods with tabs -->
+      <div class="section">
+        <div class="section-title">4. Payment Method</div>
+        <div class="payment-options">
+          <div class="payment-option selected">[CARD]</div>
+          <div class="payment-option">[PAYPAL]</div>
+          <div class="payment-option">[APPLE PAY]</div>
+          <div class="payment-option">[G PAY]</div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Card Number</label>
+            <div class="input">XXXX XXXX XXXX XXXX</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Expiry (MM/YY)</label>
+            <div class="input">MM/YY</div>
+          </div>
+          <div class="form-field">
+            <label>CVV</label>
+            <div class="input">XXX</div>
+          </div>
+          <div class="form-field">
+            <label>ZIP</label>
+            <div class="input">00000</div>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <div class="checkbox"></div>
+          <span>Billing address same as shipping</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Order Summary (sticky on scroll) -->
+    <div class="summary-column">
+      <div class="summary">
+        <div class="section-title">Order Summary</div>
+
+        <!-- LINE ITEMS: Product list with thumbnails -->
+        <div class="item">
+          <div class="item-img"></div>
+          <div class="item-details">
+            <div class="item-name">Lorem Ipsum Product</div>
+            <div class="item-meta">Size: M | Qty: 1</div>
+          </div>
+          <div class="item-price">$49.99</div>
+        </div>
+        <div class="item">
+          <div class="item-img"></div>
+          <div class="item-details">
+            <div class="item-name">Dolor Sit Amet</div>
+            <div class="item-meta">Color: Grey | Qty: 2</div>
+          </div>
+          <div class="item-price">$79.98</div>
+        </div>
+
+        <!-- PROMO CODE INPUT -->
+        <div class="promo-row">
+          <div class="promo-input">Promo code</div>
+          <button class="btn-secondary">APPLY</button>
+        </div>
+
+        <!-- PRICE BREAKDOWN -->
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>$129.97</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>FREE</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax</span>
+          <span>$10.40</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>$140.37</span>
+        </div>
+
+        <!-- PRIMARY CTA: Place order button -->
+        <button class="btn-primary">PLACE ORDER →</button>
+        <button class="btn-back">← Return to Shipping</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER: Trust signals to reduce checkout anxiety -->
+  <div class="footer">
+    <div class="trust-badge">SSL</div>
+    <div class="trust-badge">VISA</div>
+    <div class="trust-badge">MC</div>
+    <div class="trust-badge">AMEX</div>
+    <span>Lorem ipsum dolor sit amet | Privacy | Terms | Help</span>
+  </div>
+
+</div>
+
+</body>
+</html>

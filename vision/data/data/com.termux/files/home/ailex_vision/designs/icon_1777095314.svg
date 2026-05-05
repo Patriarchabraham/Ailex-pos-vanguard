@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">Star Icon</title>
+  <desc id="desc">A pulsing golden star icon centered on a circular background.</desc>
+  <style>
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #bg { transform-origin: 50% 50%; animation: spin 20s linear infinite; }
+    #star { transform-origin: 50% 50%; animation: pulse 2s ease-in-out infinite; }
+  </style>
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4f7cff"/>
+      <stop offset="100%" stop-color="#1a3a99"/>
+    </radialGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe27a"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+  </defs>
+  <circle id="bg" cx="50" cy="50" r="46" fill="url(#bgGrad)" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+  <path id="star" fill="url(#starGrad)" stroke="#b8761a" stroke-width="1.5" stroke-linejoin="round"
+        d="M50 22 L58 42 L80 44 L63 58 L68 80 L50 68 L32 80 L37 58 L20 44 L42 42 Z"/>
+</svg>

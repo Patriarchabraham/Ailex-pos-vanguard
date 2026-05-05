@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout Flow Wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background: #f0f0f0; color: #404040; padding: 20px; }
+  .wireframe { max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .logo {
+    width: 100px; height: 32px;
+    background: #d0d0d0;
+    display: flex; align-items: center; justify-content: center;
+    color: #707070; font-size: 12px;
+  }
+  .secure-badge {
+    font-size: 12px; color: #707070;
+    border: 1px solid #d0d0d0;
+    padding: 6px 12px;
+  }
+
+  /* Progress Stepper */
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    padding: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .step { flex: 1; text-align: center; position: relative; }
+  .step-circle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #d0d0d0;
+    color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .step.active .step-circle { background: #404040; }
+  .step.complete .step-circle { background: #707070; }
+  .step-label { font-size: 12px; color: #707070; }
+  .step.active .step-label { color: #404040; font-weight: bold; }
+  .step-line {
+    position: absolute;
+    top: 36px; left: 50%;
+    width: 100%; height: 2px;
+    background: #d0d0d0;
+    z-index: 0;
+  }
+  .step:last-child .step-line { display: none; }
+
+  /* Layout */
+  .checkout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+  }
+
+  /* Form panels */
+  .panel {
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    font-size: 16px;
+    color: #404040;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d0d0d0;
+    display: flex; justify-content: space-between;
+  }
+  .edit-link { font-size: 12px; color: #707070; text-decoration: underline; }
+
+  .form-row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .form-field { flex: 1; }
+  .form-field label {
+    display: block;
+    font-size: 12px;
+    color: #707070;
+    margin-bottom: 4px;
+  }
+  .form-field .input {
+    width: 100%;
+    height: 36px;
+    background: #f0f0f0;
+    border: 1px solid #d0d0d0;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #a0a0a0;
+    display: flex; align-items: center;
+  }
+  .form-field .input.full { color: #404040; }
+
+  /* Payment options */
+  .pay-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .pay-option {
+    border: 1px solid #d0d0d0;
+    padding: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #707070;
+  }
+  .pay-option.selected { border: 2px solid #404040; color: #404040; }
+
+  /* Order Summary */
+  .summary { position: sticky; top: 20px; }
+  .item-row {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #d0d0d0;
+  }
+  .item-img {
+    width: 60px; height: 60px;
+    background: #d0d0d0;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .item-img::before, .item-img::after {
+    content: ''; position: absolute;
+    width: 140%; height: 1px; background: #a0a0a0;
+    top: 50%; left: -20%;
+  }
+  .item-img::before { transform: rotate(45deg); }
+  .item-img::after { transform: rotate(-45deg); }
+  .item-info { flex: 1; font-size: 12px; }
+  .item-info .name { color: #404040; margin-bottom: 4px; }
+  .item-info .meta { color: #a0a0a0; font-size: 11px; }
+  .item-price { font-size: 13px; color: #404040; }
+
+  .totals { padding-top: 16px; }
+  .total-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: #707070;
+    margin-bottom: 8px;
+  }
+  .total-row.grand {
+    font-size: 16px;
+    color: #404040;
+    font-weight: bold;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+    margin-top: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    padding: 14px;
+    background: #404040;
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: #707070;
+    border: 1px solid #d0d0d0;
+  }
+
+  .promo-row {
+    display: flex; gap: 8px;
+    margin: 12px 0;
+  }
+  .promo-row .input { flex: 1; height: 36px; background: #f0f0f0; border: 1px solid #d0d0d0; }
+  .promo-row .apply {
+    padding: 0 16px;
+    border: 1px solid #707070;
+    background: #fff;
+    color: #707070;
+    font-size: 12px;
+  }
+
+  .checkbox-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #707070;
+    margin-top: 12px;
+  }
+  .checkbox {
+    width: 16px; height: 16px;
+    border: 1px solid #a0a0a0;
+    background: #fff;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 32px;
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #a0a0a0;
+    border-top: 1px solid #d0d0d0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== CHECKOUT FLOW WIREFRAME ========== -->
+<!-- Single-page checkout with multi-step progress indicator -->
+<div class="wireframe">
+
+  <!-- HEADER: Minimal header for checkout (no nav to reduce abandonment) -->
+  <header class="header">
+    <div class="logo">[LOGO]</div>
+    <div class="secure-badge">🔒 SECURE CHECKOUT</div>
+  </header>
+
+  <!-- PROGRESS STEPPER: Shows user's position in 4-step checkout -->
+  <div class="stepper">
+    <div class="step complete">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Cart</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step complete">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Shipping</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step active">
+      <div class="step-circle">3</div>
+      <div class="step-label">Payment</div>
+      <div class="step-line"></div>
+    </div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <div class="step-label">Review</div>
+    </div>
+  </div>
+
+  <!-- MAIN CHECKOUT GRID: Form on left (2fr), order summary on right (1fr) -->
+  <div class="checkout-grid">
+
+    <!-- LEFT COLUMN: Form sections -->
+    <div class="form-column">
+
+      <!-- CONTACT INFO: Collapsed, shows completed state with edit link -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>1. Contact Information</span>
+          <span class="edit-link">Edit</span>
+        </div>
+        <div style="font-size: 13px; color: #707070;">
+          loremipsum@example.com<br>
+          +1 (555) 123-4567
+        </div>
+      </div>
+
+      <!-- SHIPPING ADDRESS: Collapsed, completed -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>2. Shipping Address</span>
+          <span class="edit-link">Edit</span>
+        </div>
+        <div style="font-size: 13px; color: #707070;">
+          Lorem Ipsum<br>
+          123 Dolor Sit Amet St.<br>
+          Consectetur, CA 90210<br>
+          United States
+        </div>
+      </div>
+
+      <!-- PAYMENT METHOD: Active section, expanded with form fields -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>3. Payment Method</span>
+        </div>
+
+        <!-- Payment method tabs/options -->
+        <div class="pay-options">
+          <div class="pay-option selected">● CREDIT CARD</div>
+          <div class="pay-option">○ PAYPAL</div>
+          <div class="pay-option">○ APPLE PAY</div>
+        </div>
+
+        <!-- Card details form -->
+        <div class="form-row">
+          <div class="form-field">
+            <label>CARD NUMBER</label>
+            <div class="input">1234 5678 9012 3456</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>EXPIRY</label>
+            <div class="input">MM / YY</div>
+          </div>
+          <div class="form-field">
+            <label>CVV</label>
+            <div class="input">•••</div>
+          </div>
+          <div class="form-field">
+            <label>ZIP CODE</label>
+            <div class="input">90210</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>NAME ON CARD</label>
+            <div class="input">Lorem Ipsum</div>
+          </div>
+        </div>
+
+        <!-- Billing address checkbox -->
+        <div class="checkbox-row">
+          <div class="checkbox">✓</div>
+          <span>Billing address same as shipping</span>
+        </div>
+
+        <!-- Save card option -->
+        <div class="checkbox-row">
+          <div class="checkbox"></div>
+          <span>Save card for future purchases</span>
+        </div>
+
+        <!-- Primary CTA: Continues to review step -->
+        <button class="btn">CONTINUE TO REVIEW →</button>
+      </div>
+
+      <!-- REVIEW: Disabled/upcoming step -->
+      <div class="panel" style="opacity: 0.5;">
+        <div class="panel-title">
+          <span>4. Review & Place Order</span>
+        </div>
+        <div style="font-size: 12px; color: #a0a0a0;">Lorem ipsum dolor sit amet...</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Order summary (sticky on scroll) -->
+    <aside class="summary">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Order Summary (3)</span>
+        </div>
+
+        <!-- LINE ITEM 1 -->
+        <div class="item-row">
+          <div class="item-img"></div>
+          <div class="item-info">
+            <div class="name">Lorem Ipsum Product</div>
+            <div class="meta">Size: M • Qty: 1</div>
+          </div>
+          <div class="item-price">$49.00</div>
+        </div>
+
+        <!-- LINE ITEM 2 -->
+        <div class="item-row">
+          <div class="item-img"></div>
+          <div class="item-info">
+            <div class="name">Dolor Sit Amet Item</div>
+            <div class="meta">Color: Grey • Qty: 2</div>
+          </div>
+          <div class="item-price">$78.00</div>
+        </div>
+
+        <!-- LINE ITEM 3 -->
+        <div class="item-row">
+          <div class="item-img"></div>
+          <div class="item-info">
+            <div class="name">Consectetur Goods</div>
+            <div class="meta">Qty: 1</div>
+          </div>
+          <div class="item-price">$25.00</div>
+        </div>
+
+        <!-- PROMO CODE INPUT -->
+        <div class="promo-row">
+          <div class="input" style="display: flex; align-items: center; padding: 0 12px; color: #a0a0a0; font-size: 13px;">Promo code</div>
+          <button class="apply">APPLY</button>
+        </div>
+
+        <!-- TOTALS BREAKDOWN -->
+        <div class="totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>$152.00</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping</span>
+            <span>$8.00</span>
+          </div>
+          <div class="total-row">
+            <span>Tax</span>
+            <span>$12.16</span>
+          </div>
+          <div class="total-row" style="color: #404040;">
+            <span>Discount (SAVE10)</span>
+            <span>−$15.20</span>
+          </div>
+          <div class="total-row grand">
+            <span>Total</span>
+            <span>$156.96</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST SIGNALS: Reassurance below summary -->
+      <div class="panel" style="font-size: 11px; color: #707070; text-align: center;">
+        🔒 Secure SSL Encryption<br>
+        ↩ Free 30-Day Returns<br>
+        ✓ Money-Back Guarantee
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- FOOTER: Minimal legal links -->
+  <footer class="footer">
+    LOREM IPSUM • PRIVACY POLICY • TERMS OF SERVICE • CONTACT SUPPORT
+  </footer>
+
+</div>
+
+</body>
+</html>

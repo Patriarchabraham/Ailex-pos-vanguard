@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">Star Icon</title>
+  <desc id="desc">A glowing five-pointed star icon with a circular background.</desc>
+  <style>
+    #bg { fill: #4f46e5; }
+    #star {
+      fill: #fde047;
+      transform-origin: 50px 50px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+  </style>
+  <circle id="bg" cx="50" cy="50" r="46"/>
+  <path id="star" d="M50 22 L58.6 41.4 L79.4 43.8 L63.7 57.8 L68.1 78.2 L50 67.6 L31.9 78.2 L36.3 57.8 L20.6 43.8 L41.4 41.4 Z"/>
+</svg>

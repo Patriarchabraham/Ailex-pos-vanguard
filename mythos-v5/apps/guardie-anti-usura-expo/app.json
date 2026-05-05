@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Guardie Anti Usura",
+    "slug": "guardie-anti-usura",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a1628"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a1628"
+      },
+      "package": "it.guardieantiusura.app",
+      "versionCode": 1,
+      "permissions": [
+        "CALL_PHONE",
+        "INTERNET",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "it.guardieantiusura.app"
+    },
+    "scheme": "guardie",
+    "plugins": [
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#d4af37"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": { "projectId": "guardie-anti-usura" }
+    }
+  }
+}

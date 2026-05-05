@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMA Prestige — Soirée al Palazzo · Roma</title>
+<meta name="description" content="Prenota il tuo posto alla Soirée Primaverile al Palazzo di Roma. Serata esclusiva ROMA Prestige per profili selezionati. Solo 12 posti disponibili.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roma-shared.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<style>
+.ev-hero{position:relative;height:70vh;min-height:500px;display:flex;align-items:flex-end;overflow:hidden}
+.ev-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=88&auto=format&fit=crop') center/cover no-repeat;will-change:transform}
+.ev-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,7,.97) 0%,rgba(5,5,7,.5) 50%,rgba(5,5,7,.2) 100%)}
+.ev-hero-content{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 56px 56px}
+.ev-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);padding:6px 16px;border-radius:var(--r);background:rgba(176,144,40,.06);backdrop-filter:blur(8px);margin-bottom:20px}
+.ev-badge span{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l)}
+.ev-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:300;color:var(--cream);margin-bottom:16px;line-height:1.1}
+.ev-hero-meta{display:flex;gap:24px;flex-wrap:wrap}
+.ev-meta-item{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--muted2)}
+.ev-meta-item span{color:var(--gold-l)}
+/* Main content */
+.ev-content{display:grid;grid-template-columns:1fr 380px;gap:48px;max-width:1200px;margin:0 auto;padding:60px 56px}
+/* Details */
+.ev-section{margin-bottom:40px}
+.ev-section-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--cream);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border-s)}
+.ev-desc{font-size:.85rem;color:var(--muted2);line-height:1.95;margin-bottom:16px}
+/* Gallery */
+.ev-gallery{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:40px}
+.ev-gallery-img{overflow:hidden;border-radius:1px}
+.ev-gallery-img:first-child{grid-column:span 2}
+.ev-gallery-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.ev-gallery-img:hover img{transform:scale(1.05)}
+.ev-gallery-img:first-child{height:280px}
+.ev-gallery-img:not(:first-child){height:160px}
+/* Chi partecipa */
+.participants{display:flex;gap:-8px;margin-bottom:8px}
+.part-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--obsidian);margin-left:-10px;flex-shrink:0}
+.part-avatar:first-child{margin-left:0}
+.part-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.part-more{width:44px;height:44px;border-radius:50%;background:var(--panel);border:2px solid var(--obsidian);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--muted);margin-left:-10px;font-weight:500}
+/* Booking card */
+.booking-card{background:var(--panel);border:1px solid var(--border-s);border-radius:var(--r);padding:32px;position:sticky;top:100px}
+.booking-price{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--gold-l);margin-bottom:4px}
+.booking-price span{font-size:1rem;color:var(--muted)}
+.booking-spots{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--rose-p);margin-bottom:24px}
+.spots-dot{width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.booking-form{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+.booking-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--burgundy),var(--crimson));border:none;color:var(--gold-p);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-radius:var(--r);cursor:pointer;transition:opacity .3s,transform .2s;font-family:'Montserrat',sans-serif;margin-top:4px}
+.booking-btn:hover{opacity:.88;transform:translateY(-2px)}
+.booking-note{font-size:.62rem;color:var(--muted);line-height:1.7;text-align:center;margin-top:16px}
+.booking-note a{color:var(--gold-l)}
+.booking-includes{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.booking-includes li{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--muted2)}
+.booking-includes li::before{content:'✦';color:var(--gold);font-size:.5rem}
+.divider{height:1px;background:var(--border-s);margin:20px 0}
+/* Programme */
+.programme{display:flex;flex-direction:column;gap:0}
+.prog-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-s)}
+.prog-item:last-child{border-bottom:none}
+.prog-time{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold-l);min-width:56px;flex-shrink:0}
+.prog-desc{font-size:.76rem;color:var(--muted2);line-height:1.6}
+.prog-name{font-size:.8rem;color:var(--cream);margin-bottom:2px}
+@media(max-width:900px){.ev-content{grid-template-columns:1fr}.booking-card{position:static}.ev-hero-content{padding:0 20px 40px}}
+@media(max-width:768px){.ev-gallery-img:first-child{height:200px}.ev-gallery-img:not(:first-child){height:130px}}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="roma.html" class="logo">R<span>OMA</span><sub>PRESTIGE</sub></a>
+  <ul class="nav-l" id="navL">
+    <li><a href="roma.html#cammini">I Cammini</a></li>
+    <li><a href="roma.html#profili">Profili</a></li>
+    <li><a href="roma-serata.html" style="color:var(--gold-l)">Serate</a></li>
+    <li><a href="roma-chi-siamo.html">Chi Siamo</a></li>
+    <li><a href="roma-login.html" class="nav-acc">Accedi</a></li>
+    <li><a href="roma-onboarding.html" class="nav-cta">Iscriviti</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<!-- HERO -->
+<div class="ev-hero">
+  <div class="ev-hero-bg" id="evBg"></div>
+  <div class="ev-hero-content">
+    <div class="ev-badge"><span>✦ Serata Esclusiva · Solo Membri Prestige</span></div>
+    <h1 class="ev-hero-title">Soirée Primaverile<br>al Palazzo</h1>
+    <div class="ev-hero-meta">
+      <div class="ev-meta-item"><span>📅</span> 15 Maggio 2026 · ore 20:30</div>
+      <div class="ev-meta-item"><span>📍</span> Palazzo Barberini, Roma</div>
+      <div class="ev-meta-item"><span>👥</span> 40 ospiti selezionati</div>
+      <div class="ev-meta-item"><span>⏱</span> Durata 4 ore</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="ev-content">
+  <!-- LEFT: Details -->
+  <div>
+    <!-- Gallery -->
+    <div class="ev-gallery">
+      <div class="ev-gallery-img"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=88&auto=format&fit=crop" alt="Venue principale — ristorante di lusso" loading="lazy"></div>
+      <div class="ev-gallery-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=88&auto=format&fit=crop" alt="Sala riservata con luci ambiente" loading="lazy"></div>
+      <div class="ev-gallery-img"><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=88&auto=format&fit=crop" alt="Atmosfera romantica della serata" loading="lazy"></div>
+    </div>
+
+    <!-- Descrizione -->
+    <div class="ev-section">
+      <h2 class="ev-section-title">La serata</h2>
+      <p class="ev-desc">Una serata intima e selezionata in uno dei palazzi più suggestivi di Roma. Quaranta profili ROMA Prestige, accuratamente scelti per affinità e compatibilità, si incontrano in un ambiente di rara bellezza.</p>
+      <p class="ev-desc">Tra aperitivi con vini pregiati, una cena a tre portate preparata dallo chef resident, e momenti di musica dal vivo, ogni dettaglio è pensato per creare l'atmosfera ideale per connessioni autentiche.</p>
+      <p class="ev-desc">L'evento è curato dalla nostra responsabile eventi, Valentina — sommelier e esperta di esperienze luxury. Il dress code è elegante scuro: un invito a presentarsi nella propria versione migliore.</p>
+    </div>
+
+    <!-- Programma -->
+    <div class="ev-section">
+      <h2 class="ev-section-title">Programma della serata</h2>
+      <div class="programme">
+        <div class="prog-item"><div class="prog-time">20:30</div><div><div class="prog-name">Aperitivo di benvenuto</div><div class="prog-desc">Prosecco e cocktail signature ROMA, con musica jazz dal vivo</div></div></div>
+        <div class="prog-item"><div class="prog-time">21:15</div><div><div class="prog-name">Cena a tre portate</div><div class="prog-desc">Menu degustazione con abbinamento vini curato dalla sommelier</div></div></div>
+        <div class="prog-item"><div class="prog-time">23:00</div><div><div class="prog-name">Serata libera & musica</div><div class="prog-desc">DJ set discreto, conversazioni, il cammino verso l'amore continua</div></div></div>
+        <div class="prog-item"><div class="prog-time">00:30</div><div><div class="prog-name">Chiusura</div><div class="prog-desc">Trasferimento organizzato per chi desidera proseguire in piccoli gruppi</div></div></div>
+      </div>
+    </div>
+
+    <!-- Chi partecipa -->
+    <div class="ev-section">
+      <h2 class="ev-section-title">Chi partecipa</h2>
+      <p class="ev-desc" style="margin-bottom:16px">28 profili già confermati. Età media: 36 anni. Mix equilibrato di cammini.</p>
+      <div class="participants" style="margin-bottom:12px">
+        <div class="part-avatar"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&q=80&auto=format&fit=crop&face" alt="Partecipante" loading="lazy"></div>
+        <div class="part-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&auto=format&fit=crop&face" alt="Partecipante" loading="lazy"></div>
+        <div class="part-avatar"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80&auto=format&fit=crop&face" alt="Partecipante" loading="lazy"></div>
+        <div class="part-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&face" alt="Partecipante" loading="lazy"></div>
+        <div class="part-avatar"><img src="https://images.unsplash.com/photo-1488716820095-cbe80883c496?w=100&q=80&auto=format&fit=crop&face" alt="Partecipante" loading="lazy"></div>
+        <div class="part-more">+23</div>
+      </div>
+      <p style="font-size:.7rem;color:var(--muted)">La lista completa dei partecipanti è visibile solo ai membri Prestige confermati.</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: Booking -->
+  <div>
+    <div class="booking-card">
+      <div class="booking-price">€120 <span>/ persona</span></div>
+      <div class="booking-spots"><div class="spots-dot"></div> 12 posti disponibili su 40</div>
+
+      <ul class="booking-includes">
+        <li>Aperitivo di benvenuto incluso</li>
+        <li>Cena a tre portate inclusa</li>
+        <li>Abbinamento vini selezionati</li>
+        <li>Musica dal vivo tutta la serata</li>
+        <li>Lista partecipanti in anticipo</li>
+        <li>Organizzazione trasferimento</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <form id="bookForm" novalidate>
+        <div class="booking-form">
+          <div class="fg"><label>Il tuo nome</label><input type="text" name="nome" required></div>
+          <div class="fg"><label>Email</label><input type="email" name="email" required></div>
+          <div class="fg">
+            <label>Membership</label>
+            <select name="plan">
+              <option>Prestige</option>
+              <option>Black</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Note particolari</label>
+            <input type="text" name="note" placeholder=" ">
+          </div>
+        </div>
+        <button type="submit" class="booking-btn">Prenota il mio posto ✦</button>
+      </form>
+
+      <p class="booking-note">Cancellazione gratuita fino a 72 ore prima. Pagamento sicuro. <a href="roma-privacy.html">Privacy Policy</a></p>
+
+      <div class="divider"></div>
+      <p style="font-size:.68rem;color:var(--muted);line-height:1.8">
+        <strong style="color:var(--gold-l)">Dress code:</strong> Elegante scuro. Giacca obbligatoria per gli uomini.<br>
+        <strong style="color:var(--gold-l)">Indirizzo:</strong> Via delle Quattro Fontane, Roma (dettagli via email dopo prenotazione).
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER EVENTS -->
+<section class="sec" style="padding-top:0">
+  <div class="cnt">
+    <div class="lbl">Altre Serate</div>
+    <h2 class="h2">Non perdere <em>le prossime.</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:700px">
+      <div style="border:1px solid var(--border-s);border-radius:var(--r);overflow:hidden;transition:border-color .3s" onmouseover="this.style.borderColor='var(--border)'" onmouseout="this.style.borderColor='var(--border-s)'">
+        <div style="aspect-ratio:16/9;overflow:hidden"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=85&auto=format&fit=crop" alt="Cena Firenze" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'"></div>
+        <div style="padding:18px"><div style="font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">✦ Firenze · 22 Mag</div><div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:8px">Villa Medicea</div><a href="roma-serata.html" class="btn-g" style="font-size:.6rem;padding:10px 20px">Scopri →</a></div>
+      </div>
+      <div style="border:1px solid var(--border-s);border-radius:var(--r);overflow:hidden;transition:border-color .3s" onmouseover="this.style.borderColor='var(--border)'" onmouseout="this.style.borderColor='var(--border-s)'">
+        <div style="aspect-ratio:16/9;overflow:hidden"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=85&auto=format&fit=crop" alt="Milano" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'"></div>
+        <div style="padding:18px"><div style="font-size:.56rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">✦ Milano · 5 Giu</div><div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:8px">Brera Design Club</div><a href="roma-serata.html" class="btn-g" style="font-size:.6rem;padding:10px 20px">Scopri →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-g">
+    <div><div class="logo" style="margin-bottom:14px">R<span>OMA</span></div><p class="ft-d">Serate esclusive per connessioni autentiche in Italia. Ogni incontro, un cammino verso l'amore.</p><div class="ft-soc"><a class="soc" href="#">IG</a><a class="soc" href="#">FB</a></div></div>
+    <div class="ft-c"><h4>Serate</h4><ul><li><a href="#">Roma</a></li><li><a href="#">Firenze</a></li><li><a href="#">Milano</a></li><li><a href="#">Venezia</a></li></ul></div>
+    <div class="ft-c"><h4>ROMA</h4><ul><li><a href="roma.html">Home</a></li><li><a href="roma-chi-siamo.html">Chi Siamo</a></li><li><a href="roma-onboarding.html">Iscriviti</a></li></ul></div>
+    <div class="ft-c"><h4>Supporto</h4><ul><li><a href="roma-privacy.html">Privacy</a></li><li><a href="#">Termini</a></li><li><a href="#">Contatti</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><div class="ft-cp">© 2026 ROMA Prestige. Tutti i diritti riservati.</div><div class="ft-ci"><em>Roma</em> · <em>Milano</em> · <em>Firenze</em> · <em>Venezia</em> · <em>Napoli</em></div></div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+window.addEventListener('load',function(){
+  if(typeof gsap!=='undefined'){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('#evBg',{y:'18%',ease:'none',scrollTrigger:{trigger:'.ev-hero',start:'top top',end:'bottom top',scrub:1}});
+    gsap.fromTo('.ev-hero-content>*',{opacity:0,y:24},{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.12,delay:.3});
+    gsap.fromTo('.booking-card',{opacity:0,x:30},{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.booking-card',start:'top 85%',once:true}});
+  }
+  if(typeof Lenis!=='undefined'){const l=new Lenis({duration:1.4});gsap?.ticker.add(t=>l.raf(t*1000));}
+  window.addEventListener('scroll',()=>document.getElementById('nav')?.classList.toggle('on',scrollY>50),{passive:true});
+  const ham=document.getElementById('ham'),navL=document.getElementById('navL');
+  ham?.addEventListener('click',()=>navL?.classList.toggle('open'));
+
+  document.getElementById('bookForm')?.addEventListener('submit',function(e){
+    e.preventDefault();
+    const nome=this.querySelector('[name=nome]').value;
+    if(!nome){showToast('⚠️ Inserisci il tuo nome');return;}
+    this.innerHTML='<div style="text-align:center;padding:32px 0"><div style="font-size:2rem;margin-bottom:16px;color:var(--gold)">✦</div><h3 style="font-family:\'Cormorant Garamond\',serif;font-size:1.6rem;color:var(--gold-l);margin-bottom:10px;font-weight:400">Prenotazione confermata!</h3><p style="font-size:.78rem;color:var(--muted2);line-height:1.8">Caro '+nome+', il tuo posto alla Soirée è riservato.<br>Riceverai tutti i dettagli via email entro 24 ore.</p></div>';
+    showToast('✦ Prenotazione confermata!');
+  });
+});
+function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(18px)';},3500);}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

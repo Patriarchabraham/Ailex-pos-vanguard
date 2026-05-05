@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supreme International Intergovernment Court — Digital Registry & Certification Authority</title>
+<meta name="description" content="The Supreme International Intergovernment Court provides blockchain-tokenized legal document authentication, treaty registration, and international certification services for 193 member nations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="siic-shared.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<style>
+/* ── LOADER ─── */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .8s}
+#loader .ld-seal{width:80px;height:80px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--gold);animation:seal-spin 2s linear;box-shadow:0 0 20px rgba(201,168,76,.3),0 0 40px rgba(201,168,76,.15)}
+#loader .ld-title{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l)}
+#loader .ld-bar{width:180px;height:1px;background:rgba(201,168,76,.15);position:relative;overflow:hidden}
+#loader .ld-bar::after{content:'';position:absolute;left:0;top:0;height:100%;background:var(--gold);animation:loader-prog 1.8s ease-in-out;box-shadow:0 0 6px var(--gold)}
+@keyframes loader-prog{from{width:0}to{width:100%}}
+@keyframes seal-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ── GLOBAL CURSOR ─── */
+@media(hover:hover) and (pointer:fine){
+  *{cursor:none!important}
+  #cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);opacity:.8;transition:width .25s,height .25s,background .25s;will-change:transform}
+  #dot{position:fixed;top:0;left:0;z-index:10000;pointer-events:none;width:4px;height:4px;border-radius:50%;background:var(--gold);will-change:transform;box-shadow:0 0 6px var(--gold)}
+  #cur.big{width:56px;height:56px;background:rgba(201,168,76,.06);border-color:rgba(255,255,255,.4)}
+}
+#prog{position:fixed;top:0;left:0;z-index:1002;height:2px;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-l));pointer-events:none}
+
+/* ── GRAIN ─── */
+#grain{position:fixed;inset:0;z-index:9996;pointer-events:none;opacity:.022;mix-blend-mode:overlay;filter:url(#noise-f);animation:gr .12s steps(2) infinite}
+@keyframes gr{0%{transform:translate(0,0)}50%{transform:translate(-1px,1px)}100%{transform:translate(1px,-1px)}}
+
+/* ── HERO ─── */
+.hero{position:relative;height:100vh;height:100svh;min-height:680px;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+#webgl{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(15,23,69,.2),rgba(6,10,24,.9));z-index:1}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1300px;margin:0 auto;padding:0 56px;text-align:center}
+.hero-seal{width:80px;height:80px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--gold);margin:0 auto 28px;box-shadow:0 0 24px rgba(201,168,76,.3),0 0 48px rgba(201,168,76,.1);position:relative;opacity:0}
+.hero-seal::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(201,168,76,.2)}
+.hero-seal::after{content:'';position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(201,168,76,.1)}
+.hero-eyebrow{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;opacity:0}
+.hero-eyebrow span{color:var(--muted)}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4.5vw,4rem);font-weight:700;line-height:1.12;color:var(--white);margin-bottom:12px;letter-spacing:.06em;opacity:0}
+.hero-title em{display:block;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2.5vw,2.2rem);font-weight:300;color:var(--gold-l);letter-spacing:.04em}
+.hero-sub{font-size:.8rem;color:var(--silver);max-width:640px;margin:0 auto 40px;line-height:1.9;opacity:0}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;margin-bottom:56px}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;opacity:0}
+.hero-stat{text-align:center}
+.hero-stat-n{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;color:var(--gold-l);line-height:1;text-shadow:0 0 20px rgba(201,168,76,.4)}
+.hero-stat-l{font-size:.54rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.hero-line{width:1px;height:40px;background:var(--border-s)}
+.hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero-scroll span{font-size:.48rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.scr-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:sl 2s ease-in-out infinite}
+@keyframes sl{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:.8;transform:scaleY(1.25)}}
+
+/* ── MARQUEE ─── */
+.mq-wrap{overflow:hidden;border-top:1px solid var(--border-s);border-bottom:1px solid var(--border-s);padding:12px 0;background:var(--deep);position:relative;z-index:3}
+.mq-wrap::before,.mq-wrap::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:1;pointer-events:none}
+.mq-wrap::before{left:0;background:linear-gradient(to right,var(--deep),transparent)}
+.mq-wrap::after{right:0;background:linear-gradient(to left,var(--deep),transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq-wrap:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-item{display:flex;align-items:center;gap:24px;padding:0 16px;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);white-space:nowrap}
+.mq-dot{color:var(--gold);font-size:.45rem}
+
+/* ── SERVICES PREVIEW ─── */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.svc-card{background:var(--panel);border:1px solid var(--border-s);padding:28px 24px;transition:all .3s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold);transition:height .4s ease}
+.svc-card:hover{border-color:var(--border);transform:translateY(-2px)}
+.svc-card:hover::before{height:100%}
+.svc-code{font-family:'Courier Prime',monospace;font-size:.56rem;letter-spacing:.1em;color:var(--gold);margin-bottom:10px}
+.svc-icon{font-size:1.6rem;margin-bottom:12px;display:block}
+.svc-name{font-family:'Cinzel',serif;font-size:.82rem;font-weight:600;color:var(--white);margin-bottom:8px;line-height:1.3}
+.svc-desc{font-size:.72rem;color:var(--muted2);line-height:1.7}
+.svc-fee{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--border-s)}
+.svc-price{font-family:'Cinzel',serif;font-size:.9rem;color:var(--gold-l)}
+.svc-time{font-size:.58rem;color:var(--muted);letter-spacing:.08em}
+
+/* ── HOW IT WORKS ─── */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.step-card{padding:40px 32px;background:var(--panel);border:1px solid var(--border-s);text-align:center;position:relative}
+.step-num{font-family:'Cinzel',serif;font-size:4rem;font-weight:900;color:rgba(201,168,76,.1);line-height:1;margin-bottom:-8px;display:block}
+.step-icon{font-size:2.2rem;margin-bottom:16px;display:block}
+.step-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:10px}
+.step-desc{font-size:.76rem;color:var(--muted2);line-height:1.8}
+.step-arrow{position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:20px;height:20px;background:var(--gold);clip-path:polygon(0 50%,100% 0,100% 100%);z-index:1}
+
+/* ── TOKEN LIVE ─── */
+.token-live{background:var(--deep);position:relative;overflow:hidden}
+.token-live::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1639762681057-408e52192e55?w=1920&q=70&auto=format&fit=crop') center/cover no-repeat;opacity:.06}
+.token-showcase{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.token-cert-display{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:32px;position:relative;overflow:hidden}
+.token-cert-display::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l),var(--gold))}
+.tc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-s)}
+.tc-logo{font-family:'Cinzel',serif;font-size:.65rem;font-weight:700;letter-spacing:.2em;color:var(--gold-l);display:flex;align-items:center;gap:8px}
+.tc-type{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tc-id{font-family:'Courier Prime',monospace;font-size:1.1rem;color:var(--gold-l);margin-bottom:8px;word-break:break-all}
+.tc-hash{font-family:'Courier Prime',monospace;font-size:.62rem;color:var(--muted);margin-bottom:16px;word-break:break-all}
+.tc-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.tc-field label{font-size:.52rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px}
+.tc-field value{font-size:.72rem;color:var(--white)}
+.tc-qr{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:80px;margin-top:16px}
+.qr-cell{width:9px;height:9px;border-radius:0}
+.tc-footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--border-s);display:flex;justify-content:space-between;align-items:center}
+
+/* ── SECURITY ─── */
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sec-card{padding:28px;border:1px solid var(--border-s);background:var(--panel);border-radius:var(--r);transition:border-color .3s}
+.sec-card:hover{border-color:var(--border)}
+.sec-icon{font-size:1.8rem;margin-bottom:14px;display:block}
+.sec-title{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:8px}
+.sec-desc{font-size:.74rem;color:var(--muted2);line-height:1.8}
+
+/* ── LIVE FEED ─── */
+.live-feed{background:var(--panel);border:1px solid var(--border-s);border-radius:var(--r);overflow:hidden}
+.lf-header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--deep);border-bottom:1px solid var(--border-s)}
+.lf-dot{width:8px;height:8px;border-radius:50%;background:#4AFF80;box-shadow:0 0 8px #4AFF80;animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.lf-title{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+.lf-items{max-height:280px;overflow:hidden;position:relative}
+.lf-item{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border-s);font-size:.66rem;color:var(--muted2);transition:background .2s}
+.lf-item:hover{background:rgba(201,168,76,.04)}
+.lf-item-id{font-family:'Courier Prime',monospace;color:var(--gold-l);min-width:160px;font-size:.64rem}
+.lf-item-type{color:var(--silver);flex:1;text-transform:uppercase;letter-spacing:.06em;font-size:.58rem}
+.lf-item-time{color:var(--muted);font-size:.58rem;white-space:nowrap}
+.lf-badge{padding:2px 8px;border-radius:1px;font-size:.5rem;letter-spacing:.08em;font-weight:600}
+.lf-v{background:rgba(26,90,40,.6);color:#80FFB0;border:1px solid rgba(26,122,64,.4)}
+.lf-p{background:rgba(92,58,10,.6);color:#FFD080;border:1px solid rgba(200,120,32,.4)}
+
+/* ── NATIONS ─── */
+.nations-wrap{text-align:center}
+.nations-count{font-family:'Cinzel',serif;font-size:4rem;font-weight:900;color:var(--gold-l);line-height:1;text-shadow:0 0 30px rgba(201,168,76,.3)}
+.nations-desc{font-size:.78rem;color:var(--muted2);margin-top:8px;margin-bottom:32px}
+.nations-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto}
+.nation-tag{padding:6px 14px;border:1px solid var(--border-s);border-radius:2px;font-size:.6rem;letter-spacing:.08em;color:var(--muted2);transition:all .3s;background:var(--panel)}
+.nation-tag:hover{border-color:var(--border);color:var(--gold-l)}
+
+/* ── CTA SECTION ─── */
+.cta-sec{background:linear-gradient(135deg,var(--royal) 0%,#1A2080 50%,var(--royal) 100%);position:relative;overflow:hidden;text-align:center}
+.cta-sec::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?w=1920&q=70&auto=format&fit=crop') center/cover no-repeat;opacity:.06}
+
+/* ── RESPONSIVE ─── */
+@media(max-width:1100px){.svc-grid{grid-template-columns:repeat(2,1fr)}.token-showcase{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .hero-in{padding:0 20px}
+  .hero-stats{gap:20px}.hero-line{display:none}
+  .svc-grid{grid-template-columns:1fr}.steps-grid{grid-template-columns:1fr}
+  .step-arrow{display:none}
+  .security-grid{grid-template-columns:1fr}
+  .nations-tags{gap:6px}
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+
+<svg style="position:absolute;width:0;height:0">
+  <filter id="noise-f"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="n"/><feColorMatrix type="saturate" values="0" in="n"/></filter>
+</svg>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader" aria-hidden="true">
+  <div class="ld-seal">⚖</div>
+  <div class="ld-title">Supreme International Intergovernment Court</div>
+  <div class="ld-bar"></div>
+</div>
+<div id="cur" aria-hidden="true"></div>
+<div id="dot" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<canvas id="webgl" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="siic.html" class="logo-wrap">
+    <div class="logo-seal">⚖</div>
+    <div class="logo-text">
+      <div class="logo-main">SIIC</div>
+      <div class="logo-sub">International Court</div>
+    </div>
+  </a>
+  <ul class="nav-l" id="navL">
+    <li><a href="siic-services.html">Services</a></li>
+    <li><a href="siic-verify.html">Verify</a></li>
+    <li><a href="siic-file.html">File Documents</a></li>
+    <li><a href="siic-about.html">About</a></li>
+    <li><a href="siic-verify.html" class="nav-verify">Verify Token</a></li>
+    <li><a href="siic-login.html" class="nav-portal">Access Portal</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-in">
+    <div class="hero-seal" id="hSeal">⚖</div>
+    <p class="hero-eyebrow" id="hEye">
+      <span>SIIC-2026</span> · Digital Registry & Certification Authority · Blockchain-Tokenized
+    </p>
+    <h1 class="hero-title" id="hTitle" data-scramble="SUPREME INTERNATIONAL INTERGOVERNMENT COURT">
+      SUPREME INTERNATIONAL<br>INTERGOVERNMENT COURT
+      <em>Digital Registry & Legal Certification</em>
+    </h1>
+    <p class="hero-sub" id="hSub">
+      The world's sovereign digital registry for international legal documents, treaty authentication,
+      and blockchain-tokenized certification services. Recognized by 193 member nations.
+    </p>
+    <div class="hero-btns" id="hBtns">
+      <a href="siic-file.html" class="btn-p">File a Document ⚖</a>
+      <a href="siic-verify.html" class="btn-g">Verify Token →</a>
+    </div>
+    <div class="hero-stats" id="hStats">
+      <div class="hero-stat">
+        <div class="hero-stat-n" data-count="4729482" data-suffix="">4,729,482</div>
+        <div class="hero-stat-l">Documents Certified</div>
+      </div>
+      <div class="hero-line"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-n" data-count="1847293" data-suffix="">1,847,293</div>
+        <div class="hero-stat-l">Active Tokens</div>
+      </div>
+      <div class="hero-line"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-n" data-count="193" data-suffix="">193</div>
+        <div class="hero-stat-l">Member Nations</div>
+      </div>
+      <div class="hero-line"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-n" data-count="47" data-suffix="">47</div>
+        <div class="hero-stat-l">Jurisdictions</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scr-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <div class="mq-item">DOCUMENT AUTHENTICATION<span class="mq-dot">◆</span>TREATY REGISTRATION<span class="mq-dot">◆</span>BLOCKCHAIN TOKENIZATION<span class="mq-dot">◆</span>APOSTILLE SERVICES<span class="mq-dot">◆</span>INTERNATIONAL ARBITRATION<span class="mq-dot">◆</span>CORPORATE REGISTRY<span class="mq-dot">◆</span>IDENTITY VERIFICATION<span class="mq-dot">◆</span>SMART CONTRACT FILING<span class="mq-dot">◆</span>DIPLOMATIC CREDENTIALS<span class="mq-dot">◆</span>ASSET TOKENIZATION<span class="mq-dot">◆</span></div>
+    <div class="mq-item" aria-hidden="true">DOCUMENT AUTHENTICATION<span class="mq-dot">◆</span>TREATY REGISTRATION<span class="mq-dot">◆</span>BLOCKCHAIN TOKENIZATION<span class="mq-dot">◆</span>APOSTILLE SERVICES<span class="mq-dot">◆</span>INTERNATIONAL ARBITRATION<span class="mq-dot">◆</span>CORPORATE REGISTRY<span class="mq-dot">◆</span>IDENTITY VERIFICATION<span class="mq-dot">◆</span>SMART CONTRACT FILING<span class="mq-dot">◆</span>DIPLOMATIC CREDENTIALS<span class="mq-dot">◆</span>ASSET TOKENIZATION<span class="mq-dot">◆</span></div>
+  </div>
+</div>
+
+<!-- SERVICES OVERVIEW -->
+<section class="sec" id="services">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="lbl c">Our Services</div>
+      <h2 class="h2" style="text-align:center">16 Sovereign <em>Certification Services</em></h2>
+      <p class="body-t" style="text-align:center;margin:0 auto">Every document issued by the SIIC carries a unique blockchain token — immutable, internationally recognized, instantly verifiable.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-001</div>
+        <span class="svc-icon">📜</span>
+        <div class="svc-name">Document Authentication & Apostille</div>
+        <p class="svc-desc">Legal authentication of official documents for international use. Hague Convention compliant apostille with blockchain timestamp.</p>
+        <div class="svc-fee"><span class="svc-price">$150</span><span class="svc-time">3–5 days</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-002</div>
+        <span class="svc-icon">🤝</span>
+        <div class="svc-name">International Treaty Registration</div>
+        <p class="svc-desc">Official registration and archiving of bilateral and multilateral treaties between sovereign states and international organizations.</p>
+        <div class="svc-fee"><span class="svc-price">$2,400</span><span class="svc-time">10–15 days</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-003</div>
+        <span class="svc-icon">🏛</span>
+        <div class="svc-name">Corporate Charter Registration</div>
+        <p class="svc-desc">International registration of corporate charters, articles of incorporation, and constitutional documents for multinational entities.</p>
+        <div class="svc-fee"><span class="svc-price">$890</span><span class="svc-time">5–7 days</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-004</div>
+        <span class="svc-icon">⚖</span>
+        <div class="svc-name">International Arbitration Filing</div>
+        <p class="svc-desc">Submission and management of international commercial arbitration cases under UNCITRAL, ICC, and SIIC procedural rules.</p>
+        <div class="svc-fee"><span class="svc-price">$3,200</span><span class="svc-time">2–3 days</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-005</div>
+        <span class="svc-icon">🪪</span>
+        <div class="svc-name">Digital Identity Verification</div>
+        <p class="svc-desc">Blockchain-based identity verification for individuals and entities. Creates immutable digital identity tokens recognized across jurisdictions.</p>
+        <div class="svc-fee"><span class="svc-price">$75</span><span class="svc-time">24 hours</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-006</div>
+        <span class="svc-icon">💡</span>
+        <div class="svc-name">Intellectual Property Registration</div>
+        <p class="svc-desc">International registration of patents, trademarks, and copyrights. Generates IP tokens with perpetual blockchain timestamp proof.</p>
+        <div class="svc-fee"><span class="svc-price">$450</span><span class="svc-time">7–10 days</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-007</div>
+        <span class="svc-icon">🏠</span>
+        <div class="svc-name">Real Estate & Asset Registration</div>
+        <p class="svc-desc">Tokenization and international registration of real estate, vessels, aircraft, and high-value asset ownership documentation.</p>
+        <div class="svc-fee"><span class="svc-price">$1,200</span><span class="svc-time">5–7 days</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-code">SIIC-SVC-008</div>
+        <span class="svc-icon">🔐</span>
+        <div class="svc-name">Smart Contract Registration</div>
+        <p class="svc-desc">Official registration and legal recognition of smart contracts. SIIC-issued tokens provide sovereign-backed enforceability in participating jurisdictions.</p>
+        <div class="svc-fee"><span class="svc-price">$320</span><span class="svc-time">3–4 days</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="siic-services.html" class="btn-g">View All 16 Services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" style="background:var(--deep);padding:80px 56px">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="lbl c">How It Works</div>
+      <h2 class="h2" style="text-align:center">Three Steps to <em>Sovereign Certification</em></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <span class="step-icon">📤</span>
+        <div class="step-title">Submit Your Document</div>
+        <p class="step-desc">Upload your document through our secure encrypted portal. All submissions are end-to-end encrypted and stored in sovereign-jurisdiction servers. Accepted formats: PDF, XML, JSON, and certified digital formats.</p>
+        <div class="step-arrow"></div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <span class="step-icon">🔗</span>
+        <div class="step-title">Tokenization & Validation</div>
+        <p class="step-desc">Our legal team validates your document. Upon approval, the SIIC generates a unique blockchain token (SIIC-YEAR-TYPE-XXXXXX) on the SIIC Sovereign Chain v3 — an immutable SHA-256 hash anchored to our distributed ledger.</p>
+        <div class="step-arrow"></div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <span class="step-icon">✅</span>
+        <div class="step-title">Receive Certified Token</div>
+        <p class="step-desc">Your certified document package is delivered: the original with SIIC seal, a QR-verified token certificate, and a permanent blockchain record accessible to any authorized party worldwide through our public verification API.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TOKEN SECTION -->
+<section class="token-live sec">
+  <div class="cnt">
+    <div class="token-showcase">
+      <div>
+        <div class="lbl">Blockchain Certification</div>
+        <h2 class="h2">Real-Time <em>Token Registry</em></h2>
+        <div class="rule"></div>
+        <p class="body-t" style="margin-bottom:28px">Every SIIC certificate carries a cryptographic token anchored on the SIIC Sovereign Blockchain. Tokens are permanent, tamper-proof, and publicly verifiable.</p>
+
+        <!-- Live feed -->
+        <div class="live-feed">
+          <div class="lf-header">
+            <div class="lf-dot"></div>
+            <div class="lf-title">Live Certification Feed</div>
+            <div style="margin-left:auto;font-size:.56rem;color:var(--muted)">Updated in real-time</div>
+          </div>
+          <div class="lf-items" id="liveFeed">
+            <div class="lf-item"><span class="lf-item-id">SIIC-2026-AUTH-847392</span><span class="lf-item-type">Document Auth</span><span class="lf-badge lf-v">Verified</span><span class="lf-item-time">2m ago</span></div>
+            <div class="lf-item"><span class="lf-item-id">SIIC-2026-REG-291847</span><span class="lf-item-type">Corp Registry</span><span class="lf-badge lf-v">Verified</span><span class="lf-item-time">5m ago</span></div>
+            <div class="lf-item"><span class="lf-item-id">SIIC-2026-ARB-572901</span><span class="lf-item-type">Arbitration</span><span class="lf-badge lf-p">Pending</span><span class="lf-item-time">8m ago</span></div>
+            <div class="lf-item"><span class="lf-item-id">SIIC-2026-IP-109284</span><span class="lf-item-type">IP Registry</span><span class="lf-badge lf-v">Verified</span><span class="lf-item-time">12m ago</span></div>
+            <div class="lf-item"><span class="lf-item-id">SIIC-2026-ID-884720</span><span class="lf-item-type">Identity</span><span class="lf-badge lf-v">Verified</span><span class="lf-item-time">15m ago</span></div>
+            <div class="lf-item"><span class="lf-item-id">SIIC-2026-TREATY-00128</span><span class="lf-item-type">Treaty Reg</span><span class="lf-badge lf-v">Verified</span><span class="lf-item-time">22m ago</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Token Certificate Display -->
+      <div>
+        <div class="token-cert-display">
+          <div class="tc-header">
+            <div class="tc-logo">⚖ SIIC · SOVEREIGN REGISTRY</div>
+            <span class="badge badge-verified">● VERIFIED</span>
+          </div>
+          <div style="font-size:.54rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Certification Token</div>
+          <div class="tc-id">SIIC-2026-AUTH-847392-X7</div>
+          <div class="tc-hash">SHA-256: 0xa3f7e2b4c8d19f5a2e87c4b6d0f3a1e7c9b2d4f6a8e0c3b5d7f9a1c3e5b7d9f2a4</div>
+          <div class="tc-meta-grid">
+            <div class="tc-field"><label>Document Type</label><value>Apostille Certificate</value></div>
+            <div class="tc-field"><label>Issued By</label><value>SIIC Registry Office</value></div>
+            <div class="tc-field"><label>Issue Date</label><value>2026-04-26T09:14:22Z</value></div>
+            <div class="tc-field"><label>Validity</label><value>Perpetual / Blockchain</value></div>
+            <div class="tc-field"><label>Block Height</label><value>#8,294,751</value></div>
+            <div class="tc-field"><label>Network</label><value>SIIC Sovereign Chain v3</value></div>
+          </div>
+          <!-- Simulated QR code -->
+          <div class="tc-qr" id="qr" style="margin-top:16px"></div>
+          <div class="tc-footer">
+            <div style="font-size:.58rem;color:var(--muted)">Verify at: verify.siic.int</div>
+            <a href="siic-verify.html" class="btn-g" style="font-size:.56rem;padding:8px 16px">Verify →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="sec" style="background:var(--navy)">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="lbl c">Security & Infrastructure</div>
+      <h2 class="h2" style="text-align:center">Sovereign-Grade <em>Security Architecture</em></h2>
+    </div>
+    <div class="security-grid">
+      <div class="sec-card">
+        <span class="sec-icon">🔐</span>
+        <div class="sec-title">AES-256 Encryption</div>
+        <p class="sec-desc">All documents are encrypted with AES-256-GCM at rest and in transit. Zero-knowledge architecture ensures even SIIC staff cannot access document contents without authorized keys.</p>
+      </div>
+      <div class="sec-card">
+        <span class="sec-icon">⛓</span>
+        <div class="sec-title">SIIC Sovereign Blockchain</div>
+        <p class="sec-desc">Our private permissioned blockchain operates across 47 sovereign node jurisdictions. SHA-256 hashes are anchored to the public Ethereum and Bitcoin networks for additional immutability.</p>
+      </div>
+      <div class="sec-card">
+        <span class="sec-icon">🌐</span>
+        <div class="sec-title">193-Nation Recognition</div>
+        <p class="sec-desc">SIIC tokens are legally recognized in all 193 UN member states through bilateral recognition treaties. Full Hague Convention compliance for apostille services.</p>
+      </div>
+      <div class="sec-card">
+        <span class="sec-icon">⚡</span>
+        <div class="sec-title">Real-Time Verification API</div>
+        <p class="sec-desc">Public REST API allows any institution to verify SIIC tokens in real-time. Sub-100ms response time. No authentication required for verification queries — open and transparent.</p>
+      </div>
+      <div class="sec-card">
+        <span class="sec-icon">🛡</span>
+        <div class="sec-title">Smart Contract Escrow</div>
+        <p class="sec-desc">Arbitration funds are held in audited multi-signature smart contracts. All financial transactions are transparent and on-chain. Funds released only upon cryptographic consensus.</p>
+      </div>
+      <div class="sec-card">
+        <span class="sec-icon">📋</span>
+        <div class="sec-title">GDPR & Privacy Compliance</div>
+        <p class="sec-desc">Full GDPR compliance. Document metadata (not content) is stored on-chain. PII is handled in compliance with applicable privacy frameworks across all 193 member jurisdictions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBER NATIONS -->
+<section class="sec" style="background:var(--deep);padding:80px 56px">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="lbl c">Member Nations</div>
+      <div class="nations-wrap">
+        <div class="nations-count">193</div>
+        <p class="nations-desc">UN Member States recognize SIIC-issued certifications</p>
+        <div class="nations-tags">
+          <div class="nation-tag">United States</div><div class="nation-tag">United Kingdom</div><div class="nation-tag">European Union</div><div class="nation-tag">Germany</div><div class="nation-tag">France</div><div class="nation-tag">Japan</div><div class="nation-tag">Canada</div><div class="nation-tag">Australia</div><div class="nation-tag">Brazil</div><div class="nation-tag">India</div><div class="nation-tag">South Africa</div><div class="nation-tag">Singapore</div><div class="nation-tag">Switzerland</div><div class="nation-tag">Netherlands</div><div class="nation-tag">Sweden</div><div class="nation-tag">Norway</div><div class="nation-tag">South Korea</div><div class="nation-tag">UAE</div><div class="nation-tag">Saudi Arabia</div><div class="nation-tag">Mexico</div><div class="nation-tag">Argentina</div><div class="nation-tag">Chile</div><div class="nation-tag">Colombia</div><div class="nation-tag">Poland</div><div class="nation-tag">Czech Republic</div><div class="nation-tag" style="color:var(--muted)">+ 168 more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec sec">
+  <div class="cnt">
+    <div class="lbl c" style="margin-bottom:16px">Get Started</div>
+    <h2 class="h2" style="text-align:center;margin-bottom:16px">Begin Your <em>Sovereign Certification</em></h2>
+    <p class="body-t" style="text-align:center;margin:0 auto 36px">Join 4.7 million documents already certified on the SIIC blockchain. Create your account and submit your first document today.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="siic-register.html" class="btn-p">Create Account ⚖</a>
+      <a href="siic-services.html" class="btn-g">Browse Services</a>
+      <a href="siic-verify.html" class="btn-g">Verify a Token</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-g">
+    <div>
+      <div class="logo-wrap" style="margin-bottom:16px">
+        <div class="logo-seal" style="width:32px;height:32px;font-size:1rem">⚖</div>
+        <div class="logo-text"><div class="logo-main">SIIC</div><div class="logo-sub">Supreme International Intergovernment Court</div></div>
+      </div>
+      <p class="ft-desc">The world's sovereign digital registry for international legal document authentication, blockchain tokenization, and certification services.</p>
+      <div class="ft-soc"><a class="soc" href="#">𝕏</a><a class="soc" href="#">in</a><a class="soc" href="#">⚖</a></div>
+    </div>
+    <div class="ft-c"><h4>Services</h4><ul><li><a href="siic-services.html">All Services</a></li><li><a href="siic-file.html">File Documents</a></li><li><a href="siic-verify.html">Verify Tokens</a></li><li><a href="#">API Access</a></li></ul></div>
+    <div class="ft-c"><h4>Institution</h4><ul><li><a href="siic-about.html">About SIIC</a></li><li><a href="#">Jurisdiction</a></li><li><a href="#">Member States</a></li><li><a href="#">Annual Report</a></li></ul></div>
+    <div class="ft-c"><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Accessibility</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-cp">© 2026 Supreme International Intergovernment Court. All rights reserved. · Reg. No. SIIC-INT-2021-001</div>
+    <div class="ft-ci"><em>Sovereignty</em> · <em>Integrity</em> · <em>Transparency</em></div>
+  </div>
+</footer>
+
+<div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(18px);background:rgba(15,23,69,.95);border:1px solid var(--border);color:var(--gold-p);padding:11px 26px;font-size:.7rem;letter-spacing:.1em;z-index:9999;opacity:0;transition:all .4s;white-space:nowrap;border-radius:var(--r);backdrop-filter:blur(12px)"></div>
+
+<script>
+/* ── LOADER ─────────────────────────────────────────────────────── */
+window.addEventListener('load',function(){
+  var loader=document.getElementById('loader');
+  if(loader){setTimeout(function(){loader.style.opacity='0';setTimeout(function(){loader.remove();},800);},1400);}
+});
+
+/* ── THREE.JS WEBGL PARTICLES (navy/gold theme) ─────────────────── */
+(function(){
+  if(typeof THREE==='undefined')return;
+  var c=document.getElementById('webgl');if(!c)return;
+  var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);
+  camera.position.z=3;
+  var renderer=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0,0);
+  var COUNT=6000,geometry=new THREE.BufferGeometry();
+  var pos=new Float32Array(COUNT*3),col=new Float32Array(COUNT*3),sizes=new Float32Array(COUNT);
+  var palette=[[0.79,0.66,0.30],[0.88,0.75,0.41],[0.72,0.75,0.86],[0.95,0.94,0.97],[0.38,0.40,0.56]];
+  for(var i=0;i<COUNT;i++){
+    var r=2+Math.random()*6,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
+    pos[i*3]=r*Math.sin(phi)*Math.cos(theta);pos[i*3+1]=r*Math.sin(phi)*Math.sin(theta);pos[i*3+2]=r*Math.cos(phi);
+    var p=palette[Math.floor(Math.random()*palette.length)];col[i*3]=p[0];col[i*3+1]=p[1];col[i*3+2]=p[2];
+    sizes[i]=Math.random()*2+0.3;
+  }
+  geometry.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geometry.setAttribute('color',new THREE.BufferAttribute(col,3));
+  geometry.setAttribute('size',new THREE.BufferAttribute(sizes,1));
+  var vs='attribute float size;attribute vec3 color;varying vec3 vColor;void main(){vColor=color;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=size*(320.0/-mv.z);gl_Position=projectionMatrix*mv;}';
+  var fs='varying vec3 vColor;void main(){float d=length(gl_PointCoord-vec2(.5));if(d>.5)discard;float a=smoothstep(.5,0.,d);gl_FragColor=vec4(vColor,a*.7);}';
+  var mat=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+  var particles=new THREE.Points(geometry,mat);scene.add(particles);
+  /* Geometric shapes */
+  var shapes=[new THREE.IcosahedronGeometry(.07,0),new THREE.OctahedronGeometry(.06,0)];
+  for(var j=0;j<10;j++){
+    var geo=shapes[j%2],edges=new THREE.EdgesGeometry(geo);
+    var lmat=new THREE.LineBasicMaterial({color:j%2===0?0xC9A84C:0x8890B0,transparent:true,opacity:.12});
+    var mesh=new THREE.LineSegments(edges,lmat);
+    mesh.position.set((Math.random()-.5)*8,(Math.random()-.5)*6,(Math.random()-.5)*4-2);
+    mesh.userData.rot={(x:(Math.random()-.5)*.004,y:(Math.random()-.5)*.004)};
+    scene.add(mesh);shapes.push(mesh);
+  }
+  var mx=0,my=0;
+  document.addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=-(e.clientY/innerHeight-.5)*2;});
+  var t=0;
+  function animate(){requestAnimationFrame(animate);t+=.0005;
+    particles.rotation.y=t+mx*.06;particles.rotation.x=t*.35+my*.04;
+    for(var k=2;k<shapes.length;k++){shapes[k].rotation.x+=shapes[k].userData.rot.x;shapes[k].rotation.y+=shapes[k].userData.rot.y;}
+    renderer.render(scene,camera);}
+  animate();
+  window.addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+})();
+
+/* ── CURSOR ─────────────────────────────────────────────────────── */
+(function(){
+  var cur=document.getElementById('cur'),dot=document.getElementById('dot');
+  if(!cur||!dot||!window.matchMedia('(hover:hover)').matches)return;
+  var mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  (function tick(){cx+=(mx-cx)*.1;cy+=(my-cy)*.1;cur.style.transform='translate('+(cx-16)+'px,'+(cy-16)+'px)';dot.style.transform='translate('+(mx-2)+'px,'+(my-2)+'px)';requestAnimationFrame(tick);})();
+  document.querySelectorAll('a,button,.svc-card,.sec-card,.step-card,.nation-tag').forEach(function(el){
+    el.addEventListener('mouseenter',function(){cur.classList.add('big');});
+    el.addEventListener('mouseleave',function(){cur.classList.remove('big');});
+  });
+})();
+
+/* ── PROGRESS BAR ─────────────────────────────────────────────── */
+window.addEventListener('scroll',function(){
+  var max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('prog').style.width=(scrollY/max*100)+'%';
+  document.getElementById('nav').classList.toggle('on',scrollY>60);
+},{passive:true});
+
+/* ── LENIS + GSAP ─────────────────────────────────────────────── */
+window.addEventListener('load',function(){
+  if(typeof Lenis==='undefined'||typeof gsap==='undefined')return;
+  gsap.registerPlugin(ScrollTrigger);
+  var lenis=new Lenis({duration:1.4,smoothWheel:true});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(function(t){lenis.raf(t*1000);});
+  gsap.ticker.lagSmoothing(0);
+  window._lenis=lenis;
+
+  /* Hero cinematic entrance */
+  var tl=gsap.timeline({delay:1.6});
+  tl.to('#hSeal',{opacity:1,scale:1,duration:.8,ease:'back.out(1.5)'})
+    .to('#hEye',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.4')
+    .to('#hTitle',{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out'},'-=.4')
+    .to('#hSub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.5')
+    .to('#hBtns',{opacity:1,y:0,scale:1,duration:.7,ease:'back.out(1.2)'},'-=.4')
+    .to('#hStats',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.4');
+
+  /* Initial hidden states */
+  gsap.set('#hSeal',{opacity:0,scale:.5});
+  gsap.set('#hEye',{opacity:0,y:16});
+  gsap.set('#hTitle',{opacity:0,y:24,filter:'blur(8px)'});
+  gsap.set('#hSub',{opacity:0,y:16});
+  gsap.set('#hBtns',{opacity:0,y:16,scale:.95});
+  gsap.set('#hStats',{opacity:0,y:16});
+
+  /* Scroll triggers */
+  gsap.fromTo('.svc-card',{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:'power2.out',stagger:.06,scrollTrigger:{trigger:'.svc-grid',start:'top 84%',once:true}});
+  gsap.fromTo('.step-card',{opacity:0,y:30},{opacity:1,y:0,duration:.7,ease:'power2.out',stagger:.14,scrollTrigger:{trigger:'.steps-grid',start:'top 82%',once:true}});
+  gsap.fromTo('.sec-card',{opacity:0,y:24},{opacity:1,y:0,duration:.65,ease:'power2.out',stagger:.08,scrollTrigger:{trigger:'.security-grid',start:'top 84%',once:true}});
+  gsap.fromTo('.nation-tag',{opacity:0,scale:.9},{opacity:1,scale:1,duration:.4,ease:'power2.out',stagger:.02,scrollTrigger:{trigger:'.nations-tags',start:'top 85%',once:true}});
+  gsap.fromTo('.token-cert-display',{opacity:0,x:30},{opacity:1,x:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.token-showcase',start:'top 82%',once:true}});
+  gsap.fromTo('.live-feed',{opacity:0,x:-20},{opacity:1,x:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.live-feed',start:'top 84%',once:true}});
+  gsap.fromTo('.nations-count',{scale:.5,opacity:0},{scale:1,opacity:1,duration:1.2,ease:'elastic.out(1,.6)',scrollTrigger:{trigger:'.nations-wrap',start:'top 82%',once:true}});
+
+  /* GSAP counters */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var end=parseInt(el.dataset.count),sfx=el.dataset.suffix||'',obj={v:0};
+    gsap.to(obj,{v:end,duration:2.5,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},onUpdate:function(){el.textContent=Math.round(obj.v).toLocaleString('en-US')+sfx;},onComplete:function(){el.textContent=end.toLocaleString('en-US')+sfx;}});
+  });
+  /* Hero counters on load */
+  document.querySelectorAll('.hero [data-count]').forEach(function(el){
+    var end=parseInt(el.dataset.count),sfx=el.dataset.suffix||'',obj={v:0};
+    setTimeout(function(){gsap.to(obj,{v:end,duration:2.2,ease:'power2.out',delay:.2,onUpdate:function(){el.textContent=Math.round(obj.v).toLocaleString('en-US')+sfx;},onComplete:function(){el.textContent=end.toLocaleString('en-US')+sfx;}});},2000);
+  });
+
+  /* Neon on elements */
+  document.querySelectorAll('.hero-stat-n,.nations-count').forEach(function(el){
+    el.style.textShadow='0 0 8px rgba(201,168,76,.6),0 0 16px rgba(201,168,76,.3),0 0 32px rgba(201,168,76,.15)';
+  });
+  document.querySelectorAll('.rule').forEach(function(el){
+    el.style.boxShadow='0 0 6px rgba(201,168,76,.5),0 0 12px rgba(201,168,76,.25)';
+  });
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60,duration:1.4});}});
+  });
+});
+
+/* ── NAV ─────────────────────────────────────────────────────── */
+var ham=document.getElementById('ham'),navL=document.getElementById('navL');
+ham?.addEventListener('click',function(){navL.classList.toggle('open');});
+document.addEventListener('click',function(e){if(!e.target.closest('nav'))navL.classList.remove('open');});
+
+/* ── QR CODE (CSS simulation) ─────────────────────────────────── */
+(function(){
+  var qr=document.getElementById('qr');if(!qr)return;
+  var pattern=[1,0,1,0,1,0,1,0,0,1,0,1,0,0,1,0,1,1,0,0,1,0,1,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,0,1,1,0,0,1,0,1,0,1,0,1,1,0,0,1,0,0,1,0,1,0,1];
+  pattern.forEach(function(v){var cell=document.createElement('div');cell.className='qr-cell';cell.style.background=v?'var(--gold-l)':'transparent';qr.appendChild(cell);});
+})();
+
+/* ── LIVE FEED ANIMATION (simulated) ─────────────────────────── */
+var feedTypes=['Document Auth','Treaty Reg','Corp Registry','IP Registry','Arbitration','Smart Contract','ID Verify','Asset Token'];
+var feedCodes=['AUTH','TREATY','REG','IP','ARB','SC','ID','ASSET'];
+function addFeedItem(){
+  var feed=document.getElementById('liveFeed');if(!feed)return;
+  var idx=Math.floor(Math.random()*feedTypes.length);
+  var num=Math.floor(Math.random()*900000+100000);
+  var item=document.createElement('div');item.className='lf-item';
+  var isVerified=Math.random()>.2;
+  item.innerHTML='<span class="lf-item-id">SIIC-2026-'+feedCodes[idx]+'-'+num+'</span><span class="lf-item-type">'+feedTypes[idx]+'</span><span class="lf-badge '+(isVerified?'lf-v':'lf-p')+'">'+(isVerified?'Verified':'Pending')+'</span><span class="lf-item-time">Just now</span>';
+  feed.insertBefore(item,feed.firstChild);
+  if(feed.children.length>8)feed.removeChild(feed.lastChild);
+}
+setInterval(addFeedItem,4000);
+
+function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';setTimeout(function(){t.style.opacity='0';t.style.transform='translateX(-50%) translateY(18px)';},3500);}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROMA Prestige — Crea il tuo profilo</title>
+<meta name="description" content="Inizia il tuo cammino su ROMA Prestige. Crea il tuo profilo in pochi minuti e trova la connessione autentica che stai cercando in Italia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="roma-shared.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<style>
+.onb-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 20px 60px;position:relative}
+.onb-bg{position:fixed;inset:0;background:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1920&q=80&auto=format&fit=crop') center/cover no-repeat;filter:brightness(.1);z-index:0}
+.onb-wrap{position:relative;z-index:1;width:100%;max-width:560px}
+/* Progress */
+.progress-bar{display:flex;gap:6px;margin-bottom:36px;align-items:center}
+.prog-step{flex:1;height:2px;background:var(--border-s);border-radius:1px;transition:background .4s}
+.prog-step.done{background:var(--gold)}
+.prog-step.active{background:linear-gradient(to right,var(--gold),var(--gold-l))}
+.prog-label{font-size:.56rem;letter-spacing:.16em;color:var(--muted);text-align:right;margin-bottom:10px;text-transform:uppercase}
+/* Card */
+.onb-card{background:rgba(22,22,32,.92);border:1px solid var(--border-s);border-radius:4px;padding:44px 40px;backdrop-filter:blur(24px)}
+.step{display:none}.step.active{display:block}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:rgba(176,144,40,.25);line-height:1;margin-bottom:-8px}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;color:var(--cream);margin-bottom:6px}
+.step-sub{font-size:.76rem;color:var(--muted);margin-bottom:28px}
+.form-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.form-grid .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* Cammino cards */
+.cammino-options{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.cam-opt{border:1px solid var(--border-s);padding:18px 20px;border-radius:var(--r);cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:16px}
+.cam-opt:hover{border-color:var(--border);background:rgba(176,144,40,.04)}
+.cam-opt.selected{border-color:var(--gold);background:rgba(176,144,40,.08)}
+.cam-opt-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:rgba(88,10,24,.4);flex-shrink:0}
+.cam-opt-body{flex:1}
+.cam-opt-name{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--cream);margin-bottom:3px}
+.cam-opt-desc{font-size:.68rem;color:var(--muted);line-height:1.5}
+/* Preferenze */
+.pref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.pref-chip{border:1px solid var(--border-s);padding:10px 14px;border-radius:var(--r);cursor:pointer;font-size:.68rem;letter-spacing:.08em;color:var(--muted2);text-align:center;transition:all .3s}
+.pref-chip.sel{border-color:var(--gold);color:var(--gold-l);background:rgba(176,144,40,.08)}
+/* Plans */
+.plan-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.plan-opt{border:1px solid var(--border-s);padding:20px 14px;border-radius:var(--r);cursor:pointer;text-align:center;transition:all .3s}
+.plan-opt:hover{border-color:var(--border)}
+.plan-opt.sel{border-color:var(--gold);background:rgba(176,144,40,.06)}
+.plan-opt.feat-plan{border-color:var(--crimson);background:rgba(82,8,18,.2)}
+.plan-opt.feat-plan.sel{border-color:var(--gold)}
+.plan-opt-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);margin-bottom:4px}
+.plan-opt-price{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold-l);font-weight:300}
+.plan-opt-per{font-size:.58rem;color:var(--muted)}
+/* Navigation */
+.step-nav{display:flex;justify-content:space-between;align-items:center}
+.onb-btn{padding:14px 32px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border-radius:var(--r);cursor:pointer;transition:all .3s;font-family:'Montserrat',sans-serif}
+.onb-btn-back{background:transparent;border:1px solid var(--border-s);color:var(--muted2)}
+.onb-btn-back:hover{border-color:var(--border);color:var(--ivory)}
+.onb-btn-next{background:linear-gradient(135deg,var(--burgundy),var(--crimson));border:none;color:var(--gold-p)}
+.onb-btn-next:hover{opacity:.88}
+.already{font-size:.65rem;color:var(--muted);text-align:center;margin-top:20px}
+.already a{color:var(--gold-l)}
+/* Age range */
+.range-wrap{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.range-wrap input[type=range]{flex:1;accent-color:var(--gold);height:2px}
+.range-val{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-l);min-width:60px;text-align:center}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.5.2/dist/vivus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // AILEX luxury palette
+        obsidian:  '#050507',
+        noir:      '#0C0C10',
+        panel:     '#161620',
+        gold:      '#B09028',
+        'gold-l':  '#C8A840',
+        'gold-p':  '#EAD880',
+        burgundy:  '#520812',
+        crimson:   '#840F28',
+        rose:      '#BE4A62',
+        'rose-p':  '#E8A8B8',
+        ivory:     '#F2EAD8',
+        cream:     '#FDFAF5',
+        // Brand neutrals
+        'muted':   '#686870',
+        'muted2':  '#969AA8',
+      },
+      fontFamily: {
+        serif:    ["'Cormorant Garamond'", 'Georgia', 'serif'],
+        display:  ["'Playfair Display'", 'serif'],
+        heading:  ["'Cinzel'", 'serif'],
+        mono:     ["'Courier Prime'", 'monospace'],
+        sans:     ["'Montserrat'", 'system-ui', 'sans-serif'],
+        orbitron: ["'Orbitron'", 'sans-serif'],
+        space:    ["'Space Grotesk'", 'sans-serif'],
+      },
+      boxShadow: {
+        'gold-sm':  '0 0 8px rgba(176,144,40,.4)',
+        'gold-md':  '0 0 16px rgba(176,144,40,.4), 0 0 32px rgba(176,144,40,.2)',
+        'gold-lg':  '0 0 24px rgba(176,144,40,.5), 0 0 48px rgba(176,144,40,.25)',
+        'rose-sm':  '0 0 8px rgba(190,74,98,.4)',
+        'neon-gold':'0 0 4px #B09028, 0 0 11px #B09028, 0 0 24px rgba(176,144,40,.4)',
+      },
+      backgroundImage: {
+        'gold-gradient': 'linear-gradient(135deg, #B09028, #C8A840)',
+        'dark-gradient': 'linear-gradient(135deg, #050507, #161620)',
+        'royal-gradient':'linear-gradient(135deg, #0D1440, #1E2870)',
+      },
+      animation: {
+        'float':      'float 4s ease-in-out infinite',
+        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        'shimmer':    'shimmer 2s linear infinite',
+        'spin-slow':  'spin 8s linear infinite',
+        'bounce-soft':'bounceSoft 2s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%':      { transform: 'translateY(-10px)' },
+        },
+        pulseGold: {
+          '0%, 100%': { boxShadow: '0 0 8px rgba(176,144,40,.4)' },
+          '50%':      { boxShadow: '0 0 24px rgba(176,144,40,.8)' },
+        },
+        shimmer: {
+          '0%':   { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        bounceSoft: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%':      { transform: 'translateY(-5px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+</script>
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects — CSS
+   Tailwind + D3 + anime.js + tsParticles + Typed + Swiper + VANTA
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Splitting.js text effects ─── */
+.splitting .char { display: inline-block; }
+.split-reveal .char {
+  opacity: 0; transform: translateY(40px) rotateX(-40deg);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--char-index) * .025s);
+}
+.split-reveal.visible .char { opacity: 1; transform: none; }
+
+/* ── Typed.js cursor ─── */
+.typed-cursor { color: var(--gold, #B09028); animation: typed-blink .7s step-end infinite; }
+@keyframes typed-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Swiper luxury overrides ─── */
+.swiper-pagination-bullet { background: var(--gold, #B09028) !important; }
+.swiper-button-next,.swiper-button-prev { color: var(--gold, #B09028) !important; }
+.swiper-button-next::after,.swiper-button-prev::after { font-size: 1.2rem !important; }
+
+/* ── D3 chart defaults ─── */
+.ailex-chart text { fill: var(--muted2, #969AA8); font-family: 'Montserrat', sans-serif; font-size: 11px; }
+.ailex-chart .domain, .ailex-chart .tick line { stroke: rgba(176,144,40,.2); }
+.ailex-chart .bar { fill: var(--gold, #B09028); transition: opacity .2s; }
+.ailex-chart .bar:hover { opacity: .75; }
+.ailex-chart .line { fill: none; stroke: var(--gold, #B09028); stroke-width: 2; }
+
+/* ── Chart.js canvas container ─── */
+.chart-container { position: relative; width: 100%; max-width: 600px; }
+
+/* ── CountUp number ─── */
+.countup-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600; color: var(--gold-l, #C8A840);
+  text-shadow: 0 0 16px rgba(176,144,40,.4);
+}
+
+/* ── Vivus SVG animation ─── */
+.vivus-svg path, .vivus-svg polyline, .vivus-svg polygon {
+  stroke: var(--gold, #B09028);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+/* ── tsParticles container ─── */
+#tsparticles {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* ── ScrollReveal defaults ─── */
+.sr-hidden { opacity: 0; transform: translateY(20px); }
+
+/* ── VANTA background container ─── */
+.vanta-bg {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+
+/* ── anime.js morph shape ─── */
+.morph-shape { fill: rgba(176,144,40,.06); stroke: rgba(176,144,40,.15); stroke-width: 1; }
+
+/* ── Confetti canvas ─── */
+#confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9990; }
+</style>
+</head>
+<body>
+<div id="tsparticles" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="roma.html" class="logo">R<span>OMA</span><sub>PRESTIGE</sub></a>
+  <ul class="nav-l" id="navL">
+    <li><a href="roma.html#cammini">I Cammini</a></li>
+    <li><a href="roma.html#profili">Profili</a></li>
+    <li><a href="roma-serata.html">Serate</a></li>
+    <li><a href="roma-chi-siamo.html">Chi Siamo</a></li>
+    <li><a href="roma-login.html" class="nav-acc">Accedi</a></li>
+    <li><a href="roma-onboarding.html" class="nav-cta">Iscriviti</a></li>
+  </ul>
+  <div class="ham" id="ham"><b></b><b></b><b></b></div>
+</nav>
+
+<div class="onb-page">
+  <div class="onb-bg"></div>
+  <div class="onb-wrap">
+    <div class="prog-label">Passo <span id="stepNum">1</span> di 4</div>
+    <div class="progress-bar">
+      <div class="prog-step active" id="p1"></div>
+      <div class="prog-step" id="p2"></div>
+      <div class="prog-step" id="p3"></div>
+      <div class="prog-step" id="p4"></div>
+    </div>
+
+    <div class="onb-card" id="onbCard">
+
+      <!-- STEP 1: Informazioni base -->
+      <div class="step active" id="step1">
+        <div class="step-num">01</div>
+        <h2 class="step-title">Chi sei?</h2>
+        <p class="step-sub">Raccontaci di te — il tuo cammino inizia qui.</p>
+        <div class="form-grid">
+          <div class="row">
+            <div class="fg"><label>Nome</label><input type="text" id="nome" autocomplete="given-name" required></div>
+            <div class="fg"><label>Cognome</label><input type="text" id="cognome" autocomplete="family-name" required></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" id="email" autocomplete="email" required></div>
+          <div class="row">
+            <div class="fg"><label>Età</label><input type="number" id="eta" min="21" max="99" required></div>
+            <div class="fg"><label>Città</label><input type="text" id="citta" required></div>
+          </div>
+          <div class="fg">
+            <label>Professione</label>
+            <select id="prof">
+              <option value="">Scegli</option>
+              <option>Imprenditore / Manager</option>
+              <option>Medico / Avvocato</option>
+              <option>Architetto / Designer</option>
+              <option>Artista / Creativo</option>
+              <option>Finanza / Consulenza</option>
+              <option>Altro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Il tuo cammino -->
+      <div class="step" id="step2">
+        <div class="step-num">02</div>
+        <h2 class="step-title">Il tuo cammino</h2>
+        <p class="step-sub">Ogni cammino verso l'amore è unico. Qual è il tuo?</p>
+        <div class="cammino-options">
+          <div class="cam-opt" data-cam="affinita" onclick="selectCam(this)">
+            <div class="cam-opt-icon">♡</div>
+            <div class="cam-opt-body">
+              <div class="cam-opt-name">Affinità Profonda</div>
+              <div class="cam-opt-desc">Valori condivisi, connessione emotiva, amore che costruisce decenni.</div>
+            </div>
+          </div>
+          <div class="cam-opt" data-cam="eleganza" onclick="selectCam(this)">
+            <div class="cam-opt-icon">✦</div>
+            <div class="cam-opt-body">
+              <div class="cam-opt-name">Eleganza Condivisa</div>
+              <div class="cam-opt-desc">Opera, viaggi, cucina d'autore — amore per chi sa apprezzare.</div>
+            </div>
+          </div>
+          <div class="cam-opt" data-cam="destino" onclick="selectCam(this)">
+            <div class="cam-opt-icon">★</div>
+            <div class="cam-opt-body">
+              <div class="cam-opt-name">Il Destino</div>
+              <div class="cam-opt-desc">Compatibilità istintiva — quella sensazione di "ti conoscevo già".</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Preferenze -->
+      <div class="step" id="step3">
+        <div class="step-num">03</div>
+        <h2 class="step-title">Cosa cerchi?</h2>
+        <p class="step-sub">Seleziona le caratteristiche più importanti per te nel tuo ideale.</p>
+        <div style="margin-bottom:20px">
+          <p style="font-size:.7rem;color:var(--muted);margin-bottom:12px;letter-spacing:.08em;text-transform:uppercase">Fascia d'età preferita</p>
+          <div class="range-wrap">
+            <span style="font-size:.7rem;color:var(--muted)">25</span>
+            <input type="range" id="ageRange" min="21" max="65" value="35">
+            <div class="range-val"><span id="ageVal">35</span> anni</div>
+          </div>
+        </div>
+        <p style="font-size:.7rem;color:var(--muted);margin-bottom:12px;letter-spacing:.08em;text-transform:uppercase">Interessi in comune</p>
+        <div class="pref-grid" id="prefGrid">
+          <div class="pref-chip" onclick="togglePref(this)">Arte & Cultura</div>
+          <div class="pref-chip" onclick="togglePref(this)">Viaggi</div>
+          <div class="pref-chip" onclick="togglePref(this)">Gastronomia</div>
+          <div class="pref-chip" onclick="togglePref(this)">Sport</div>
+          <div class="pref-chip" onclick="togglePref(this)">Musica</div>
+          <div class="pref-chip" onclick="togglePref(this)">Cinema</div>
+          <div class="pref-chip" onclick="togglePref(this)">Letteratura</div>
+          <div class="pref-chip" onclick="togglePref(this)">Opera</div>
+          <div class="pref-chip" onclick="togglePref(this)">Natura</div>
+          <div class="pref-chip" onclick="togglePref(this)">Moda</div>
+          <div class="pref-chip" onclick="togglePref(this)">Fotografia</div>
+          <div class="pref-chip" onclick="togglePref(this)">Architettura</div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Membership -->
+      <div class="step" id="step4">
+        <div class="step-num">04</div>
+        <h2 class="step-title">Scegli il tuo piano</h2>
+        <p class="step-sub">Inizia gratis o accedi subito all'esperienza Prestige completa.</p>
+        <div class="plan-opts">
+          <div class="plan-opt selected" data-plan="gratis" onclick="selectPlan(this)">
+            <div class="plan-opt-name">Classico</div>
+            <div class="plan-opt-price">Gratis</div>
+            <div class="plan-opt-per">sempre</div>
+          </div>
+          <div class="plan-opt feat-plan" data-plan="prestige" onclick="selectPlan(this)">
+            <div style="font-size:.5rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Consigliato</div>
+            <div class="plan-opt-name">Prestige</div>
+            <div class="plan-opt-price">€29</div>
+            <div class="plan-opt-per">al mese</div>
+          </div>
+          <div class="plan-opt" data-plan="black" onclick="selectPlan(this)">
+            <div class="plan-opt-name">Black</div>
+            <div class="plan-opt-price">€59</div>
+            <div class="plan-opt-per">al mese</div>
+          </div>
+        </div>
+        <div style="background:rgba(176,144,40,.06);border:1px solid var(--border-s);padding:16px;border-radius:var(--r);font-size:.72rem;color:var(--muted2);line-height:1.7;margin-bottom:20px">
+          <strong style="color:var(--gold-l)">Garanzia ROMA:</strong> Se nei primi 30 giorni non trovi una connessione autentica, rimborsiamo il primo mese. Senza domande.
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="step-nav">
+        <button class="onb-btn onb-btn-back" id="btnBack" onclick="prevStep()" style="display:none">← Indietro</button>
+        <div style="flex:1"></div>
+        <button class="onb-btn onb-btn-next" id="btnNext" onclick="nextStep()">Continua →</button>
+      </div>
+
+      <p class="already">Hai già un account? <a href="roma-login.html">Accedi qui</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+var step=1, totalSteps=4, selectedCam='', selectedPlan='gratis';
+
+function updateProgress(){
+  document.getElementById('stepNum').textContent=step;
+  for(var i=1;i<=totalSteps;i++){
+    var el=document.getElementById('p'+i);
+    el.className='prog-step'+(i<step?' done':i===step?' active':'');
+  }
+  document.getElementById('btnBack').style.display=step>1?'block':'none';
+  var btn=document.getElementById('btnNext');
+  btn.textContent=step===totalSteps?'Inizia il mio cammino ✦':'Continua →';
+}
+
+function nextStep(){
+  if(step===1){
+    if(!document.getElementById('nome').value||!document.getElementById('email').value){
+      showToast('⚠️ Compila tutti i campi obbligatori');return;
+    }
+  }
+  if(step===2&&!selectedCam){showToast('⚠️ Scegli il tuo cammino');return;}
+  if(step<totalSteps){
+    document.getElementById('step'+step).classList.remove('active');
+    step++;
+    document.getElementById('step'+step).classList.add('active');
+    updateProgress();
+    if(typeof gsap!=='undefined')gsap.fromTo('#step'+step,{opacity:0,x:30},{opacity:1,x:0,duration:.5,ease:'power2.out'});
+  } else {
+    // Complete
+    document.getElementById('btnNext').textContent='Creazione profilo...';
+    setTimeout(()=>{window.location.href='roma-dashboard.html';},1500);
+  }
+}
+
+function prevStep(){
+  if(step>1){
+    document.getElementById('step'+step).classList.remove('active');
+    step--;
+    document.getElementById('step'+step).classList.add('active');
+    updateProgress();
+  }
+}
+
+function selectCam(el){
+  document.querySelectorAll('.cam-opt').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedCam=el.dataset.cam;
+}
+
+function selectPlan(el){
+  document.querySelectorAll('.plan-opt').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan=el.dataset.plan;
+}
+
+function togglePref(el){el.classList.toggle('sel');}
+
+window.addEventListener('load',function(){
+  if(typeof Lenis!=='undefined'){
+    const l=new Lenis({duration:1.4});
+    gsap?.ticker.add(t=>l.raf(t*1000));
+    gsap?.ticker.lagSmoothing(0);
+  }
+  window.addEventListener('scroll',()=>document.getElementById('nav')?.classList.toggle('on',scrollY>40),{passive:true});
+  const ham=document.getElementById('ham'),navL=document.getElementById('navL');
+  ham?.addEventListener('click',()=>navL?.classList.toggle('open'));
+  if(typeof gsap!=='undefined')gsap.fromTo('#onbCard',{opacity:0,y:28},{opacity:1,y:0,duration:.9,ease:'expo.out'});
+
+  const rng=document.getElementById('ageRange');
+  if(rng)rng.addEventListener('input',()=>document.getElementById('ageVal').textContent=rng.value);
+});
+
+function showToast(msg){
+  const t=document.getElementById('toast');if(!t)return;
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(18px)';},3500);
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3.5.0/tsparticles.bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+<script>
+
+/* ══════════════════════════════════════════════════════════════
+   AILEX MaxEffects v1.0 — All libraries active
+   D3 · anime.js · tsParticles · Typed.js · Chart.js
+   Splitting.js · Swiper · VANTA · ScrollReveal · Vivus · CountUp
+   ══════════════════════════════════════════════════════════════ */
+
+(function MaxEffects() {
+
+  /* ── 1. SPLITTING.JS — char/word text split ─── */
+  if (typeof Splitting !== 'undefined') {
+    Splitting();
+    // Activate split-reveal on scroll
+    const splitEls = document.querySelectorAll('.split-reveal');
+    if (splitEls.length && typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      splitEls.forEach(el => io.observe(el));
+    }
+  }
+
+  /* ── 2. TYPED.JS — typewriter effect ─── */
+  if (typeof Typed !== 'undefined') {
+    document.querySelectorAll('[data-typed]').forEach(el => {
+      const strings = (el.dataset.typed || el.dataset.strings || '').split('|').filter(Boolean);
+      if (!strings.length) return;
+      new Typed(el, {
+        strings,
+        typeSpeed: 60,
+        backSpeed: 30,
+        backDelay: 2000,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+      });
+    });
+  }
+
+  /* ── 3. TSPARTICLES — GPU particle system ─── */
+  if (typeof tsParticles !== 'undefined' && document.getElementById('tsparticles')) {
+    tsParticles.load('tsparticles', {
+      fpsLimit: 60,
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: 'repulse' },
+          onClick: { enable: true, mode: 'push' },
+        },
+        modes: {
+          repulse: { distance: 80, duration: 0.4 },
+          push:    { quantity: 3 },
+        },
+      },
+      particles: {
+        color: { value: ['#B09028','#C8A840','#BE4A62','#E8A8B8','#F2EAD8'] },
+        links: {
+          color: '#B09028', distance: 130, enable: true,
+          opacity: 0.15, width: 1,
+        },
+        move: { enable: true, speed: 0.8, random: true, outModes: 'bounce' },
+        number: { value: 55, density: { enable: true, area: 900 } },
+        opacity: { value: { min: 0.15, max: 0.55 }, animation: { enable: true, speed: 0.5 } },
+        shape: { type: ['circle','triangle'] },
+        size:  { value: { min: 1, max: 3 } },
+      },
+      background: { opacity: 0 },
+      detectRetina: true,
+    }).catch(() => {});
+  }
+
+  /* ── 4. COUNTUP.JS — animated counters ─── */
+  if (typeof CountUp !== 'undefined') {
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el    = e.target;
+        const end   = parseFloat(el.dataset.count || '0');
+        const dec   = el.dataset.decimal ? 1 : 0;
+        const sfx   = el.dataset.suffix || '';
+        const opts  = { duration: 2.2, decimalPlaces: dec, suffix: sfx,
+                        useEasing: true, useGrouping: true };
+        try {
+          const cu = new CountUp(el, end, opts);
+          if (!cu.error) cu.start();
+        } catch(_) { el.textContent = end.toLocaleString() + sfx; }
+        cObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+  }
+
+  /* ── 5. ANIME.JS — micro-animations ─── */
+  if (typeof anime !== 'undefined') {
+    // Animate elements with data-anime attribute
+    document.querySelectorAll('[data-anime]').forEach((el, i) => {
+      const cfg = el.dataset.anime;
+      anime({
+        targets: el,
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        delay: i * 80,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.1 });
+          io.observe(el);
+        }
+      });
+    });
+
+    // Floating shapes (SVG morphs)
+    document.querySelectorAll('.morph-shape').forEach(el => {
+      anime({
+        targets: el,
+        d: [
+          { value: el.getAttribute('d') || 'M0,0 L100,0 L100,100 L0,100 Z' },
+        ],
+        duration: 4000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+      });
+    });
+  }
+
+  /* ── 6. SWIPER — touch carousels ─── */
+  if (typeof Swiper !== 'undefined') {
+    document.querySelectorAll('.swiper:not([data-no-swiper])').forEach(el => {
+      new Swiper(el, {
+        slidesPerView: 'auto',
+        spaceBetween: 16,
+        loop: el.querySelectorAll('.swiper-slide').length > 3,
+        grabCursor: true,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          480:  { slidesPerView: 2 },
+          768:  { slidesPerView: 3 },
+          1024: { slidesPerView: 4 },
+        },
+        autoplay: el.dataset.autoplay ? { delay: 4000, pauseOnMouseEnter: true } : false,
+      });
+    });
+  }
+
+  /* ── 7. SCROLLREVEAL — entrance effects ─── */
+  if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+      distance: '24px', duration: 800,
+      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      origin: 'bottom', interval: 80,
+      reset: false, useDelay: 'onload',
+      viewOffset: { bottom: 60 },
+    });
+    sr.reveal('.sr-reveal',      { origin: 'bottom' });
+    sr.reveal('.sr-reveal-left', { origin: 'left' });
+    sr.reveal('.sr-reveal-right',{ origin: 'right' });
+    sr.reveal('.sr-reveal-top',  { origin: 'top' });
+    sr.reveal('.sr-scale',       { origin: 'bottom', scale: 0.9 });
+    sr.reveal('.sr-stagger > *', { interval: 100 });
+  }
+
+  /* ── 8. VIVUS — SVG drawing animation ─── */
+  if (typeof Vivus !== 'undefined') {
+    document.querySelectorAll('[data-vivus],.vivus-animate').forEach(el => {
+      new Vivus(el, {
+        type: 'oneByOne',
+        duration: 200,
+        animTimingFunction: Vivus.EASE,
+      });
+    });
+  }
+
+  /* ── 9. CHART.JS — default chart setup ─── */
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color         = 'rgba(150, 154, 168, 0.8)';
+    Chart.defaults.borderColor   = 'rgba(176, 144, 40, 0.15)';
+    Chart.defaults.font.family   = "'Montserrat', sans-serif";
+    Chart.defaults.font.size     = 12;
+    Chart.defaults.plugins.legend.labels.color = '#969AA8';
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(6,6,8,.95)';
+    Chart.defaults.plugins.tooltip.borderColor     = 'rgba(176,144,40,.3)';
+    Chart.defaults.plugins.tooltip.borderWidth     = 1;
+    Chart.defaults.plugins.tooltip.padding         = 12;
+    Chart.defaults.plugins.tooltip.titleColor      = '#EAD880';
+    Chart.defaults.plugins.tooltip.bodyColor       = '#969AA8';
+    // Auto-init charts from data-chart-type attributes
+    document.querySelectorAll('canvas[data-chart]').forEach(canvas => {
+      try {
+        const cfg = JSON.parse(canvas.dataset.chart);
+        new Chart(canvas, cfg);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 10. D3.js — data visualizations ─── */
+  if (typeof d3 !== 'undefined') {
+    // Auto-render bar charts from data-d3-bar attribute
+    document.querySelectorAll('[data-d3-bar]').forEach(el => {
+      try {
+        const data   = JSON.parse(el.dataset.d3Bar);
+        const width  = el.clientWidth || 400;
+        const height = parseInt(el.dataset.height || '200');
+        const margin = { top: 10, right: 20, bottom: 30, left: 40 };
+
+        const svg = d3.select(el).append('svg')
+          .attr('width', width).attr('height', height)
+          .attr('class', 'ailex-chart');
+
+        const x = d3.scaleBand().range([margin.left, width - margin.right])
+                    .domain(data.map(d => d.label)).padding(0.3);
+        const y = d3.scaleLinear().range([height - margin.bottom, margin.top])
+                    .domain([0, d3.max(data, d => d.value)]);
+
+        svg.append('g').attr('transform', `translate(0,${height-margin.bottom})`)
+           .call(d3.axisBottom(x)).attr('class', 'domain');
+        svg.append('g').attr('transform', `translate(${margin.left},0)`)
+           .call(d3.axisLeft(y).ticks(4)).attr('class', 'domain');
+
+        svg.selectAll('.bar').data(data).join('rect')
+           .attr('class', 'bar')
+           .attr('x', d => x(d.label)).attr('y', d => y(d.value))
+           .attr('width', x.bandwidth())
+           .attr('height', d => height - margin.bottom - y(d.value))
+           .attr('rx', 2);
+      } catch(_) {}
+    });
+  }
+
+  /* ── 11. VANTA.js — animated 3D backgrounds ─── */
+  if (typeof VANTA !== 'undefined') {
+    document.querySelectorAll('[data-vanta]').forEach(el => {
+      const effect = el.dataset.vanta || 'NET';
+      const VantaFn = VANTA[effect] || VANTA.NET;
+      if (typeof VantaFn === 'function') {
+        VantaFn({
+          el,
+          THREE: typeof THREE !== 'undefined' ? THREE : undefined,
+          mouseControls: true,
+          touchControls: true,
+          color:       0xB09028,
+          backgroundColor: 0x050507,
+          points: 8.0,
+          maxDistance: 22.0,
+          spacing: 18.0,
+          opacity: 0.4,
+        });
+      }
+    });
+  }
+
+  /* ── 12. GSAP + anime.js combined timeline ─── */
+  if (typeof gsap !== 'undefined' && typeof anime !== 'undefined') {
+    // Hero mega entrance — GSAP orchestrates, anime.js does micro effects
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl.fromTo('.hero-badge, [data-hero-badge]',
+      { opacity: 0, x: -20, filter: 'blur(8px)' },
+      { opacity: 1, x: 0, filter: 'blur(0)', duration: 0.7, ease: 'power3.out' });
+
+    // anime.js stagger on any [data-stagger] containers
+    document.querySelectorAll('[data-anime-stagger]').forEach(parent => {
+      const children = [...parent.children];
+      anime({
+        targets: children,
+        opacity: [0, 1],
+        translateY: [20, 0],
+        delay: anime.stagger(80),
+        duration: 600,
+        easing: 'easeOutExpo',
+        autoplay: false,
+        begin: (anim) => {
+          const io = new IntersectionObserver(es => {
+            if (es[0].isIntersecting) { anim.play(); io.disconnect(); }
+          }, { threshold: 0.05 });
+          io.observe(parent);
+        }
+      });
+    });
+  }
+
+})();
+
+</script>
+
+</body>
+</html>

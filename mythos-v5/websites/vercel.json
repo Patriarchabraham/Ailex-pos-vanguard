@@ -1,0 +1,26 @@
+{
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "framework": null,
+  "rewrites": [
+    { "source": "/roma", "destination": "/roma.html" },
+    { "source": "/roma/login", "destination": "/roma-login.html" },
+    { "source": "/roma/iscriviti", "destination": "/roma-onboarding.html" },
+    { "source": "/roma/dashboard", "destination": "/roma-dashboard.html" },
+    { "source": "/roma/serata", "destination": "/roma-serata.html" },
+    { "source": "/roma/chi-siamo", "destination": "/roma-chi-siamo.html" },
+    { "source": "/roma/privacy", "destination": "/roma-privacy.html" },
+    { "source": "/court", "destination": "/siic.html" },
+    { "source": "/court/services", "destination": "/siic-services.html" },
+    { "source": "/court/file", "destination": "/siic-file.html" },
+    { "source": "/court/verify", "destination": "/siic-verify.html" },
+    { "source": "/court/portal", "destination": "/siic-portal.html" },
+    { "source": "/court/register", "destination": "/siic-register.html" },
+    { "source": "/court/login", "destination": "/siic-login.html" },
+    { "source": "/court/about", "destination": "/siic-about.html" }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/siic-404.html", "status": 404 }
+  ]
+}

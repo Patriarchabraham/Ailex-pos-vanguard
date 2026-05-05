@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  ailex-pilot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ailex-pilot:latest
+    container_name: ailex-pilot
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - REPLICATE_API_TOKEN=${REPLICATE_API_TOKEN}
+      - TOGETHER_API_KEY=${TOGETHER_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - AILEX_SESSION_BUDGET=${AILEX_SESSION_BUDGET:-10.0}
+      - WEBHOOK_PORT=8765
+    volumes:
+      - ${PROJECT_DIR:-.}:/workspace          # mount your project
+      - ailex-data:/app/.ailex_data           # persistent data
+    ports:
+      - "8765:8765"                           # webhook server
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    command: ask "${AILEX_REQUEST:-help me understand this codebase}"
+
+  # Optional: run as webhook server only
+  ailex-webhooks:
+    extends:
+      service: ailex-pilot
+    command: webhooks 8765
+    profiles: ["webhooks"]
+
+volumes:
+  ailex-data:
